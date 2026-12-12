@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="no"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE Final Nordisk — Klikkbar prototype</title>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96E8D2"></stop><stop offset=".5" stop-color="#C0B0F5"></stop><stop offset="1" stop-color="#F6B17A"></stop></linearGradient></defs><rect width="100" height="100" fill="url(#g)"></rect><text x="50" y="58" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#2A2350">VIBE</text></svg></template>
+<link rel="icon" type="image/png" href="vibe-final-offline/img-3.png">
+<link rel="apple-touch-icon" href="vibe-final-offline/img-3.png">
+<style>/* ============================================================
+   VIBE — Colors & Type Foundations
+   A calm Norwegian mindfulness app. Warm cream canvas,
+   deep indigo ink, and a periwinkle→lavender→blush gradient
+   drawn from the four-petal logo mark.
+   ============================================================ */
+
+/* ---- Fonts — VIBE's official typography system (Brand_Guidelines.pdf) ----
+   Primary  : Montserrat  — the brand's primary typeface. Thin geometric sans,
+              ExtraLight/Light for the VIBE wordmark + every emotional headline,
+              set lowercase, wide-tracked. Airy, premium, calm.
+   Hierarchy: Poppins     — Light/Regular/Medium/Bold for Header · Subtitle · Body ·
+              Title. All interface + body copy.
+   Both downloadable on Google Fonts, exactly as specified in the brand guidelines. */
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-6.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-7.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-8.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-10.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-6.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-7.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-8.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-9.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-10.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("vibe-final-offline/font-11.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("vibe-final-offline/font-12.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("vibe-final-offline/font-13.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("vibe-final-offline/font-14.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("vibe-final-offline/font-15.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-11.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-12.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-13.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-14.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-15.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-11.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-12.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-13.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-14.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-15.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-11.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-12.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-13.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-14.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-15.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-11.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-12.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-13.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-14.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-15.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-11.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-12.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-13.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-14.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-15.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-16.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-17.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("vibe-final-offline/font-18.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-19.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-20.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("vibe-final-offline/font-21.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-22.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-23.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("vibe-final-offline/font-24.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-25.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-26.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("vibe-final-offline/font-27.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-28.woff2") format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-29.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("vibe-final-offline/font-30.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+:root {
+  /* ---------- CANVAS & SURFACES ----------
+     Values taken from the real repo (src/constants/colors.ts):
+     light theme background #F5F0EA (cream), dark theme #0C1020. */
+  --cream:        #F5F0EA;   /* primary app/page background — warm, relaxing (repo lightTheme) */
+  --cream-deep:   #EDE8E0;   /* recessed panels / elevated (repo backgroundElevated) */
+  --cream-hi:     #FBF8F2;   /* raised tint */
+  --surface:      #FFFFFF;   /* cards, sheets */
+  --surface-soft: #FBF8F2;   /* subtle card on cream */
+  --night:        #0C1020;   /* dark / immersive screens (repo dark background) */
+  --night-2:      #111830;   /* dark elevated (repo backgroundElevated dark) */
+
+  /* ---------- INK / TEXT (repo neutrals) ---------- */
+  --ink:        #3B3C51;   /* primary text — official brand slate (#3b3c51) */
+  --ink-2:      #5B5C70;   /* secondary text — softened slate */
+  --ink-3:      #8B8AA0;   /* tertiary / captions / meta — muted lavender-grey */
+  --ink-on-dark:#EDEAF4;   /* text on night surfaces */
+  --ink-on-grad:#3B3C51;   /* text on pastel brand fills — slate reads on the light gradient */
+  --hairline:   #E5E0E3;   /* borders on cream — official pink-grey #e5e0e3 */
+  --hairline-2: #EFEAEF;   /* faint dividers */
+
+  /* ---------- BRAND GRADIENT (the four-petal logo) ----------
+     The official identity gradient — periwinkle → lavender → blush — lifted
+     straight from the delivered logo + Brand_Guidelines.pdf primary palette. */
+  --brand-periwinkle: #9AA1DB;  /* official #9aa1db — first petal stop */
+  --brand-indigo:     #A8A4E3;  /* official #a8a4e3 — soft indigo */
+  --brand-lavender:   #C0B0F5;  /* official #c0b0f5 — core lavender */
+  --brand-lilac:      #D9C4ED;  /* official #d9c4ed */
+  --brand-blush:      #E6B7E0;  /* official #e6b7e0 — last petal stop */
+  --brand-mist:       #E5E0E3;  /* official #e5e0e3 — pink-grey neutral */
+  --brand-primary: #6F69BE;  /* readable lavender-violet accent on cream (links, icons, active) */
+  --on-brand:      #3B3C51;  /* slate text/icon on pastel brand fills */
+  /* legacy aliases — older files reference these names for the gradient stops/accent */
+  --brand-teal:    #9AA1DB;
+  --brand-blue:    #C0B0F5;
+  --brand-teal-deep:#6F69BE;
+  --brand-violet:  #6F69BE;
+  --grad-brand:      linear-gradient(120deg, #9AA1DB 0%, #C0B0F5 52%, #E6B7E0 100%); /* @kind color */
+  --grad-brand-soft: linear-gradient(120deg, #E6E7F6 0%, #ECE6FA 52%, #F7E8F4 100%); /* @kind color */
+  --grad-night:      linear-gradient(165deg, #1A1B33 0%, #0F1024 62%, #0A0A18 100%); /* @kind color */
+
+  /* ---------- CATEGORY GRADIENTS (verbatim from repo categoryGradients) ---------- */
+  --grad-meditation:  linear-gradient(135deg, #9AA1DB, #C0B0F5); /* @kind color */
+  --grad-sleep:       linear-gradient(135deg, #A8A4E3, #3B3C51); /* @kind color */
+  --grad-yoga:        linear-gradient(135deg, #C0B0F5, #8E94D6); /* @kind color */
+  --grad-breathwork:  linear-gradient(135deg, #D9C4ED, #9AA1DB); /* @kind color */
+  --grad-relief:      linear-gradient(135deg, #C0B0F5, #E6B7E0); /* @kind color */
+  --grad-soundscapes: linear-gradient(135deg, #E6B7E0, #A8A4E3); /* @kind color */
+
+  /* ---------- CATEGORY ACCENTS (cool, on cream) ---------- */
+  --c-presence:  #6E73C0;  /* Meditasjon — periwinkle   */
+  --c-breath:    #8167C2;  /* Pusteøvelser — violet     */
+  --c-rest:      #5B57A6;  /* Søvn — deep indigo        */
+  --c-move:      #7A6BC2;  /* Lindring / gåtur — lilac  */
+  --c-sound:     #9B6BBE;  /* Lydlandskap — orchid      */
+  --c-guide:     #6F69BE;  /* AI Veiviser — primary     */
+  /* matching soft tint backgrounds for icon badges */
+  --c-presence-bg: #E7E8F6;
+  --c-breath-bg:   #ECE6F8;
+  --c-rest-bg:     #E6E5F2;
+  --c-move-bg:     #EAE6F7;
+  --c-sound-bg:    #F2E6F2;
+  --c-guide-bg:    #E9E7F7;
+
+  /* ---------- ENERGY / METRIC RINGS (the brand ring family) ---------- */
+  --ring-fokus:  #6E73C0;  /* periwinkle */
+  --ring-ro:     #C49AD0;  /* orchid */
+  --ring-energi: #9AA1DB;  /* soft periwinkle */
+  --ring-track:  #E6E2D6;  /* unfilled track on cream */
+
+  /* ---------- SEMANTIC ---------- */
+  --positive:  #2E9E8F;   /* calm teal-green */
+  --caution:   #D89A4E;   /* warm amber (functional contrast) */
+  --alert:     #C75D6B;   /* muted rose */
+  --info:      #6F69BE;
+
+  /* ---------- RADII (repo borderRadius) ---------- */
+  --r-xs: 8px;      /* repo sm */
+  --r-sm: 12px;     /* repo md */
+  --r-md: 16px;     /* repo lg — default card */
+  --r-lg: 24px;     /* repo xl — large card / image */
+  --r-xl: 28px;     /* hero panels / sheets */
+  --r-pill: 9999px; /* repo full */
+
+  /* ---------- SHADOWS (soft, diffuse, cool) ---------- */
+  --sh-xs:  0 1px 2px rgba(20,28,52,0.04);
+  --sh-sm:  0 2px 10px rgba(24,40,72,0.06);
+  --sh-md:  0 8px 26px rgba(24,40,72,0.08);
+  --sh-lg:  0 18px 48px rgba(16,28,60,0.12);
+  --sh-glow:0 12px 38px rgba(154,161,219,0.42);  /* lavender glow under brand CTAs */
+
+  /* ---------- PHOTO BANNER SCRIM (theme-aware; dark mode overrides below) ---------- */
+  --banner-tint-1: rgba(245,243,238,0.82);
+  --banner-tint-2: rgba(245,243,238,0.32);
+  --banner-text-sh: rgba(245,243,238,0.7);
+
+  /* gold for the active billing-toggle thumb — flips dark in night mode (light thumb) */
+  --gold-toggle: #F3D9A4;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --s-12: 48px; --s-16: 64px; --s-20: 80px; --s-24: 96px;
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;  /* airy light headlines + wordmark */
+  --font-ui:      'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* body & UI */
+  --font-mark:    'Montserrat', 'Helvetica Neue', Arial, sans-serif; /* logotype / wide-tracked labels */
+
+  /* ---------- MOTION ---------- */
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --ease-soft: cubic-bezier(0.4, 0.0, 0.2, 1); /* @kind other */
+  --dur-fast: 180ms; /* @kind other */
+  --dur:      320ms; /* @kind other */
+  --dur-slow: 560ms; /* @kind other */
+}
+
+/* ============================================================
+   SEMANTIC TYPE SCALE
+   Headlines are Montserrat (light, lowercase, calm). UI/body is Poppins.
+   ============================================================ */
+.vibe-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.vibe-h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.vibe-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.vibe-h3 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.vibe-title {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.vibe-body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.vibe-small {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.vibe-meta {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+/* Eyebrow / section label — uppercase, tracked, tiny */
+.vibe-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+/* Logotype */
+.vibe-wordmark {
+  font-family: var(--font-mark);
+  font-weight: 200;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+/* Accent word inside a serif headline */
+.vibe-accent { color: var(--brand-violet); }
+/* Soft emotional accent — italic serif (e.g. "klar for å finne din flyt.") */
+.vibe-display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  color: var(--brand-violet);
+}
+
+/* ============================================================
+   SMOOTH SCROLL + SCROLL-REVEAL
+   In-page anchors glide; sections & cards fade up as they
+   enter the viewport. Both gated on reduced-motion so the
+   page stays fully usable (and instantly visible) without it.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* keep anchored sections clear of the sticky header */
+section[id], footer { scroll-margin-top: 104px; }
+@media (max-width: 900px) { section[id], footer { scroll-margin-top: 84px; } }
+
+/* hidden pre-reveal state — only applied by JS under no-preference,
+   so default (no-JS / reduced-motion) content is always visible */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.85s var(--ease-calm),
+    transform 0.85s var(--ease-calm) !important;
+  transition-delay: var(--rd, 0s) !important;
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   HERO BREATH — "pust inn. / pust ut." becomes a breathing
+   guide. One 12s cycle = 4s inn · 2s hold · 4s ut · 2s hvil.
+   The active line gently brightens + expands; the resting line
+   softens — so the eye (and breath) follows the rhythm.
+   Base state (reduced-motion / no-JS) = both lines fully visible.
+   ============================================================ */
+.hero-breath { display: inline-block; transform-origin: left center; will-change: transform, opacity; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-breath-in  { animation: heroBreathIn  12s var(--ease-calm) infinite; }
+  .hero-breath-out { animation: heroBreathOut 12s var(--ease-calm) infinite; }
+}
+@keyframes heroBreathIn {
+  0%   { opacity: .36; transform: scale(.985); }
+  33%  { opacity: 1;   transform: scale(1.045); }  /* inhale → full */
+  50%  { opacity: 1;   transform: scale(1.045); }  /* hold */
+  83%  { opacity: .36; transform: scale(.985); }   /* recede during exhale */
+  100% { opacity: .36; transform: scale(.985); }   /* rest */
+}
+@keyframes heroBreathOut {
+  0%   { opacity: .36; transform: scale(.985); }
+  33%  { opacity: .36; transform: scale(.985); }   /* quiet during inhale + hold */
+  50%  { opacity: 1;   transform: scale(1.045); }  /* exhale begins → lead */
+  83%  { opacity: 1;   transform: scale(.99); }    /* gently releases */
+  100% { opacity: .36; transform: scale(.985); }   /* rest */
+}
+</style>
+<script>window.VIBE_MARK = 'assets/vibe-mark.png'; window.VIBE_MARK_LIGHT = 'assets/vibe-logo.png'; window.VIBE_ASSETS = 'assets/';</script>
+<script src="vibe-final-offline/lib-5.js"></script>
+<script src="vibe-final-offline/lib-4.js"></script>
+<script src="vibe-final-offline/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="vibe-final-offline/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="vibe-final-offline/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  /* translucent cards so the living glow shines through (scoped to prototype) */
+  :root { --surface: rgba(255,255,255,0.64); }
+  body {
+    background:
+      radial-gradient(44% 36% at 10% 6%, rgba(157,180,136,.18), transparent 62%),
+      radial-gradient(48% 40% at 92% 12%, rgba(168,154,214,.22), transparent 62%),
+      radial-gradient(60% 50% at 50% 110%, rgba(143,169,220,.14), transparent 60%),
+      var(--cream);
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    font-family: var(--font-ui); color: var(--ink);
+  }
+  .vibe-ic { display: inline-flex; align-items: center; justify-content: center; }
+  .vibe-ic svg { width: 100%; height: 100%; stroke-width: 1.6; }
+  .vibe-press { transition: transform .62s cubic-bezier(.34,1.5,.55,1), filter .4s var(--ease-calm); }
+  .vibe-press:active { filter: brightness(.97); transition: filter .16s ease; }
+  @media (prefers-reduced-motion: reduce) { .vibe-press:active { transform: scale(.97); } }
+  /* bevegelsessystem (Final): skjermer lander, oppløses, stiger og stilner */
+  .fx-tap { position: fixed; z-index: 9999; pointer-events: none; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.55) 0%, rgba(192,176,245,.28) 38%, transparent 70%); mix-blend-mode: screen; opacity: 0; }
+  @keyframes fxTap { 0% { opacity: .9; transform: scale(.25); } 100% { opacity: 0; transform: scale(1.35); } }
+  @keyframes fxInFwd { from { opacity: 0; transform: translateX(38px) scale(.99); } to { opacity: 1; transform: none; } }
+  @keyframes fxOutFwd { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-30px) scale(.975); } }
+  @keyframes fxInBack { from { opacity: 0; transform: translateX(-30px) scale(.985); } to { opacity: 1; transform: none; } }
+  @keyframes fxOutBack { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(46px) scale(.99); } }
+  @keyframes fxInUp { 0% { opacity: 0; transform: translateY(54px) scale(.955); } 55% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+  @keyframes fxOutUp { from { opacity: 1; transform: none; filter: brightness(1); } to { opacity: 0; transform: scale(.95); filter: brightness(.85); } }
+  @keyframes fxInDown { from { opacity: 0; transform: scale(.965); } to { opacity: 1; transform: none; } }
+  @keyframes fxOutDown { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(70px) scale(.965); } }
+  @keyframes fxInTab { from { opacity: 0; transform: translateY(14px) scale(.988); } to { opacity: 1; transform: none; } }
+  @keyframes fxOutTab { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.012); } }
+  .vibe-scroll::-webkit-scrollbar { width: 0; }
+  .vibe-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  image-slot { border-radius: inherit; }
+
+  .proto-head { text-align: center; padding: 40px 20px 4px; }
+  .proto-head .wm { display: inline-flex; align-items: center; gap: 13px; }
+  .proto-head .wm img { width: 32px; }
+  .proto-head .wm span { font-family: var(--font-mark); letter-spacing: .42em; text-transform: uppercase;
+    font-size: 24px; color: var(--ink); padding-left: .42em; }
+  .proto-head .cap { font-family: var(--font-display); font-style: italic; font-size: 16px;
+    color: var(--brand-violet); margin: 12px 0 2px; }
+  .proto-head .hint { font-family: var(--font-ui); color: var(--ink-3); font-size: 12px; margin: 7px 0 0; }
+  .stage { padding: 16px 0 60px; }
+
+  /* base states fully visible; motion only where allowed */
+  .vibe-kenburns { transform: scale(1.02); }
+  .screen-rise { }
+  .vibe-mote { opacity: 0; }
+  .vibe-breathe { transform: scale(1); }
+  .vibe-float { }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-kenburns { animation: kenburns 32s ease-in-out infinite alternate; }
+    .screen-rise { animation: rise var(--dur) var(--ease-calm); }
+    .screen-swap { animation: swap 480ms var(--ease-calm); }
+    .fx-in-fwd { animation: fxInFwd .56s cubic-bezier(.22,1,.36,1) both; }
+    .fx-in-back { animation: fxInBack .52s cubic-bezier(.22,1,.36,1) both; }
+    .fx-in-up { animation: fxInUp .68s cubic-bezier(.3,1.22,.5,1) both; }
+    .fx-in-down { animation: fxInDown .5s cubic-bezier(.22,1,.36,1) both; }
+    .fx-in-tab { animation: fxInTab .5s cubic-bezier(.42,0,.18,1) both; }
+    .fx-out-fwd { animation: fxOutFwd .46s cubic-bezier(.42,0,.18,1) both; }
+    .fx-out-back { animation: fxOutBack .44s cubic-bezier(.42,0,.18,1) both; }
+    .fx-out-up { animation: fxOutUp .5s cubic-bezier(.42,0,.18,1) both; }
+    .fx-out-down { animation: fxOutDown .46s cubic-bezier(.5,0,.75,.4) both; }
+    .fx-out-tab { animation: fxOutTab .32s cubic-bezier(.42,0,.18,1) both; }
+    .fx-tap.go { animation: fxTap .62s cubic-bezier(.22,1,.36,1) both; }
+    .vibe-mote { animation: mote linear infinite; }
+    .vibe-breathe { animation: breathe 11s ease-in-out infinite; transform-origin: center; }
+    .vibe-float { animation: floaty 6s ease-in-out infinite; }
+    .vibe-navspin { animation: navspin 7s linear infinite; }
+    .vibe-d1 { animation: drift1 26s ease-in-out infinite; }
+    .vibe-d2 { animation: drift2 32s ease-in-out infinite; }
+    .vibe-d3 { animation: drift3 38s ease-in-out infinite; }
+    .vibe-shard { animation: shard ease-in-out infinite; }
+    .vibe-aurora { animation: aurora ease-in-out infinite; }
+    .vibe-twinkle { animation: twinkle ease-in-out infinite; }
+  }
+  .vibe-shard { transform: rotate(var(--rot,0deg)); opacity: .68; }
+  .vibe-aurora { transform: rotate(var(--r,0deg)); }
+  .vibe-twinkle { opacity: .45; }
+  @keyframes aurora {
+    0%,100% { transform: rotate(var(--r,0deg)) skewX(var(--sk,0deg)) translateX(-10px) scaleY(1); opacity: var(--o,.6); }
+    50% { transform: rotate(var(--r,0deg)) skewX(calc(var(--sk,0deg) - 7deg)) translateX(22px) scaleY(1.07); opacity: calc(var(--o,.6) * .7); }
+  }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.8); } 50% { opacity: .85; transform: scale(1.15); } }
+  @keyframes navspin { to { transform: rotate(360deg); } }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(42px,30px) scale(1.1); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-50px,22px) scale(1.08); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(22px,-42px) scale(1.12); } }
+  @keyframes shard { 0%,100% { transform: translateY(0) rotate(var(--rot,0deg)); } 50% { transform: translateY(-22px) rotate(calc(var(--rot,0deg) + 40deg)); } }
+  @keyframes kenburns { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.14) translate(-2%,-2%); } }
+  @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+  /* health course: staggered rise — base = visible end-state, transform-only so
+     content is never gated behind opacity if the tab throttles animations */
+  .course-fade { opacity: 1; }
+  .course-rise { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .course-fade { animation: courseFade 1.15s var(--ease-calm, ease) both; }
+    .course-rise { animation: courseRise 1.05s var(--ease-calm, ease) both; }
+  }
+  @keyframes courseFade { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+  @keyframes courseRise { from { opacity: .5; transform: translateY(12px) scale(.986); } to { opacity: 1; transform: none; } }
+  .course-screen .course-bg { animation: courseBgIn 1.5s var(--ease-calm) both; }
+  @keyframes courseBgIn { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: none; } }
+  /* smooth entrance for the course overview / done screens — so pressing back is as smooth as going forward */
+  .course-view-in { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .course-view-in { animation: courseViewIn .52s var(--ease-calm, ease) both; }
+  }
+  @keyframes courseViewIn { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
+  /* gentle auto-advancing carousel (instructors, collections) — pauses on hover/press, static & scrollable under reduced-motion */
+  .fu-carousel-wrap { overflow: hidden; }
+  .fu-carousel { display: flex; width: max-content; will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fu-carousel { animation: fuMarquee var(--mq-dur, 36s) linear infinite; }
+    .fu-carousel-wrap:hover .fu-carousel, .fu-carousel:active { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fu-carousel-wrap { overflow-x: auto; }
+    .fu-carousel { width: auto; }
+  }
+  @keyframes fuMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes fuReactPulse { from { opacity: .7; transform: scale(.5); } to { opacity: 0; transform: scale(2.4); } }
+  @keyframes fuHeartRise { 0% { opacity: 0; transform: translateY(0) scale(.6); } 12% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; transform: translateY(-180px) translateX(-24px) scale(1.1); } }
+  @keyframes vibeLivePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  .vibe-livedot { animation: vibeLivePulse 1.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .vibe-livedot { animation: none; } }
+  @keyframes swap { from { opacity: 0; transform: translateY(12px) scale(.988); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes mote {
+    0% { opacity: 0; transform: translate(0,0); }
+    12% { opacity: .9; }
+    88% { opacity: .7; }
+    100% { opacity: 0; transform: translate(var(--drift,0), -460px); }
+  }
+  @keyframes breathe {
+    0%,100% { transform: scale(.84); }
+    18%,42% { transform: scale(1.12); }
+    60%,82% { transform: scale(.84); }
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @media (prefers-reduced-motion: no-preference) { .vibe-pulse { animation: hspulse 5.2s var(--ease-calm) infinite; } }
+  @keyframes hspulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+  /* chat typing dots */
+  .vibe-dot { animation: tdot 1.2s ease-in-out infinite; }
+  @keyframes tdot { 0%,60%,100% { opacity:.3; transform: translateY(0);} 30% { opacity:1; transform: translateY(-3px);} }
+  /* home category tiles — the glyph itself comes alive on tap, per category */
+  @keyframes glyphTossKurs { 0%{transform:translateY(0) rotate(0)} 25%{transform:translateY(-4px) rotate(-10deg)} 55%{transform:translateY(0) rotate(7deg)} 78%{transform:translateY(-1px) rotate(-3deg)} 100%{transform:translateY(0) rotate(0)} }
+  @keyframes glyphEqLyd { 0%{transform:scaleY(1)} 18%{transform:scaleY(1.34)} 38%{transform:scaleY(.68)} 58%{transform:scaleY(1.2)} 80%{transform:scaleY(.9)} 100%{transform:scaleY(1)} }
+  @keyframes glyphRockSovn { 0%{transform:rotate(0)} 28%{transform:rotate(12deg)} 58%{transform:rotate(-9deg)} 82%{transform:rotate(4deg)} 100%{transform:rotate(0)} }
+  @keyframes glyphGustPust { 0%{transform:translateX(0) scaleX(1);opacity:1} 28%{transform:translateX(4px) scaleX(1.14);opacity:.65} 55%{transform:translateX(-2px) scaleX(.95);opacity:1} 100%{transform:translateX(0) scaleX(1);opacity:1} }
+  /* sound player: soft scale-in entrance for the focal (orb / icon) — opacity stays 1 so it's
+     never hidden if the animation clock is paused (e.g. backgrounded tab) */
+  @keyframes sndFadeIn { from { transform: scale(.92); } to { transform: none; } }
+
+  /* ---- day/night theming ---- */
+  .vibe-sky-fade { transition: opacity .7s var(--ease-calm); }
+  .stage, .stage *:not(.vibe-aurora):not(.vibe-cloud):not(.vibe-twinkle) {
+    transition: color .5s ease, border-color .5s ease;
+  }
+  /* ring number must repaint instantly when theme flips (no stuck color transition) */
+  .vibe-ringnum { transition: none !important; }
+  /* day defaults (night overrides below via more-specific attr selector) */
+  .stage { --ring-core: #FBF7F1; --ring-ink: #0C1020; --on-light: #14233F;
+    --accent: #1A5FA8; --accent-soft: rgba(34,120,208,.12); --accent-bd: rgba(34,120,208,.30); }
+  /* day = original open daylight SKY (blue) — kept as-is */
+  .stage[data-vibe-mode="day"] {
+    --cream: #BFDCF4; --cream-deep: #B2D2EE; --cream-hi: #D6EAFA;
+    --surface: rgba(255,255,255,.7); --surface-soft: rgba(255,255,255,.52);
+    --ink: #14233F; --ink-2: #39496A; --ink-3: #5E7596;
+    --hairline: rgba(40,72,120,.16); --hairline-2: rgba(40,72,120,.09);
+    --ring-core: #F2F9FF; --ring-ink: #14233F; --on-light: #14233F;
+    --pill-on: rgba(80,140,220,.2); --pill-on-bd: rgba(80,140,220,.5);
+    --accent: #1A5FA8; --accent-soft: rgba(34,120,208,.14); --accent-bd: rgba(34,120,208,.34);
+  }
+  /* SOMMER: dreamy pastel coastal — soft peach/lavender/cream, plum ink, coral accent */
+  .stage[data-vibe-mode="sommer"] {
+    --cream: #F4EEE7; --cream-deep: #EBE3D9; --cream-hi: #FBF6EF;
+    --surface: rgba(255,255,255,.72); --surface-soft: rgba(255,255,255,.54);
+    --ink: #38324A; --ink-2: #564E68; --ink-3: #837A92;
+    --hairline: rgba(80,70,110,.16); --hairline-2: rgba(80,70,110,.09);
+    --ring-core: #FBF6EF; --ring-ink: #38324A;
+    --pill-on: rgba(217,120,92,.20); --pill-on-bd: rgba(217,120,92,.5);
+    --accent: #D9785C; --accent-soft: rgba(255,170,140,.22); --accent-bd: rgba(217,120,92,.44);
+  }
+  .stage[data-vibe-mode="night"] {
+    --cream: #0b1326; --cream-deep: #0f1830; --cream-hi: #16213e;
+    --surface: rgba(34,46,78,.62); --surface-soft: rgba(34,46,78,.46);
+    --ink: #EAF1FB; --ink-2: #BCC8E0; --ink-3: #8494B2;
+    --hairline: rgba(255,255,255,.14); --hairline-2: rgba(255,255,255,.08);
+    --ring-core: #16213e; --pill-on: rgba(143,169,220,.26); --pill-on-bd: rgba(143,169,220,.6);
+    --ring-ink: #EAF1FB;
+    /* tekst/ikon som ligger på lyse (hardkodede) flater — må forbli mørk i nattmodus */
+    --on-light: #14233F;
+    /* kategoritinter: lyse lavendel-flater blir mørke i nattmodus, ellers forsvinner teksten */
+    --c-presence-bg: rgba(110,115,192,.22); --c-breath-bg: rgba(129,103,194,.22);
+    --c-rest-bg: rgba(91,87,166,.24); --c-move-bg: rgba(122,107,194,.22);
+    --c-sound-bg: rgba(155,107,190,.22); --c-guide-bg: rgba(111,105,190,.26);
+    --brand-violet: #B7AEF2;
+    /* dark-mode brand wash so soft brand CTAs (Sirkel, vibeshop, AI) keep contrast with light text */
+    --grad-brand-soft: linear-gradient(120deg, rgba(64,60,112,.66) 0%, rgba(82,62,114,.60) 52%, rgba(100,62,104,.54) 100%);
+    --accent: #86C5E6; --accent-soft: rgba(134,197,230,.16); --accent-bd: rgba(134,197,230,.34);
+    --banner-tint-1: rgba(11,19,38,.86); --banner-tint-2: rgba(11,19,38,.40); --banner-text-sh: rgba(0,0,0,.55);
+    --gold-toggle: #7E5512;
+  }
+  /* ---- VÅR (spring) — misty lavender / sage / slate, soft sage-green accent ---- */
+  .stage[data-vibe-mode="spring"] {
+    --cream: #EAE9EE; --cream-deep: #E1DEE8; --cream-hi: #F4F2F7;
+    --surface: rgba(255,255,255,.72); --surface-soft: rgba(255,255,255,.54);
+    --ink: #3E4A56; --ink-2: #5C6B7A; --ink-3: #77889E;
+    --hairline: rgba(90,107,122,.16); --hairline-2: rgba(90,107,122,.09);
+    --ring-core: #F4F2F7; --ring-ink: #3E4A56;
+    --pill-on: rgba(120,160,125,.20); --pill-on-bd: rgba(95,132,102,.5);
+    --accent: #5F8466; --accent-soft: rgba(120,160,125,.20); --accent-bd: rgba(95,132,102,.42);
+  }
+  /* ---- HØST (autumn) — warm terracotta / amber / sand, deep-brown ink ---- */
+  .stage[data-vibe-mode="autumn"] {
+    --cream: #F7E8D7; --cream-deep: #F0DAC2; --cream-hi: #FBF3E8;
+    --surface: rgba(255,252,248,.74); --surface-soft: rgba(255,252,248,.54);
+    --ink: #5A4638; --ink-2: #74604E; --ink-3: #A88D6B;
+    --hairline: rgba(90,70,56,.18); --hairline-2: rgba(90,70,56,.10);
+    --ring-core: #FBF3E8; --ring-ink: #5A4638;
+    --pill-on: rgba(226,140,110,.20); --pill-on-bd: rgba(226,140,110,.55);
+    --accent: #C56A45; --accent-soft: rgba(226,140,110,.20); --accent-bd: rgba(226,140,110,.46);
+  }
+  /* ---- VINTER (winter) — pale ice blues, navy ink, slate accent ---- */
+  .stage[data-vibe-mode="winter"] {
+    --cream: #E6EDF7; --cream-deep: #D8E2F0; --cream-hi: #F1F5FB;
+    --surface: rgba(255,255,255,.76); --surface-soft: rgba(255,255,255,.56);
+    --ink: #1E2537; --ink-2: #3D4B66; --ink-3: #5C6B8A;
+    --hairline: rgba(60,80,120,.18); --hairline-2: rgba(60,80,120,.10);
+    --ring-core: #F1F5FB; --ring-ink: #1E2537;
+    --pill-on: rgba(123,143,175,.22); --pill-on-bd: rgba(92,107,138,.55);
+    --accent: #54658C; --accent-soft: rgba(123,143,175,.22); --accent-bd: rgba(92,107,138,.44);
+  }
+  /* ---- falling particles (petals / leaves / snow) ---- */
+  .vibe-fall { opacity: 0; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-fall { animation: fall linear infinite; }
+  }
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, -14px) rotate(0deg); }
+    12% { opacity: var(--o, .9); }
+    86% { opacity: var(--o, .9); }
+    100% { opacity: 0; transform: translate(var(--sway, 24px), var(--fh, 320px)) rotate(var(--rot, 200deg)); }
+  }
+  .vibe-cloud { will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-cloud { animation-name: cloud; animation-timing-function: linear; animation-iteration-count: infinite; }
+  }
+  @keyframes cloud { from { transform: translateX(-60%); } to { transform: translateX(620%); } }
+
+  /* ---- season atmosphere: drifting mist + wind-gust leaves ---- */
+  .vibe-mist { will-change: transform; }
+  .vibe-gust { opacity: 0; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-mist { animation: mist ease-in-out infinite; }
+    .vibe-gust { animation: fallGust ease-in-out infinite; }
+  }
+  @keyframes mist { 0%,100% { transform: translateX(-7%); } 50% { transform: translateX(9%); } }
+  @keyframes fallGust {
+    0%   { opacity: 0; transform: translate(0,-14px) rotate(0deg); }
+    10%  { opacity: var(--o,.85); }
+    34%  { transform: translate(calc(var(--sway,24px) * 1.6), calc(var(--fh,320px) * .30)) rotate(calc(var(--rot,200deg) * .34)); }
+    60%  { transform: translate(calc(var(--sway,24px) * -0.8), calc(var(--fh,320px) * .62)) rotate(calc(var(--rot,200deg) * .68)); }
+    88%  { opacity: var(--o,.85); }
+    100% { opacity: 0; transform: translate(var(--sway,24px), var(--fh,320px)) rotate(var(--rot,200deg)); }
+  }
+
+  /* ---- splash intro (logo bloom → settles into login lockup) ---- */
+  .vibe-intro-word, .vibe-intro-tag, .vibe-intro-mark { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-intro-mark { animation: introMark 1.6s var(--ease-calm) .1s both; transform-origin: center; }
+    .vibe-intro-word { animation: introWord 1.3s var(--ease-calm) .72s both; }
+    .vibe-intro-tag  { animation: introTag 1.05s var(--ease-calm) 1.04s both; }
+    .vibe-intro-glow { animation: introGlow 2.4s var(--ease-calm) both; transform-origin: center; }
+    .vibe-glow-pulse { animation: vibeGlowPulse 6.5s ease-in-out infinite; transform-origin: center; }
+    .vibe-mark-breathe { animation: vibeMarkBreathe 6.5s ease-in-out infinite; transform-origin: center; }
+  }
+  .vibe-glow-pulse { opacity: .5; }
+  @keyframes introMark {
+    0%   { opacity: 0; transform: scale(.55) rotate(-22deg); }
+    55%  { opacity: 1; transform: scale(1.09) rotate(4deg); }
+    78%  { transform: scale(.97) rotate(-1.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes introWord {
+    0%   { opacity: 0; letter-spacing: 1.5em; transform: translateY(6px); }
+    100% { opacity: 1; letter-spacing: .5em; transform: none; }
+  }
+  @keyframes introTag {
+    0%   { opacity: 0; transform: translateY(16px); filter: blur(6px); }
+    100% { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes introGlow {
+    0%   { opacity: 0; transform: scale(.3); }
+    50%  { opacity: 1; }
+    100% { opacity: .55; transform: scale(1); }
+  }
+  @keyframes vibeGlowPulse {
+    0%, 100% { opacity: .42; transform: scale(.92); }
+    50%      { opacity: .85; transform: scale(1.12); }
+  }
+  @keyframes vibeMarkBreathe {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 8px 26px rgba(154,161,219,.5)); }
+    50%      { transform: scale(1.045); filter: drop-shadow(0 8px 32px rgba(184,170,238,.85)); }
+  }
+  @keyframes vibeOrbit { to { transform: rotate(360deg); } }
+  /* download button animation */
+  @keyframes dlBounce { 0%{transform:translateY(-3px);opacity:.45} 45%{transform:translateY(3px);opacity:1} 100%{transform:translateY(-3px);opacity:.45} }
+  @keyframes dlCheckPop { 0%{transform:scale(.3);opacity:0} 60%{transform:scale(1.25)} 100%{transform:scale(1);opacity:1} }
+  .dl-check { display:inline-flex; animation: dlCheckPop .42s cubic-bezier(.5,1.6,.5,1) both; }
+  .dl-bounce { display:inline-flex; }
+  @media (prefers-reduced-motion: no-preference) { .dl-bounce { animation: dlBounce .8s ease-in-out infinite; } }
+  /* now-playing equalizer bars (player chapter/episode list) */
+  .vibe-eq { transform: scaleY(.35); }
+  @media (prefers-reduced-motion: no-preference) { .vibe-eq { animation: vibeEq .9s ease-in-out infinite; } }
+  @keyframes vibeEq { 0%,100%{transform:scaleY(.32)} 50%{transform:scaleY(1)} }
+  /* favorite heart — pop + ring + sparks on save */
+  @keyframes favPop  { 0%{transform:scale(1)} 22%{transform:scale(.74)} 52%{transform:scale(1.3)} 76%{transform:scale(.92)} 100%{transform:scale(1)} }
+  @keyframes favRing { 0%{opacity:.75; transform:scale(.5)} 100%{opacity:0; transform:scale(2)} }
+  @keyframes favSpark { 0%{opacity:0; transform:translate(-50%,-50%) scale(.3)} 22%{opacity:1} 100%{opacity:0; transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(1)} }
+  @media (prefers-reduced-motion: no-preference) {
+    .fav-pop   { animation: favPop .5s cubic-bezier(.5,1.5,.5,1) both; }
+    .fav-ring  { animation: favRing .58s ease-out both; }
+    .fav-spark { animation: favSpark .62s ease-out both; }
+  }
+  /* glossy sheen sweep for the Sirkel membership card */
+  .vibe-sheen { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-sheen { animation: vibeSheen 5s ease-in-out infinite; }
+  }
+  @keyframes vibeSheen {
+    0%   { transform: translateX(-180%) skewX(-16deg); opacity: 0; }
+    14%  { opacity: .85; }
+    32%  { transform: translateX(260%) skewX(-16deg); opacity: 0; }
+    100% { transform: translateX(260%) skewX(-16deg); opacity: 0; }
+  }
+  /* membership unlock — exaggerated cinematic reveal: heavy frost holds, then bursts clear with a light bloom + shine sweep */
+  .sirkel-unlock { opacity: 1; }
+  .sirkel-bloom  { opacity: 0; }
+  .sirkel-sweep  { opacity: 0; }
+  .sirkel-pop-pill { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sirkel-unlock   { animation: sirkelUnlock 2s var(--ease-calm) both; }
+    .sirkel-bloom    { animation: sirkelBloom 2s var(--ease-calm) both; }
+    .sirkel-sweep    { animation: sirkelSweep 2s cubic-bezier(.5,0,.2,1) both; }
+    .sirkel-pop-pill { animation: sirkelPopPill 2s var(--ease-calm) both; }
+  }
+  @keyframes sirkelUnlock {
+    0%   { opacity: 1; }
+    46%  { opacity: 1; }
+    63%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes sirkelBloom {
+    0%,42% { opacity: 0; transform: translate(-50%,-50%) scale(.45); }
+    56%    { opacity: .95; transform: translate(-50%,-50%) scale(1); }
+    100%   { opacity: 0; transform: translate(-50%,-50%) scale(1.85); }
+  }
+  @keyframes sirkelSweep {
+    0%,46%  { transform: translateX(-135%) skewX(-18deg); opacity: 0; }
+    54%     { opacity: .95; }
+    76%     { transform: translateX(155%) skewX(-18deg); opacity: 0; }
+    100%    { transform: translateX(155%) skewX(-18deg); opacity: 0; }
+  }
+  @keyframes sirkelPopPill {
+    0%   { opacity: 0; transform: scale(.65); }
+    14%  { opacity: 1; transform: scale(1.1); }
+    26%  { transform: scale(1); }
+    46%  { opacity: 1; transform: scale(1); }
+    63%  { opacity: 0; transform: scale(1.22); }
+    100% { opacity: 0; transform: scale(1.22); }
+  }
+</style>
+</head>
+<body>
+  
+  <img id="vibe-logo-light-src" src="vibe-final-offline/img-2.png" alt="" hidden=""><img id="vibe-mark-src" src="vibe-final-offline/img-1.png" alt="" hidden="">
+  <script>(function(){var a=document.getElementById('vibe-logo-light-src'),b=document.getElementById('vibe-mark-src');if(a&&a.src)window.VIBE_MARK_LIGHT=a.src;if(b&&b.src)window.VIBE_MARK=b.src;})();</script>
+  <div class="proto-head">
+    <span class="wm"><img src="vibe-final-offline/img-1.png" alt=""><span>VIBE</span></span>
+    <div class="cap">Vibe Final Nordisk</div>
+    <p class="hint">Vibe Final Nordisk · Hjem · Utforsk · Søvn · Live · Meg · designsystem 26.11.2026</p>
+  </div>
+  <div class="stage"><div id="root"></div></div>
+  <script>window.FI_POP = true; window.FI_BARE = true; window.VIBE_DIGITAL_ONLY = true; /* kun digitale eventer, ingen community/enheter */</script>
+
+  <script type="text/babel" src="vibe-final-nordisk/tweaks-panel.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/i18n.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/shared.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/atmosphere.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/glass.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/carousel.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/screens.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/mediabanner.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/screens2.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/video.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/onboarding.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/welcome.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/subscription.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/future.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/future2.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-tier.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-sheets.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/future-plans.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/future-course.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/sound.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/breath.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/vibeshop.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/share.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/community.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/live.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/forum.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/veiviser.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/veiviser-chat.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/new-home.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-home.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-need.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-season-parts.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-season.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-onboarding-parts.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-onboarding.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-onboarding-parts.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-onboarding.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/subscription-terms.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/launch-sky.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-sky.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-types.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-home.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-need.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-explore.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-live.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-mark3d.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-markhd.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-splash.jsx"></script>
+<style id="fi-tabic">.fi-tabic svg{stroke-width:1.75;shape-rendering:geometricPrecision;vector-effect:non-scaling-stroke}.stage[data-vibe-mode="night"]{--fi-tab-ink:rgba(226,232,255,.78)}</style>
+<style id="vt-mode">
+::view-transition-old(root),::view-transition-new(root),::view-transition-group(root){animation:none}
+::view-transition-old(root){display:none}
+::view-transition-group(fi-screen){animation:none}
+/* myk, naturlig kryssfade av temaet (ingen sirkel) — himmelen under spiller skumringen live */
+::view-transition-old(fi-screen),::view-transition-new(fi-screen){animation-duration:1.6s;animation-timing-function:cubic-bezier(.42,0,.18,1)}
+</style>
+<script>addEventListener('pointerdown',function(e){window.__vtPt={x:e.clientX,y:e.clientY}},true);</script>
+<style id="final-vcard">
+.stage{--fi-chip:rgba(255,255,255,.7);--fi-zebra:rgba(255,255,255,.22);--fi-drop:0 0 0 0 transparent;--fi-frame:rgba(255,255,255,.72);--fi-ring:rgba(255,255,255,.55);--fi-puck:radial-gradient(120% 120% at 32% 24%,#FFFFFF 0%,#F3F0F9 52%,#E2DCF0 100%);--fi-puck-drop:0 0 0 0 transparent;--fi-rim:rgba(255,255,255,.75);--fi-hi:rgba(255,255,255,.95);--fi-lo:rgba(120,150,200,.18);--fi-phi:rgba(255,255,255,.45);--fi-pri:rgba(255,255,255,.14)}.stage[data-vibe-mode="night"]{--fi-tab-bd:rgba(255,255,255,.06);--fi-tab-sh:0 22px 44px -14px rgba(0,0,0,.7),0 8px 18px -8px rgba(0,0,0,.5),0 0 40px -18px rgba(142,111,208,.45),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 6px rgba(0,0,0,.25);--fi-peb-ring:conic-gradient(from 0deg,#96E8D2,#B6D4F4,#C0B0F5,#E6B7E0,#C0B0F5,#B6D4F4,#96E8D2);--fi-peb-in:radial-gradient(120% 90% at 30% 0%,rgba(150,232,210,.16),transparent 60%),linear-gradient(165deg,#4A4FA0 0%,#3A3A86 55%,#2C2B6C 100%);--fi-peb-inset:inset 0 1.5px 0 rgba(255,255,255,.28),inset 0 -3px 8px rgba(10,8,40,.45);--fi-peb-sh:0 12px 26px -8px rgba(0,0,0,.7),0 0 22px -4px rgba(192,176,245,.55);--fi-peb-ink:#FFFFFF;--fi-cat-bg:radial-gradient(120% 120% at 30% 20%,rgba(128,144,204,.44) 0%,rgba(44,56,98,.8) 58%,rgba(26,34,64,.9) 100%);--fi-cat-sh:0 12px 24px -10px rgba(0,0,0,.62),0 0 20px -8px rgba(142,111,208,.5),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 6px rgba(0,0,0,.3);--fi-cat-ic:#DCD0FF;--fi-cat-glow:none;--fi-cat-gloss:0;--fi-chip:rgba(255,255,255,.1);--fi-zebra:rgba(255,255,255,.045);--fi-drop:0 24px 44px -18px rgba(0,0,0,.62),0 10px 22px -12px rgba(0,0,0,.45),0 0 34px -14px rgba(142,111,208,.38);--fi-frame:rgba(40,54,92,.72);--fi-ring:rgba(255,255,255,.05);--fi-puck:radial-gradient(120% 120% at 30% 20%,rgba(128,144,204,.44) 0%,rgba(44,56,98,.8) 58%,rgba(26,34,64,.9) 100%);--fi-puck-drop:0 12px 24px -10px rgba(0,0,0,.62),0 0 20px -8px rgba(142,111,208,.5);--fi-rim:rgba(255,255,255,.07);--fi-hi:rgba(255,255,255,.12);--fi-lo:rgba(0,0,0,.26);--fi-phi:rgba(255,255,255,.14);--fi-pri:rgba(255,255,255,.05);--fi-back-ink:#2B2A6A}
+@property --rx{syntax:'<angle>';inherits:true;initial-value:0deg}@property --ry{syntax:'<angle>';inherits:true;initial-value:0deg}
+@keyframes vcIdle{0%{--rx:1deg;--ry:-2.4deg}50%{--rx:-1.2deg;--ry:2.4deg}100%{--rx:1deg;--ry:-2.4deg}}
+@keyframes vcFoil{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+[data-vcard]{border:none!important;isolation:isolate;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-2px)!important;transform-style:flat;animation:vcIdle 9s cubic-bezier(.42,0,.18,1) infinite;transition:box-shadow .6s cubic-bezier(.42,0,.18,1)}
+[data-vcard][data-vtilt]{animation:none;transition:box-shadow .6s,--rx .25s ease-out,--ry .25s ease-out}
+[data-vcard]:has(.sirkel-unlock){animation:none;transform:translateY(-2px)!important}
+[data-vcard="light"]{background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.5),transparent 55%),radial-gradient(90% 90% at 100% 100%,rgba(230,183,224,.55),transparent 62%),radial-gradient(70% 70% at 90% 10%,rgba(182,212,244,.4),transparent 60%),var(--grad-brand)!important;box-shadow:0 36px 64px -28px rgba(98,86,190,.72),0 16px 30px -16px rgba(43,42,106,.32),0 3px 2px -1px rgba(120,100,200,.22),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -26px 40px -18px rgba(74,64,136,.32)!important}
+[data-vcard="light"][data-vsel="true"]{box-shadow:0 0 0 1.5px rgba(255,255,255,.75),0 0 28px 2px rgba(192,176,245,.6),0 36px 64px -28px rgba(98,86,190,.72),0 16px 30px -16px rgba(43,42,106,.32),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -26px 40px -18px rgba(74,64,136,.32)!important}
+[data-vcard="gold"]{background:radial-gradient(90% 70% at 88% 0%,rgba(243,217,164,.32),transparent 60%),radial-gradient(85% 85% at 0% 100%,rgba(142,111,208,.5),transparent 66%),linear-gradient(150deg,#1C1830 0%,#322A55 48%,#584894 100%)!important;box-shadow:0 38px 66px -28px rgba(28,22,52,.88),0 18px 32px -18px rgba(201,154,58,.42),0 3px 2px -1px rgba(20,16,40,.4),inset 0 1px 0 rgba(255,236,196,.6),inset 0 0 0 1px rgba(243,217,164,.34),inset 0 -28px 40px -18px rgba(0,0,0,.4)!important}
+[data-vcard="gold"][data-vsel="true"]{box-shadow:0 0 0 1.5px rgba(243,217,164,.85),0 0 30px 2px rgba(243,217,164,.34),0 38px 66px -28px rgba(28,22,52,.88),0 18px 32px -18px rgba(201,154,58,.42),inset 0 1px 0 rgba(255,236,196,.6),inset 0 -28px 40px -18px rgba(0,0,0,.4)!important}
+[data-vcard]::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(280px 220px at calc(50% + var(--ry) * -18) calc(20% + var(--rx) * 18),rgba(255,255,255,.42),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.22),transparent 38%);mix-blend-mode:soft-light}
+[data-vcard]::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;background:linear-gradient(115deg,transparent 30%,rgba(150,232,210,.3) 40%,rgba(182,212,244,.3) 46%,rgba(230,183,224,.34) 52%,rgba(246,177,122,.22) 58%,transparent 68%);background-size:300% 100%;mix-blend-mode:overlay;animation:vcFoil 12s cubic-bezier(.42,0,.18,1) infinite alternate}
+[data-vcard="gold"]::after{background-image:linear-gradient(115deg,transparent 32%,rgba(255,236,196,.26) 44%,rgba(243,217,164,.4) 50%,rgba(214,200,250,.2) 56%,transparent 66%)}
+[data-vcard] [data-vmark]{border:none!important;border-radius:13px!important;background:radial-gradient(120% 120% at 30% 22%,rgba(255,255,255,.62),rgba(255,255,255,.18) 58%,rgba(255,255,255,.08))!important;box-shadow:0 10px 18px -8px rgba(43,42,106,.55),inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -3px 6px rgba(43,42,106,.22),inset 0 0 0 1px rgba(255,255,255,.22)!important}
+[data-vcard="gold"] [data-vmark]{background:radial-gradient(120% 120% at 30% 22%,rgba(255,236,196,.5),rgba(243,217,164,.14) 58%,rgba(243,217,164,.05))!important;box-shadow:0 10px 18px -8px rgba(0,0,0,.6),inset 0 1.5px 0 rgba(255,236,196,.7),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 0 0 1px rgba(243,217,164,.28)!important}
+[data-vcard] [data-vpill]{border:none!important;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.14))!important;box-shadow:0 6px 14px -8px rgba(43,42,106,.55),inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.2)!important}
+[data-vcard] [data-vdiv]{border-top:none!important;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent) top/100% 1px no-repeat}
+@media (prefers-reduced-motion:reduce){[data-vcard],[data-vcard]::after{animation:none}}
+
+</style>
+<script>
+(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;let cur=null,raf=0,ev=null;
+const reset=el=>{el.style.removeProperty('--rx');el.style.removeProperty('--ry');setTimeout(()=>{if(el!==cur)el.removeAttribute('data-vtilt')},260)};
+document.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const el=ev.target.closest&&ev.target.closest('[data-vcard]');if(cur&&cur!==el){const o=cur;cur=null;reset(o)}if(!el||el.querySelector('.sirkel-unlock'))return;cur=el;el.setAttribute('data-vtilt','');const r=el.getBoundingClientRect();const x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;el.style.setProperty('--ry',(x*9).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*7).toFixed(2)+'deg')})},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>{if(cur){const o=cur;cur=null;reset(o)}});
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'&&cur){const o=cur;cur=null;reset(o)}},true);})();
+</script>
+  <script type="text/babel" src="vibe-final-nordisk/final-confetti.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-guide.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-rate.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-instructors.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-course.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-centers.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-year-data.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-year-wheel.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-year.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-basics.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-sound.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-breath.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-loading.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-legal.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-listen.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-listen-player.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-time.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-gift.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-gift-recv.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/final-lock.jsx"></script>
+  <link rel="stylesheet" href="vibe-final-nordisk/nordisk.css">
+  <script type="text/babel" src="vibe-final-nordisk/nk-ui.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/nk-home.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/nk-explore.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/nk-sleep.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/nk-live.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/nk-me.jsx"></script>
+  <script type="text/babel" src="vibe-final-nordisk/nk-need.jsx"></script>
+  <script type="text/babel">
+    function ProfileScreen({ nav }) {
+      const go = nav || (() => {});
+      const rows = [
+        ['bookmark', tr('Bibliotek', 'Library'), '', 'library'],
+        ['graduation-cap', tr('Mine kurs', 'My courses'), tr('3 aktive', '3 active'), 'courses'],
+        ['bell', tr('Påminnelser', 'Reminders'), tr('kl. 07:30', '07:30')],
+        ['download', tr('Nedlastinger', 'Downloads'), tr('6 økter', '6 sessions')],
+        ['shield-check', tr('Personvern', 'Privacy'), tr('Trygg & privat', 'Safe & private')],
+        ['circle-help', tr('Hjelp & støtte', 'Help & support'), ''],
+      ];
+      return (
+        <ScreenBody>
+          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 28 }}>{tr('Profil', 'Profile')}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 18,
+            background: 'var(--surface)', borderRadius: 20, padding: 16, boxShadow: 'var(--sh-sm)' }}>
+            <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--grad-brand)',
+              display: 'grid', placeItems: 'center', color: 'var(--on-brand)', fontFamily: 'var(--font-display)', fontSize: 22 }}>M</div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 16, color: 'var(--ink)' }}>Malin Berg</div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 12.5, color: 'var(--ink-3)' }}>{tr('5 dager på rad · VIBE Premium', '5-day streak · VIBE Premium')}</div>
+            </div>
+          </div>
+          <div style={{ background: 'var(--surface)', borderRadius: 20, marginTop: 16, boxShadow: 'var(--sh-sm)', overflow: 'hidden' }}>
+            {rows.map(([ic, t, v, dest], i) => (
+              <div key={t} onClick={() => dest && go(dest)} className={dest ? 'vibe-press' : ''} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '15px 16px',
+                borderTop: i ? '1px solid var(--hairline-2)' : 'none', cursor: dest ? 'pointer' : 'default' }}>
+                <Icon name={ic} size={20} color="var(--brand-violet)" />
+                <span style={{ flex: 1, fontFamily: 'var(--font-ui)', fontSize: 14.5, color: 'var(--ink)' }}>{t}</span>
+                <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12.5, color: 'var(--ink-3)' }}>{v}</span>
+                <Icon name="chevron-right" size={18} color="var(--ink-3)" />
+              </div>
+            ))}
+          </div>
+        </ScreenBody>
+      );
+    }
+
+    const DARK = new Set(['home', 'onboarding', 'session', 'player', 'breathplay', 'sleep', 'video', 'clip', 'soundplayer', 'giftlanding', 'breathdone', 'liveroom', 'vvthreshold', 'listenplay']);
+    const FLI_NOMINI = new Set(['video', 'session', 'player', 'breathplay', 'clip', 'soundplayer', 'giftlanding', 'breathdone', 'liveroom', 'basics', 'paywall', 'chat', 'guide', 'vvthreshold']);
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "skipOnboarding": false,
+      "signedIn": false,
+      "termsAccepted": "Ja",
+      "draftMode": "Av",
+      "obRing": false,
+      "weather": "Klar",
+      "timeSlot": "Kveld",
+      "weekday": "Auto",
+      "vvPresence": "Følgende",
+      "vvAdjusted": false,
+      "vvAfterMoment": true,
+      "vvRitual": true,
+      "vvGuideCard": true,
+      "vvScreen": "10 · Veileder-ruting",
+      "ratePopup": true,
+      "liveNow": true,
+      "liveNone": false,
+      "loaderOnStart": true,
+      "loaderStyle": "Tegnes",
+      "loaderSec": 3.5,
+      "skeleton": "Lysbølge",
+      "skelOnNav": false,
+      "skelSec": 1.8,
+      "fyMonth": "Auto (i dag)",
+      "fyDensity": "Fullt",
+      "fyUser": "Gjest",
+      "fyLens": "Ingen",
+      "fyGreeting": true,
+      "fyAway": false,
+      "ftToday": true,
+      "ftContent": "Alle seks har innhold",
+      "ftFilter": "",
+      "ftDoneHverdag": false,
+      "ftDoneStyrke": false,
+      "ftDoneSomatisk": false,
+      "ftDoneMeditasjon": true,
+      "ftDonePust": false,
+      "ftDoneHypnose": false,
+      "widgetLyd": "Av",
+      "widgetVideo": "Av",
+      "lytteInnhold": "enkeltøkt",
+      "lytteOpptak": "kun stemme",
+      "lytteFase": "veiledning",
+      "gaveRolle": "mottaker",
+      "gaverIgjen": "3",
+      "gaveMottaker": "ny bruker",
+      "gavePeriode": "ikke startet",
+      "gaveKort": "vist",
+      "tidIdag": "8 min",
+      "tidMidtfelt": "dager på rad",
+      "tidRad": "1",
+      "tidBruker": "aktiv",
+      "tidDag": "tirsdag",
+      "sovnInnhold": "begge grupper",
+      "uttrykk": "Auto",
+      "tekst": "Standard"
+    }/*EDITMODE-END*/;
+    const VV_LVL = { 'Stille': 'stille', 'Lyttende': 'lyttende', 'Følgende': 'folgende' };
+    const VV_LVL_LABEL = { stille: 'Stille', lyttende: 'Lyttende', folgende: 'Følgende' };
+    /* etter-øyeblikket før fullføringsskjermen — én sann linje, aldri tall */
+    function VvDoneWrap({ params, onDone, onExplore, enabled }) {
+      const [shown, setShown] = React.useState(!enabled);
+      const line = React.useMemo(() => { const l = VV_AFTER_LINES[Math.floor(Math.random() * VV_AFTER_LINES.length)]; return tr(l[0], l[1]); }, []);
+      return <>{!shown && <VvAfterMoment line={line} onDone={() => setShown(true)} />}<BreathDone params={params} onDone={onDone} onExplore={onExplore} /></>;
+    }
+
+    function App() {
+      window.useLang();
+      const [tw, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      /* praksistyper: komponentene leser tweak-tilstanden synkront under render */
+      window.FT_TW = tw; window.__ftSetTweak = setTweak;
+      window.FLI_TW = { content: tw.lytteInnhold, master: tw.lytteOpptak, phase: tw.lytteFase };
+      window.FTM_TW = { today: tw.tidIdag, mid: tw.tidMidtfelt, streak: tw.tidRad, user: tw.tidBruker, day: tw.tidDag };
+      window.FGI_TW = { role: tw.gaveRolle, left: tw.gaverIgjen, recv: tw.gaveMottaker, period: tw.gavePeriode, card: tw.gaveKort };
+      const [booted, setBooted] = React.useState(TWEAK_DEFAULTS.skipOnboarding);
+      const [splash, setSplash] = React.useState(TWEAK_DEFAULTS.skipOnboarding ? 0 : 1);
+      const [splashStage, setSplashStage] = React.useState('splash');
+      const [phase, setPhase] = React.useState('login');
+      /* lasting (tweaks): logo-lasting ved oppstart / på knapp, skeleton ved navigasjon */
+      /* splashen er selve oppstarten; logo-lastingen vises ved oppstart kun når splashen hoppes over */
+      const startLoader = !!(TWEAK_DEFAULTS.loaderOnStart && TWEAK_DEFAULTS.skipOnboarding);
+      const [loader, setLoader] = React.useState(startLoader ? 1 : 0);
+      const [loaderCover, setLoaderCover] = React.useState(startLoader);
+      const [skel, setSkel] = React.useState(null);
+      const [skelCover, setSkelCover] = React.useState(false);
+      const SKEL_KIND = { home: 'home', explore: 'grid', sleep: 'list', live: 'list', profile: 'list' };
+      const runLoader = () => { setLoader(Date.now()); setLoaderCover(true); };
+      const runSkel = (kind, force) => { if (!booted || (!force && !tw.skelOnNav)) return; setSkel({ key: Date.now(), kind }); setSkelCover(true); };
+      /* tweak: hopp rett til hjemskjermen (login + seremoni hoppes over) */
+      React.useEffect(() => {
+        if (tw.skipOnboarding) { welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setBooted(true); setSplash(0); }
+        else { setBooted(false); setPhase('login'); setSplash(s => s || Date.now()); }
+      }, [tw.skipOnboarding]);
+      const [profile, setProfile] = React.useState(null);
+      const [tab, setTab] = React.useState('home');
+      const [stack, setStack] = React.useState([]);
+      /* kveld og natt (tidsrommet) gir nattmodus automatisk — splash, landing og hjem får samme nattehimmel. Bryteren på hjem overstyrer. */
+      const autoNight = () => { const s = typeof nhSlot === 'function' ? nhSlot(tw.timeSlot, tw.weekday) : null; return !!s && (s.id === 'kveld' || s.id === 'natt'); };
+      /* Nordisk: seks uttrykk. Årstid etter måned, dag/kveld etter tidsrom; Innstillinger (Visning) og tweaken «Uttrykk» kan overstyre. Søvn-fanen er alltid mørk. */
+      const nkSet = useNkSet();
+      const nkForced = NK_UTTRYKK[tw.uttrykk];
+      const mode0 = nkForced ? (nkForced === 'night' ? 'night' : 'day') : nkSet.view === 'day' ? 'day' : nkSet.view === 'night' ? 'night' : (autoNight() ? 'night' : 'day');
+      const nkOnSleep = stack.length === 0 && tab === 'sleep';
+      const mode = nkOnSleep ? 'night' : mode0;
+      const nkExprNow = nkOnSleep ? 'sleep' : mode === 'night' ? 'night' : ((nkForced && nkForced !== 'night' ? nkForced : null) || nkSeason());
+      const setMode = (m) => nkSetView(m === 'night' ? 'night' : 'day');
+      /* dag ⇄ natt: det nye temaet åpner seg som en sirkel fra bryteren (View Transitions), mens himmelen under spiller skumringen live */
+      const switchMode = React.useCallback((m) => {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!document.startViewTransition || reduce) { setMode(m); return; }
+        /* kun telefonskjermen: den får eget view-transition-navn, sirkelen regnes i skjermens koordinater */
+        const scr = document.querySelector('[data-phone-screen]'); if (!scr) { setMode(m); return; }
+        const b = scr.getBoundingClientRect(), p = window.__vtPt || { x: b.left + b.width / 2, y: b.top + 120 }, de = document.documentElement;
+        const k = b.width / (scr.offsetWidth || b.width) || 1, w = scr.offsetWidth, ht = scr.offsetHeight;   // telefonen kan være skalert i forhåndsvisningen
+        const px = Math.max(0, Math.min(w, (p.x - b.left) / k)), py = Math.max(0, Math.min(ht, (p.y - b.top) / k));
+        de.style.setProperty('--vt-x', px + 'px'); de.style.setProperty('--vt-y', py + 'px');
+        de.style.setProperty('--vt-r', Math.hypot(Math.max(px, w - px), Math.max(py, ht - py)) + 'px');
+        scr.style.viewTransitionName = 'fi-screen';
+        de.dataset.vt = m;
+        const vt = document.startViewTransition(() => { ReactDOM.flushSync(() => setMode(m)); });
+        vt.finished.finally(() => { delete de.dataset.vt; scr.style.viewTransitionName = ''; });
+      }, []);
+      /* Veiviseren — nærvær (samtykke), stille justering, livline */
+      const vvPresence = VV_LVL[tw.vvPresence] || null;
+      const setPresence = (lvl) => setTweak('vvPresence', VV_LVL_LABEL[lvl] || 'Ikke valgt');
+      const [whySeen, setWhySeen] = React.useState(false);
+      const [whyOpen, setWhyOpen] = React.useState(false);
+      const [lifeline, setLifeline] = React.useState(false);
+      const [ritualDone, setRitualDone] = React.useState(false);
+      const [ceremonyDemo, setCeremonyDemo] = React.useState(false);
+      const [afterDemo, setAfterDemo] = React.useState(false);
+      const [vvAfterCeremony, setVvAfterCeremony] = React.useState(null); // hva som skal åpnes når seremonien er ferdig
+      const vvOpen = (name, params) => { if (vvPresence) push(name, params); else setVvAfterCeremony({ name, params }); };
+      const vvHome = { adjusted: tw.vvAdjusted && vvPresence && vvPresence !== 'stille', whySeen, onWhy: () => setWhyOpen(true), onMemory: () => vvOpen('vvmemory'),
+        ritual: tw.vvRitual && !ritualDone && vvPresence && vvPresence !== 'stille', onRitual: () => setRitualDone(true), guideCard: tw.vvGuideCard };
+      /* én flate av gangen — tweaken ruter rett til den valgte Veiviser-flaten */
+      const vvScreenRef = React.useRef(tw.vvScreen);
+      React.useEffect(() => {
+        if (tw.vvScreen === vvScreenRef.current) return;
+        vvScreenRef.current = tw.vvScreen;
+        setCeremonyDemo(false); setAfterDemo(false); setLifeline(false); setWhyOpen(false); setVvAfterCeremony(null);
+        const ensure = () => { if (!vvPresence) setTweak('vvPresence', 'Lyttende'); };
+        const home = () => { setStack([]); setTab('home'); };
+        switch (tw.vvScreen) {
+          case 'Ingen': setStack([]); break;
+          case '1 · Samtykke-seremonien': home(); setTweak('vvPresence', 'Ikke valgt'); setCeremonyDemo(true); break;
+          case '2 · Nærværsvelgeren': ensure(); setStack([{ name: 'vvpresence' }]); break;
+          case '3 · Hukommelsen': ensure(); setStack([{ name: 'vvmemory' }]); break;
+          case '4 · «Hvorfor»-avsløringen': ensure(); setTweak('vvAdjusted', true); setWhySeen(false); home(); setTimeout(() => setWhyOpen(true), 400); break;
+          case '5 · Samtale → pust': ensure(); setStack([{ name: 'chat', params: {} }]); break;
+          case '6 · Etter-øyeblikket': ensure(); home(); setAfterDemo(true); break;
+          case '7 · Den åpne døren': ensure(); setStack([{ name: 'vvthreshold' }]); break;
+          case '8 · Livlinen': setStack([]); setLifeline(true); break;
+          case '9 · Ritualforslaget': ensure(); setTweak('vvRitual', true); setRitualDone(false); home(); break;
+          case '10 · Veileder-ruting': ensure(); setTweak('vvGuideCard', true); home(); break;
+        }
+      }, [tw.vvScreen]);
+      const [guide, setGuide] = React.useState(null);
+      const [member, setMember] = React.useState(false);
+      /* Årshjulet: måned · innholdstetthet · brukertilstand · linse (tweaks) */
+      React.useEffect(() => { setMember(tw.fyUser === 'Medlem'); }, [tw.fyUser]);
+      const fyCfg = fyConfig(tw, member);
+      window.__fyOpen = (name, opts) => { welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setBooted(true); setSplash(0); if (opts) Object.keys(opts).forEach(k => setTweak(k, opts[k])); setStack(name ? [{ name }] : []); };
+      const [planInfo, setPlanInfo] = React.useState(null);
+      // every account gets an auto-generated Vibe username (from login first name), editable in profile
+      const [username, setUsername] = React.useState(() => genUsername((profile && profile.name && profile.name.split(' ')[0]) || 'Malin'));
+      // forum threads live in App state so new posts / replies / moderation persist across navigation
+      const [forumThreads, setForumThreads] = React.useState(() => FORUM_THREADS.map(t => ({ ...t, replies: t.replies.slice() })));
+      const [forumCompose, setForumCompose] = React.useState(null); // null | { channel }
+      const forumReply = (id, reply) => setForumThreads(ts => ts.map(t => t.id === id ? { ...t, replies: [...t.replies, reply] } : t));
+      const forumPin = (id) => setForumThreads(ts => ts.map(t => t.id === id ? { ...t, pinned: !t.pinned } : t));
+      const forumCloseThread = (id) => setForumThreads(ts => ts.map(t => t.id === id ? { ...t, closed: !t.closed } : t));
+      const forumRemove = (id) => { setForumThreads(ts => ts.filter(t => t.id !== id)); back(); };
+      const forumCreate = ({ channel, title, body }) => {
+        const id = 't' + Date.now();
+        setForumThreads(ts => [{ id, channel, title, author: username, instr: false, time: 'nå nettopp', time_en: 'just now', pinned: false, closed: false, reacts: 0, body, body_en: body, replies: [], mine: true }, ...ts]);
+        setForumCompose(null); push('forumthread', { id });
+      };
+      const [devices, setDevices] = React.useState(window.FU_WEARABLES);
+      const [wearSheet, setWearSheet] = React.useState(false);
+      const wearShownRef = React.useRef(false);
+      const [welcome, setWelcome] = React.useState(false);
+      const welcomeShownRef = React.useRef(false);
+      /* bevegelse mellom skjermer: den gamle skjermen klones og oppløses mens den nye lander */
+      const screenRef = React.useRef(null);
+      const navDir = React.useRef('tab');
+      const FX_MODAL = new Set(['session', 'player', 'breathplay', 'video', 'clip', 'soundplayer', 'guide', 'chat', 'paywall', 'liveroom', 'giftlanding', 'breathdone', 'basics', 'listenplay']);
+      const fxGhost = (dir) => {
+        navDir.current = dir;
+        const el = screenRef.current;
+        if (!el || !el.parentNode || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+        const g = el.cloneNode(true);
+        g.className = 'fx-out-' + dir; g.removeAttribute('data-screen-label');
+        g.style.pointerEvents = 'none'; g.style.zIndex = (dir === 'back' || dir === 'down') ? 3 : 0; g.setAttribute('aria-hidden', 'true');
+        const src = el.querySelectorAll('.vibe-scroll'), dst = g.querySelectorAll('.vibe-scroll');
+        el.parentNode.insertBefore(g, el.nextSibling);
+        src.forEach((s, i) => { if (dst[i]) { dst[i].scrollTop = s.scrollTop; dst[i].scrollLeft = s.scrollLeft; } });
+        setTimeout(() => g.remove(), 560);
+      };
+      const push = (name, params) => { if (name === 'sleep') return changeTab('sleep'); fxGhost(FX_MODAL.has(name) ? 'up' : 'fwd'); if (!FX_MODAL.has(name) && !DARK.has(name)) runSkel('list'); setStack(s => [...s, { name, params: params || {} }]); };
+      const back = () => { const t = stack[stack.length - 1]; fxGhost(t && FX_MODAL.has(t.name) ? 'down' : 'back'); setStack(s => s.slice(0, -1)); };
+      const changeTab = (t) => { if (t === tab && !stack.length) return; fxGhost('tab'); setStack([]); setTab(t); runSkel(SKEL_KIND[t] || 'list'); };
+      const setDevStatus = (id, status) => setDevices(ds => ds.map(d => d.id === id ? { ...d, status } : d));
+      const connected = devices.some(d => d.status !== 'connect');
+      const goMembership = () => push('membership');
+      const [celebrateJoin, setCelebrateJoin] = React.useState(false);
+      const goPaywall = () => push('paywall');
+      const doJoin = (info) => { setMember(true); if (info && info.tier) setPlanInfo(info); else setPlanInfo({ tier: 'standard', billing: 'aar', founding: true }); };
+      const selectPlan = (info) => { doJoin(info); setStack([{ name: 'membership' }]); setCelebrateJoin(true); setTimeout(() => setCelebrateJoin(false), 150); };
+      /* synkront under render (ikke i en effekt) — glass-primitivene leser temaet fra .stage mens de tegner */
+      { const st = document.querySelector('.stage'); if (st) { if (st.getAttribute('data-vibe-mode') !== mode) st.setAttribute('data-vibe-mode', mode); if (st.getAttribute('data-nk') !== nkExprNow) st.setAttribute('data-nk', nkExprNow); const nt = tw.tekst === 'Stor' ? 'stor' : 'standard'; if (st.getAttribute('data-nk-text') !== nt) st.setAttribute('data-nk-text', nt); } }
+      /* first time the user lands on home after onboarding, welcome them with a
+         short video greeting from the founder; the wearable invite follows after. */
+      React.useEffect(() => {
+        if (!booted || welcomeShownRef.current) return;
+        welcomeShownRef.current = true;
+        const t = setTimeout(() => setWelcome(true), 480);
+        return () => clearTimeout(t);
+      }, [booted]);
+      const closeWelcome = () => {
+        setWelcome(false);
+        if (!wearShownRef.current) {
+          wearShownRef.current = true;
+          setTimeout(() => setWearSheet(true), 2600);
+        }
+      };
+
+      window.__nkGo = (name, params) => { welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setBooted(true); setSplash(0); navDir.current = 'none'; setStack(name ? [{ name, params: params || {} }] : []); };
+      window.__nkTab = (t) => { setStack([]); setTab(t); };
+      const top = stack[stack.length - 1];
+      const fliTopListen = !!top && ['video', 'session', 'videodetail'].includes(top.name) && fliIs(top.params);
+      const fliTopDark = fliTopListen && top.name === 'videodetail';
+      /* etter video/lyd: når en spiller forlates, spør «Likte du økten?» */
+      const [rate, setRate] = React.useState(null);
+      const prevTopRef = React.useRef(null);
+      React.useEffect(() => {
+        const PL = ['session', 'video', 'soundplayer', 'breathplay', 'clip'];
+        const p = prevTopRef.current;
+        if (tw.ratePopup && !window.__fiLock && p && PL.includes(p.name) && !(['video', 'session'].includes(p.name) && fliIs(p.params)) && (!top || top.name !== p.name)) {
+          const pr = p.params || {};
+          const t = setTimeout(() => setRate({ title: pr.title || (pr.id ? String(pr.id).replace(/^./, c => c.toUpperCase()) : null), id: pr.id, kind: p.name === 'soundplayer' ? 'sound' : p.name === 'breathplay' ? 'breath' : null }), top && top.name === 'breathdone' ? 1400 : 500);
+          prevTopRef.current = top || null;
+          return () => clearTimeout(t);
+        }
+        prevTopRef.current = top || null;
+      }, [top && top.name, stack.length]);
+      /* «gjort i dag»: kun fullførte økter gir hake på typen; nullstilles ved midnatt */
+      React.useEffect(() => {
+        if (!top || top.name !== 'breathdone' || !top.params || !top.params.session) return;
+        const s = top.params.session; const k = ftType({ title: s.kind === 'video' ? s.id : s.name, kind: s.kind });
+        if (k !== 'lyd') ftMarkDone(k);
+      }, [top && top.name]);
+      React.useEffect(() => {
+        let day = new Date().toDateString();
+        const id = setInterval(() => { const d = new Date().toDateString(); if (d !== day) { day = d; Object.values(FT_DONE_KEY).forEach(k => setTweak(k, false)); } }, 30000);
+        return () => clearInterval(id);
+      }, []);
+      /* låst skjerm med «Spilles nå» (tweaks Widget lyd / Widget video — aldri begge på) */
+      const lockKind = tw.widgetLyd === 'Guidet økt' ? 'guidet' : tw.widgetLyd === 'Lydlandskap' ? 'lyd' : tw.widgetVideo === 'Kursleksjon' ? 'video' : null;
+      const [lock, setLock] = React.useState(null);
+      window.__fiLock = !!lock;
+      React.useEffect(() => {
+        if (!lockKind) { setLock(l => (l && !l.leaving) ? { ...l, leaving: true } : l); return; }
+        window.__fiLock = true;
+        setLock(l => (l && l.kind === lockKind && !l.leaving) ? l : { key: Date.now(), kind: lockKind });
+        /* bak den slukkede skjermen: appen står klar på hjem */
+        const id = setTimeout(() => { welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setRate(null);
+          setLoader(0); setLoaderCover(false); setSkel(null); setSkelCover(false); setBooted(true); setSplash(0); navDir.current = 'none'; setTab('home'); setStack([]); }, 380);
+        return () => clearTimeout(id);
+      }, [lockKind]);
+      /* opplåsing: samme innhold, samme posisjon og tilstand — eller avslutningen hvis økten ble ferdig mens skjermen var låst */
+      const lockOpen = (s) => {
+        navDir.current = 'none'; const it = s.item;
+        if (s.done) setStack([{ name: 'breathdone', params: { session: it.session, minutes: it.minutes } }]);
+        else if (s.kind === 'lyd') setStack([{ name: 'soundplayer', params: { id: it.id, paused: !s.playing } }]);
+        else setStack([{ name: it.route, params: { ...it.params, resumeAt: s.t, resumePaused: !s.playing } }]);
+      };
+      /* «Din tid med VIBE»: pillen på Hjem åpner profilen; fullførte økter legger minutter til i dag */
+      window.__ftmOpen = () => changeTab('profile');
+      const ftmSeen = React.useRef(null);
+      React.useEffect(() => { if (top && top.name === 'breathdone' && ftmSeen.current !== top) { ftmSeen.current = top; ftmAdd((top.params && top.params.minutes) || 5); } });
+      React.useEffect(() => { ftmReset(); }, [tw.tidIdag, tw.tidBruker]);
+      /* «Gi VIBE i gave»: rollen åpner mottakerflyten, gaveperioden åpner medlemsinnholdet */
+      const fgiReady = () => { welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setRate(null); setLoader(0); setLoaderCover(false); setSkel(null); setSkelCover(false); setBooted(true); setSplash(0); navDir.current = 'none'; };
+      const fgiRef = React.useRef({ r: tw.gaveRolle, p: null });
+      React.useEffect(() => {
+        const o = fgiRef.current; fgiRef.current = { r: tw.gaveRolle, p: tw.gavePeriode };
+        if (o.r !== tw.gaveRolle) { if (tw.gaveRolle === 'mottaker') fgiOpenRecv('web'); else { fgiUi(null); fgiGiverBack(); } }
+        if (tw.gavePeriode === 'aktiv') { setMember(true); setPlanInfo({ tier: 'standard', billing: 'aar', gift: true }); }
+        else if (o.p === 'aktiv') { setMember(tw.fyUser === 'Medlem'); setPlanInfo(null); }
+      }, [tw.gaveRolle, tw.gavePeriode]);
+      /* lytteformatet: fullført økt går til den eksisterende avslutningen; tweakene Lytteinnhold og Fase åpner den valgte flaten */
+      window.__fliDone = (sess, m) => { navDir.current = 'none'; setStack(st => [...(st.length && st[st.length - 1].name === 'listenplay' ? st.slice(0, -1) : st), { name: 'breathdone', params: { session: sess, minutes: m } }]); };
+      const fliOpen = (player) => {
+        welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setRate(null);
+        setLoader(0); setLoaderCover(false); setSkel(null); setSkelCover(false); setBooted(true); setSplash(0); navDir.current = 'none';
+        const page = { name: 'video', params: fliDemo(tw.lytteInnhold === 'leksjon i lyttekurs' ? 'kurs' : 'enkel') };
+        setStack(player ? [page, { name: 'listenplay', params: {} }] : [page]);
+      };
+      const fliTwRef = React.useRef({ c: tw.lytteInnhold, f: tw.lytteFase });
+      React.useEffect(() => {
+        const r = fliTwRef.current; const cCh = r.c !== tw.lytteInnhold, fCh = r.f !== tw.lytteFase;
+        fliTwRef.current = { c: tw.lytteInnhold, f: tw.lytteFase };
+        const after = tw.lytteFase === 'etter veiledningen';
+        if (cCh) { fliStop(); if (after) fliPhase(true); fliOpen(after); }
+        else if (fCh) { fliPhase(after); if (after) fliOpen(true); }
+      }, [tw.lytteInnhold, tw.lytteFase]);
+      const current = booted ? (top ? top.name : tab) : 'onboarding';
+      useFgi(); const fgiOn = !!(FGI.ui && (FGI.ui.kind === 'give' || FGI.ui.kind === 'recv'));
+      const phoneDark = fgiOn ? (FGI.ui.light ? false : mode === 'night') : !booted ? (splashStage === 'legal' ? mode === 'night' : (splashStage !== 'splash' || mode === 'night')) : current === 'home' ? (mode === 'night') : (DARK.has(current) || fliTopDark);
+
+      /* snarvei fra tweaks: rett til vilkår-skjermene, også midt i innloggingen */
+      const openLegal = (start) => { welcomeShownRef.current = true; wearShownRef.current = true; setWelcome(false); setWearSheet(false); setBooted(true); setSplash(0); setStack([{ name: 'legal', params: { start } }]); };
+      function renderTab() {
+        switch (tab) {
+          case 'home': return <NkHomeScreen nav={push} onTab={changeTab} mode={mode} timeSlot={tw.timeSlot} weekday={tw.weekday} vv={vvHome} onGuide={() => push('guide')} />;
+          case 'explore': return <NkExploreScreen nav={push} onTab={changeTab} member={member} fy={fyCfg} />;
+          case 'sleep': return <NkSleepScreen nav={push} />;
+          case 'live': return <NkLiveScreen nav={push} member={member} onJoin={goPaywall} />;
+          case 'profile': return <NkMeScreen nav={push} member={member} planInfo={planInfo} username={username} onUsername={setUsername} />;
+          default: return null;
+        }
+      }
+      function renderStack(s) {
+        switch (s.name) {
+          case 'session': if (fliIs(s.params)) return <FiListenSession params={s.params} nav={push} onBack={back} />; return <VideoPlayer video={s.params} onBack={back} onPlayNext={(nv) => push('video', nv)}
+            onFinish={(sess, m) => setStack(st => [...st.slice(0, -1), { name: 'breathdone', params: { session: sess, minutes: m } }])} />;
+          case 'player': return <PlayerScreen onClose={back} />;
+          case 'breath': return <BreathHub onBack={back} onOpen={(id, extra) => push('breathplay', { id, ...(extra || {}) })} />;
+          case 'breathplay': return <FiBreathPlayer tech={s.params} onClose={back}
+            onPreviewGift={(sess, greeting) => push('giftlanding', { session: sess, from: 'Malin', greeting })}
+            onFinish={(sess, m, tog) => setStack(st => { const c = st.slice(0, -1); return [...c, { name: 'breathdone', params: { session: sess, minutes: m, together: tog, gift: s.params.gift } }]; })} />;
+          case 'courses': return <Courses onOpenInstr={(id) => push('instructor', { id })} onOpenIntro={() => push('healthcourse')} onBack={back} onOpenCourse={(c) => push('course', c)} onOpenVideo={(v) => push('videodetail', v)} />;
+          case 'clip': return <NhClipPlayer params={s.params} onClose={back} onCourse={(co) => setStack(st => [...st.slice(0, -1), { name: 'course', params: co }])} />;
+          case 'course': return <FiCourseDetail nav={push} course={s.params} onBack={back} onPlayClip={(p) => push('clip', p)} onPlay={(ep) => push('video', { title: (ep && ep.title) || s.params.title, series: s.params.title, instr: s.params.instr, role: s.params.role, scene: s.params.scene, dur: (ep && ep.dur) || '10 min', epNum: (ep && ep.n) || 1, n: s.params.n, scat: s.params.cat, course: s.params })} />;
+          case 'videodetail': if (fliIs(s.params)) return <FiListenSession params={s.params} nav={push} onBack={back} />; return <FiCourseDetail kind="okt" nav={push} course={s.params} onBack={back} onPlay={(v) => push('video', { title: v.title, instr: v.instr, role: v.role, scene: v.scene, dur: v.dur, cat: v.cat, intro: true })} />;
+          case 'library': return <Library onBack={back} onOpen={() => push('session', {})} nav={push} />;
+          case 'sleep': return <Sleep onBack={back} onPlay={() => push('session', { title: 'Guidet innsovning', instr: 'Sofie Birkeland', role: 'søvnveileder', scene: 'rest', dur: '20 min', cat: 'Søvn' })} onOpenSound={(id) => push('soundplayer', { id })} onOpenVideo={(v) => push('videodetail', v)} sovn={tw.sovnInnhold} />;
+          case 'search': return <Search fi onBack={back} onOpen={(r) => push('session', r ? { title: r.t, scene: r.sc, dur: r.m, cat: r.cat } : {})} onAskAI={() => push('chat', {})} />;
+          case 'chat': return vvPresence
+            ? <FiChat mode={mode} seed={s.params.seed} onBack={back} onLifeline={() => setLifeline(true)}
+                onGuide={() => setStack(st => [...st.slice(0, -1), { name: 'instructor', params: { id: 'ingrid' } }])}
+                onHandover={() => setStack(st => [...st.slice(0, -1), { name: 'breathplay', params: { id: 'koherent' } }])} />
+            : <VvCeremony mode={mode} onDone={(lvl) => setPresence(lvl)} onSkip={() => setPresence('stille')} />;
+          case 'vvmemory': return <VvMemory mode={mode} onBack={back} onPresence={() => push('vvpresence')} />;
+          case 'vvpresence': return <VvPresenceScreen mode={mode} value={vvPresence} onChange={setPresence} onBack={back} afterMoment={tw.vvAfterMoment} onAfterMoment={(v) => setTweak('vvAfterMoment', v)} />;
+          case 'vvthreshold': return <VvThreshold onNotNow={back} onLand={() => setStack(st => [...st.slice(0, -1), { name: 'breathplay', params: { id: 'koherent' } }])} />;
+          case 'events': return <FutureEvents nav={push} onBack={back} member={member} onJoin={goPaywall} />;
+          case 'event': return <FutureEventDetail event={s.params} nav={push} onBack={back} member={member} onJoin={goPaywall} />;
+          case 'instructor': return <FiInstrBio instr={s.params} nav={push} onBack={back} member={member} onJoin={goPaywall} />;
+          case 'collection': return <FutureCollection collection={s.params} nav={push} onBack={back} member={member} onJoin={goPaywall} />;
+          case 'wearables': return <FutureWearables onBack={back} devices={devices} onChange={setDevStatus} />;
+          case 'membership': return <FutureMembership onBack={back} nav={push} member={member} planInfo={planInfo} onJoin={doJoin} onSeePlans={goPaywall} celebrate={celebrateJoin} />;
+          case 'paywall': return <FuturePaywall onBack={back} currentPlan={planInfo} onSelect={selectPlan} />;
+          case 'healthcourse': return <HealthCourse title="VIBE Intro" onClose={back} onPractice={(d) => push(d)} onExplore={() => changeTab('explore')} />;
+          case 'season': return <FySeasonScreen fy={fyCfg} nav={push} onBack={back} onJoin={goPaywall} onLibrary={() => push('library')} />;
+          case 'basics': return <FiBasicsFlow onClose={back} />;
+          case 'settings': return <NkSettingsScreen onBack={back} />;
+          case 'typelist': return <FtTypeList type={s.params.type} nav={push} onBack={back} />;
+          case 'need': return <FiNeedScreen need={s.params && s.params.need} nav={push} onBack={back} />;
+          case 'needlist': return <FiNeedList need={s.params.need} act={s.params.act} tm={s.params.tm} sovn={tw.sovnInnhold} nav={push} onBack={back} />;
+          case 'instructors': return <FiInstructors nav={push} onBack={back} />;
+          case 'legal': return <FlFlow start={(s.params && (s.params.start || s.params.doc)) || 'hub'} onClose={back} onAccept={() => { setTweak('termsAccepted', 'Ja'); back(); }} />;
+          case 'liveall': return <FiLiveAll nav={push} onBack={back} view={s.params.view} />;
+          case 'discover': return <FutureDiscover nav={push} member={member} onJoin={goPaywall} onOpenPlayer={() => push('player')} />;
+          case 'guide': return <FiGuideScreen onOpenChat={(seed) => push('chat', { seed })} onBack={back} onMemory={() => push('vvmemory')} />;
+          case 'video': if (fliIs(s.params)) return <FiListenSession params={s.params} nav={push} onBack={back} />; return <VideoPlayer nav={push} video={s.params} onBack={back} onPlayNext={(nv) => push('video', nv)}
+            onFinish={(sess, m) => setStack(st => [...st.slice(0, -1), { name: 'breathdone', params: { session: sess, minutes: m } }])} />;
+          case 'subscription': return <Subscription onBack={back} variant="future" member={member} planInfo={planInfo} onJoin={goPaywall} onManageMembership={() => push('membership')} onChangePlan={goPaywall} />;
+          case 'sound': return <SoundHub onBack={back} onOpen={(id) => push('soundplayer', { id })} />;
+          case 'gifts': return <FgiGifts onBack={back} />;
+          case 'listenplay': return <FiListenPlayer params={s.params} onClose={back} nav={push} />;
+          case 'soundplayer': return <FiSoundPlayer mode={s.params} onClose={back} />;
+          case 'giftlanding': return <GiftLanding params={s.params} onClose={back}
+            onExperience={(sess) => push(sess.kind === 'sound' ? 'soundplayer' : 'breathplay', sess.kind === 'sound' ? { id: sess.id } : { id: sess.id, gift: true })} />;
+          case 'breathdone': return <VvDoneWrap params={s.params} onDone={back} onExplore={() => changeTab('explore')} enabled={tw.vvAfterMoment && !!vvPresence && vvPresence !== 'stille'} />;
+          case 'community': return <CommunityRoom username={username} member={member} planInfo={planInfo} onJoin={goPaywall} onBack={back} onUsername={setUsername} onForum={() => push('forum')}
+            onTogether={(c) => push('breathplay', { id: 'koherent', together: { name: c.name || c.username, initial: ((c.name || c.username)[0] || 'V').toUpperCase() } })}
+            onOpenShared={(item) => { if (item.kind === 'sound') push('soundplayer', { id: item.id }); else if (item.kind === 'breath') push('breathplay', { id: item.id }); else push('video', { title: item.name, scene: item.scene, cat: 'Kurs', dur: '12 min', instr: 'Ingrid Solberg', role: 'instruktør' }); } } />;
+          case 'livecourse': return <LiveCourseDetail course={s.params} nav={push} onBack={back} member={member} onJoin={goPaywall} onEnter={() => push('liveroom', s.params)} />;
+          case 'liveroom': return <LiveRoom course={s.params} username={username} onLeave={back} />;
+          case 'forum': return <ForumHome member={member} threads={forumThreads} nav={push} onBack={back} onJoin={goPaywall} onNew={(ch) => setForumCompose({ channel: ch })} />;
+          case 'forumchannel': return <ForumChannel channel={s.params} threads={forumThreads} nav={push} onBack={back} onNew={(ch) => setForumCompose({ channel: ch })} />;
+          case 'forumthread': return <ForumThread thread={s.params} threads={forumThreads} username={username} nav={push} onBack={back} onReply={forumReply} onPin={forumPin} onClose={forumCloseThread} onRemove={forumRemove} />;
+          case 'shop': return <VibeShop onBack={back} onOpen={(p) => push('product', { p })} onOpenBag={() => push('bag')} />;
+          case 'product': return <VibeProduct product={s.params.p} onBack={back} onOpenBag={() => push('bag')} />;
+          case 'bag': return <VibeBag onBack={back} onCheckout={() => push('checkout')} />;
+          case 'checkout': return <VibeCheckout onBack={back} onDone={() => setStack([{ name: 'shop' }])} />;
+          default: return null;
+        }
+      }
+
+      return (
+        <PhoneFrame dark={phoneDark}>
+          {splash && !loaderCover ? <div style={{ position: 'absolute', inset: 0, zIndex: 35 }}>
+            {/* splash: merket tegnes i lys → himmelen stiger fram → landing (Vipps · Apple · Google · Se deg rundt) → kryssfade inn på hjemmen */}
+            <FiSplash key={splash} mode={mode} weather={tw.weather} timeSlot={tw.timeSlot} weekday={tw.weekday} signedIn={tw.signedIn} termsOk={tw.termsAccepted === 'Ja'} onAcceptTerms={() => setTweak('termsAccepted', 'Ja')} onStage={setSplashStage}
+              onPrepare={() => { welcomeShownRef.current = true; wearShownRef.current = true; setBooted(true); }}
+              onDone={(p) => { if (p) setProfile(pr => ({ ...(pr || {}), name: p.name })); if (window.__fgiAfterLogin) window.__fgiAfterLogin(p);
+                welcomeShownRef.current = true; wearShownRef.current = true; setBooted(true); setTimeout(() => setSplash(0), 900); }} />
+          </div> : null}
+          {booted && <NkBackdrop photo={!top} />}
+          {booted && skel && <FiSkeleton key={skel.key} kind={skel.kind} variant={tw.skeleton} mode={mode} duration={tw.skelSec} onReveal={() => setSkelCover(false)} onDone={() => setSkel(null)} />}
+          {loader ? <FiLoader key={loader} variant={tw.loaderStyle} mode={mode} duration={tw.loaderSec} onReveal={() => setLoaderCover(false)} onDone={() => setLoader(0)} /> : null}
+          {booted && !loaderCover && !skelCover && <div ref={screenRef} key={current + stack.length} className={'fx-in-' + navDir.current} style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
+            {top ? renderStack(top) : renderTab()}</div>}
+          {booted && !top && <SoundMiniBar onOpen={(id) => push('soundplayer', { id })} />}
+          {booted && <FiListenMini raised={!top} hide={!!lock || (!!top && (top.name === 'listenplay' || (FLI_NOMINI.has(top.name) && !fliTopListen)))} onOpen={() => push('listenplay', {})} />}
+          {booted && !top && <NkTabBar active={tab} onChange={changeTab} />}
+          {booted && guide && <IntentionGuide intent={guide} onClose={() => setGuide(null)} />}
+          {booted && wearSheet && <CoursePrompt onOpen={() => { setWearSheet(false); push('healthcourse'); }} onLater={() => setWearSheet(false)} />}
+          {booted && welcome && <WelcomeVideo onClose={closeWelcome} />}
+          {booted && top && top.params && top.params.nhFilter && NH_CAT_LABEL[top.name] && <NhModeFilterChip mode={top.params.nhFilter} cat={tr(NH_CAT_LABEL[top.name][0], NH_CAT_LABEL[top.name][1])} onClear={() => setStack(st => st.map((x, i) => i === st.length - 1 ? { ...x, params: { ...x.params, nhFilter: null } } : x))} />}
+          {booted && forumCompose && <ForumNewThread presetChannel={forumCompose.channel} username={username} onClose={() => setForumCompose(null)} onCreate={forumCreate} />}
+          {booted && !top && tab === 'home' && whyOpen && <VvWhyCard onClose={() => { setWhyOpen(false); setWhySeen(true); }} onReset={() => { setWhyOpen(false); setWhySeen(true); setTweak('vvAdjusted', false); }} />}
+          {booted && vvAfterCeremony && <VvCeremony mode={mode} onDone={(lvl) => { setPresence(lvl); const n = vvAfterCeremony; setVvAfterCeremony(null); push(n.name, n.params); }} onSkip={() => { setPresence('stille'); setVvAfterCeremony(null); }} />}
+          {booted && lifeline && <VvLifeline onClose={() => setLifeline(false)} />}
+          {booted && ceremonyDemo && <VvCeremony mode={mode} onDone={(lvl) => { setPresence(lvl); setCeremonyDemo(false); }} onSkip={() => { setPresence('stille'); setCeremonyDemo(false); }} />}
+          {booted && afterDemo && <VvAfterMoment line={tr(VV_AFTER_LINES[0][0], VV_AFTER_LINES[0][1])} onDone={() => setAfterDemo(false)} />}
+          {booted && rate && <FiRatePopup session={rate} name={(profile && profile.name && profile.name.split(' ')[0]) || 'Malin'} nav={push} onExplore={() => changeTab('explore')} onClose={() => setRate(null)} />}
+          <FgiHost name={(profile && profile.name && profile.name.split(' ')[0]) || 'Malin'} getApp={() => screenRef.current} nav={push}
+            onLogin={() => { setTweak({ signedIn: false, termsAccepted: 'Nei' }); setBooted(false); setStack([]); setTab('home'); setSplash(Date.now()); }}
+            onHome={() => { fgiReady(); setStack([]); setTab('home'); }} />
+          {lock && <FiLockScreen key={lock.key} kind={lock.kind} dismiss={!!lock.leaving} getApp={() => screenRef.current} onPrepare={lockOpen}
+            onCancel={() => { navDir.current = 'none'; setStack([]); }}
+            onUnlocked={(r) => { if (r && r.dismissed && typeof sndNowSet === 'function') sndNowSet(null); setLock(null); setTweak({ widgetLyd: 'Av', widgetVideo: 'Av' }); }} />}
+          <TweaksPanel>
+            <TweakSection label="Uttrykk" />
+            <TweakSelect label="Uttrykk" value={tw.uttrykk} options={['Auto', 'Vinter', 'Vår', 'Sommer', 'Høst', 'Kveld og natt']} onChange={(v) => setTweak('uttrykk', v)} />
+            <TweakRadio label="Tekststørrelse" value={tw.tekst} options={['Standard', 'Stor']} onChange={(v) => setTweak('tekst', v)} />
+            <TweakSection label="Splash" />
+            <TweakButton label="Spill av splash" onClick={() => { setBooted(false); setStack([]); setTab('home'); setSplash(Date.now()); }} />
+            <TweakButton label="Spill av splash om kvelden" onClick={() => { setTweak('timeSlot', 'Kveld'); setMode('night'); setBooted(false); setStack([]); setTab('home'); setSplash(Date.now()); }} />
+            <TweakSection label="Snarvei" />
+            <TweakButton label="Åpne vilkår og personvern (godkjenning)" onClick={() => openLegal('consent')} />
+            <TweakButton label="Åpne samleskjermen (lesemodus)" onClick={() => openLegal('hub')} />
+            <TweakSection label="Din tid med VIBE" />
+            <TweakSelect label="Tid i dag" value={tw.tidIdag} options={['0 min', '8 min', '45 min']} onChange={(v) => setTweak('tidIdag', v)} />
+            <TweakSelect label="Midtfelt" value={tw.tidMidtfelt} options={['dager på rad', 'dager denne uken']} onChange={(v) => setTweak('tidMidtfelt', v)} />
+            <TweakSelect label="Dager på rad" value={tw.tidRad} options={['3', '1', '0']} onChange={(v) => setTweak('tidRad', v)} />
+            <TweakSelect label="Bruker" value={tw.tidBruker} options={['aktiv', 'helt ny']} onChange={(v) => setTweak('tidBruker', v)} />
+            <TweakSelect label="Dag i dag" value={tw.tidDag} options={['tirsdag', 'søndag']} onChange={(v) => setTweak('tidDag', v)} />
+            <TweakSection label="Gave" />
+            <TweakSelect label="Gave: rolle" value={tw.gaveRolle} options={['giver', 'mottaker']} onChange={(v) => setTweak('gaveRolle', v)} />
+            <TweakSelect label="Gaver igjen" value={tw.gaverIgjen} options={['3', '1', '0']} onChange={(v) => setTweak('gaverIgjen', v)} />
+            <TweakSelect label="Mottaker" value={tw.gaveMottaker} options={['ny bruker', 'har gratiskonto', 'er allerede medlem', 'gaven er brukt eller utløpt']} onChange={(v) => setTweak('gaveMottaker', v)} />
+            <TweakSelect label="Gaveperiode" value={tw.gavePeriode} options={['ikke startet', 'aktiv', 'over']} onChange={(v) => setTweak('gavePeriode', v)} />
+            <TweakSelect label="Gavekort på profilen" value={tw.gaveKort} options={['vist', 'lukket']} onChange={(v) => setTweak('gaveKort', v)} />
+            <TweakButton label="Åpne gaveflyten" onClick={() => { if (tw.gaveRolle === 'mottaker') fgiOpenRecv('web'); else { fgiReady(); setStack([]); setTab('profile'); } }} />
+            <TweakSection label="Søvn" />
+            <TweakButton label="Åpne Søvn (Ro → Søvn)" onClick={() => setStack([{ name: 'needlist', params: { need: 'ro', act: 'sovn', tm: 10 } }])} />
+            <TweakButton label="Åpne Søvn-fanen" onClick={() => { setStack([]); setTab('sleep'); }} />
+            <TweakSection label="Lytteformat" />
+            <TweakSelect label="Lytteinnhold" value={tw.lytteInnhold} options={['enkeltøkt', 'leksjon i lyttekurs']} onChange={(v) => setTweak('lytteInnhold', v)} />
+            <TweakSelect label="Opptak" value={tw.lytteOpptak} options={['kun stemme', 'ferdig mikset']} onChange={(v) => setTweak('lytteOpptak', v)} />
+            <TweakSelect label="Fase" value={tw.lytteFase} options={['veiledning', 'etter veiledningen']} onChange={(v) => setTweak('lytteFase', v)} />
+            <TweakButton label="Åpne lytteøkten" onClick={() => fliOpen(tw.lytteFase === 'etter veiledningen')} />
+            <TweakSection label="Låst skjerm" />
+            <TweakSelect label="Widget lyd" value={tw.widgetLyd} options={['Av', 'Guidet økt', 'Lydlandskap']} onChange={(v) => setTweak(v === 'Av' ? { widgetLyd: v } : { widgetLyd: v, widgetVideo: 'Av' })} />
+            <TweakSelect label="Widget video" value={tw.widgetVideo} options={['Av', 'Kursleksjon']} onChange={(v) => setTweak(v === 'Av' ? { widgetVideo: v } : { widgetVideo: v, widgetLyd: 'Av' })} />
+            <TweakSection label="Praksistyper" />
+            <TweakToggle label="«I dag»-karusell" value={tw.ftToday} onChange={(v) => setTweak('ftToday', v)} />
+            <FtTweakChips label="Gjort i dag" isOn={(k) => tw[FT_DONE_KEY[k]]} onToggle={(k) => setTweak(FT_DONE_KEY[k], !tw[FT_DONE_KEY[k]])} />
+            <FtTweakChips label="Valgt typefilter" isOn={(k) => String(tw.ftFilter || '').split(',').includes(k)} onToggle={(k) => ftToggleSel(k)} />
+            <TweakSelect label="Innhold per type" value={tw.ftContent} options={['Alle seks har innhold', FT_MISS_LABEL]} onChange={(v) => setTweak('ftContent', v)} />
+            <TweakButton label="Åpne typeliste (Pust)" onClick={() => setStack([{ name: 'typelist', params: { type: 'pust' } }])} />
+            <TweakSection label="Månedens tema" />
+            <TweakSelect label="Måned" value={tw.fyMonth} options={FY_MONTH_OPTS} onChange={(v) => setTweak('fyMonth', v)} />
+            <TweakSelect label="Innholdstetthet" value={tw.fyDensity} options={['Fullt', 'Sparsomt', 'Tomt']} onChange={(v) => setTweak('fyDensity', v)} />
+            <TweakSelect label="Brukertilstand" value={tw.fyUser} options={['Gjest', 'Medlem']} onChange={(v) => setTweak('fyUser', v)} />
+            <TweakSelect label="Linse" value={tw.fyLens} options={FY_LENS_OPTS} onChange={(v) => setTweak('fyLens', v)} />
+            <TweakToggle label="Månedsstart-hilsen på hjem (medlem)" value={tw.fyGreeting} onChange={(v) => setTweak('fyGreeting', v)} />
+            <TweakToggle label="Etter fravær" value={tw.fyAway} onChange={(v) => setTweak('fyAway', v)} />
+            <TweakButton label="Åpne Månedens tema" onClick={() => { setStack([{ name: 'season' }]); }} />
+            <TweakSection label="Lasting" />
+            <TweakSelect label="Logo-lasting" value={tw.loaderStyle} options={['Tegnes', 'Pust', 'Bane']} onChange={(v) => { setTweak('loaderStyle', v); runLoader(); }} />
+            <TweakToggle label="Logo-lasting ved oppstart" value={tw.loaderOnStart} onChange={(v) => setTweak('loaderOnStart', v)} />
+            <TweakSlider label="Varighet logo" value={tw.loaderSec} min={2} max={8} step={0.5} unit=" s" onChange={(v) => setTweak('loaderSec', v)} />
+            <TweakButton label="Vis logo-lasting" onClick={runLoader} />
+            <TweakSelect label="Skeleton" value={tw.skeleton} options={['Lysbølge', 'Pust', 'Aurora']} onChange={(v) => { setTweak('skeleton', v); runSkel(top ? 'list' : (SKEL_KIND[tab] || 'list'), true); }} />
+            <TweakToggle label="Skeleton ved navigasjon" value={tw.skelOnNav} onChange={(v) => setTweak('skelOnNav', v)} />
+            <TweakSlider label="Varighet skeleton" value={tw.skelSec} min={0.6} max={4} step={0.2} unit=" s" onChange={(v) => setTweak('skelSec', v)} />
+            <TweakButton label="Vis skeleton nå" onClick={() => runSkel(top ? 'list' : (SKEL_KIND[tab] || 'list'), true)} />
+            <TweakSection label="Etter økten" />
+            <TweakToggle label="«Likte du økten?» etter avspilling" value={tw.ratePopup} onChange={(v) => setTweak('ratePopup', v)} />
+            <TweakButton label="Vis pop-up nå" onClick={() => setRate({ title: tr('Rolig morgenpust', 'Calm morning breath') })} />
+            <TweakButton label="Vis lyd-versjon" onClick={() => setRate({ kind: 'sound', id: 'birds' })} />
+            <TweakButton label="Vis pust-versjon" onClick={() => setRate({ kind: 'breath', id: 'koherent' })} />
+            <TweakSection label="Live" />
+            <TweakToggle label="En økt er live nå" value={tw.liveNow} onChange={(v) => setTweak('liveNow', v)} />
+            <TweakToggle label="Ingen kommende økter" value={tw.liveNone} onChange={(v) => setTweak('liveNone', v)} />
+            <TweakSection label="Vilkår og personvern" />
+            <TweakRadio label="Vilkår godtatt" value={tw.termsAccepted} options={['Nei', 'Ja']} onChange={(v) => setTweak('termsAccepted', v)} />
+            <TweakRadio label="Utkast-modus" value={tw.draftMode} options={['Av', 'På']} onChange={(v) => setTweak('draftMode', v)} />
+            <TweakSection label="Prototype" />
+            <TweakToggle label="Hopp over onboarding" value={tw.skipOnboarding} onChange={(v) => setTweak('skipOnboarding', v)} />
+            <TweakToggle label="Innlogget (splash → hjem)" value={tw.signedIn} onChange={(v) => { setTweak('signedIn', v); setBooted(false); setStack([]); setTab('home'); setSplash(Date.now()); }} />
+            <TweakSection label="Tidsstyrt hjem (demo)" />
+            <TweakSelect label="Tidsrom" value={tw.timeSlot} options={['Auto', 'Tidlig morgen', 'Formiddag', 'Midt på dagen', 'Ettermiddag', 'Tidlig kveld', 'Kveld', 'Natt']} onChange={(v) => setTweak('timeSlot', v)} />
+            <TweakSelect label="Ukedag" value={tw.weekday} options={['Auto', 'Mandag', 'Fredag', 'Lørdag', 'Søndag']} onChange={(v) => setTweak('weekday', v)} />
+            <TweakSection label="Veiviseren" />
+            <TweakSelect label="Test én flate" value={tw.vvScreen} options={['Ingen', '1 · Samtykke-seremonien', '2 · Nærværsvelgeren', '3 · Hukommelsen', '4 · «Hvorfor»-avsløringen', '5 · Samtale → pust', '6 · Etter-øyeblikket', '7 · Den åpne døren', '8 · Livlinen', '9 · Ritualforslaget', '10 · Veileder-ruting']} onChange={(v) => setTweak('vvScreen', v)} />
+            <TweakSelect label="Nærvær (samtykke)" value={tw.vvPresence} options={['Ikke valgt', 'Stille', 'Lyttende', 'Følgende']} onChange={(v) => setTweak('vvPresence', v)} />
+            <TweakToggle label="Stille justering aktiv" value={tw.vvAdjusted} onChange={(v) => { setTweak('vvAdjusted', v); setWhySeen(false); }} />
+            <TweakToggle label="Etter-øyeblikket" value={tw.vvAfterMoment} onChange={(v) => setTweak('vvAfterMoment', v)} />
+            <TweakToggle label="Ritualforslag på hjem" value={tw.vvRitual} onChange={(v) => { setTweak('vvRitual', v); setRitualDone(false); }} />
+            <TweakToggle label="Veileder-kort på hjem" value={tw.vvGuideCard} onChange={(v) => setTweak('vvGuideCard', v)} />
+          </TweaksPanel>
+        </PhoneFrame>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    setTimeout(() => window.lucide && window.lucide.createIcons(), 200);
+  </script>
+
+  <!-- Global trykkeffekt «Myk kropp» (fra Vibe Trykkeffekter): flaten klemmes mykt der du trykker og svinger rolig tilbake. Intensitet 1.6 (maks), tempo 1.0 -->
+  <script>
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var I = 0.22, T = 1.0; /* Nordisk: diskret respons ved trykk */
+    var eo = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var damp = function (s, k, f) { return Math.exp(-k * s) * Math.cos(2 * Math.PI * f * s); };
+    function pressable(el) {
+      if (!el || el.nodeType !== 1) return false;
+      if (el.dataset && el.dataset.noPress != null) return false;
+      /* inne i en modul merket data-press-root er det hele modulen som klemmes — ikke enkeltbiter som bare arver pekeren */
+      if (!(el.dataset && el.dataset.pressRoot != null) && el.closest && el.closest('[data-press-root]') && !(el.classList && el.classList.contains('vibe-press'))) return false;
+      var tag = el.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return false;
+      var cs = getComputedStyle(el);
+      if (cs.cursor !== 'pointer' && !(el.classList && el.classList.contains('vibe-press'))) return false;
+      if (cs.animationName && cs.animationName !== 'none') return false; // løpende keyframes eier transform
+      if (cs.display === 'inline') return false;
+      return true;
+    }
+    function findTarget(node) {
+      var el = node, d = 0;
+      var lim = node && node.closest && node.closest('[data-press-root]') ? 16 : 7;
+      while (el && el !== document.body && d < lim) { if (pressable(el)) return el; el = el.parentElement; d++; }
+      return null;
+    }
+    function tween(st, dur, fn, done) {
+      cancelAnimationFrame(st.raf); dur *= T;
+      var t0 = performance.now();
+      var step = function (now) { var ms = now - t0, t = Math.min(1, ms / dur); fn(t, ms / 1000 / T); if (t < 1) st.raf = requestAnimationFrame(step); else if (done) done(); };
+      st.raf = requestAnimationFrame(step);
+    }
+    function apply(el, st, q) {
+      el.style.transform = (st.base ? st.base + ' ' : '') + 'scale(' + (1 + .045 * q).toFixed(4) + ',' + (1 - .06 * q).toFixed(4) + ')';
+    }
+    var active = null;
+    function release(el) {
+      if (!el || !el.__jelly) return;
+      var st = el.__jelly; if (el === active) active = null;
+      var q0 = st.q || 0;
+      tween(st, 1900, function (t, s) { apply(el, st, damp(s, 2.9, 1.25) * q0); }, function () {
+        el.style.transform = st.base; el.style.transformOrigin = st.origin; el.style.transition = st.transition; el.style.willChange = st.willChange; el.__jelly = null;
+      });
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      var el = findTarget(e.target);
+      if (!el || !el.closest || !el.closest('.stage')) return;
+      if (active && active !== el) release(active);
+      var st = el.__jelly;
+      if (!st) st = el.__jelly = { base: el.style.transform || '', origin: el.style.transformOrigin || '', transition: el.style.transition || '', willChange: el.style.willChange || '', raf: 0, q: 0 };
+      active = el;
+      var r = el.getBoundingClientRect();
+      var nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)), ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      el.style.transition = 'none'; el.style.willChange = 'transform';
+      el.style.transformOrigin = (50 + nx * 30) + '% ' + (50 + ny * 30) + '%';
+      /* store flater klemmes litt mindre, så de ikke blir klumpete */
+      var big = Math.min(1, 90000 / Math.max(1, r.width * r.height));
+      var amp = I * (0.55 + 0.45 * big);
+      var q1 = st.q || 0;
+      tween(st, 220, function (t) { st.q = q1 + (amp - q1) * eo(t); apply(el, st, st.q); });
+    }, true);
+    document.addEventListener('pointerup', function () { release(active); }, true);
+    document.addEventListener('pointercancel', function () { release(active); }, true);
+    window.addEventListener('blur', function () { release(active); });
+  })();
+  </script>
+
+
+</body></html>

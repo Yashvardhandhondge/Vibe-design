@@ -1,0 +1,1122 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="VIBE Valuation Memo" subtitle="Series A valuation memorandum, 15-slide investor deck, VIBE brand" viewport="1280x720" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE Valuation Memorandum</title>
+<link rel="icon" type="image/png" href="assets/vibe-app-icon.png">
+<link rel="stylesheet" href="colors_and_type.css">
+<script src="image-slot.js"></script>
+<style>
+  :root{
+    --pad-x: 116px;
+    --pad-y: 84px;
+  }
+  html,body{ margin:0; background:#0b0d18; }
+  deck-stage:not(:defined){ visibility:hidden; }
+  *{ box-sizing:border-box; }
+
+  /* ---------- SLIDE BASE ---------- */
+  .slide{
+    width:1920px; height:1080px; position:relative; overflow:hidden;
+    background:var(--cream); color:var(--ink);
+    font-family:var(--font-ui);
+    padding:var(--pad-y) var(--pad-x);
+    display:flex; flex-direction:column;
+  }
+  .slide--night{
+    background:var(--night); color:var(--ink-on-dark);
+    /* Re-point the ink + accent tokens so the deck's many inline
+       color:var(--ink…) values read correctly on a dark photo. */
+    --ink:#EDEAF4; --ink-2:#C7C5E0; --ink-3:#9A99B8;
+    --brand-primary:var(--brand-lavender);
+    --hairline:rgba(255,255,255,.18); --hairline-2:rgba(255,255,255,.10);
+  }
+  /* ---------- APP MOOD THEMES (re-skin beige slides to VIBE Future themes) ---------- */
+  .slide.theme-sommer, .slide.theme-sunrise, .slide.theme-spring, .slide.theme-autumn, .slide.theme-winter{
+    background:linear-gradient(180deg, var(--cream-hi) 0%, var(--cream) 64%); }
+  .theme-sommer{ --cream:#CFE3F5; --cream-hi:#E6F1FC; --surface:rgba(255,255,255,.86);
+    --ink:#15243F; --ink-2:#3A4B6B; --ink-3:#5E7596; --hairline:rgba(40,72,120,.16); --hairline-2:rgba(40,72,120,.09);
+    --brand-primary:#1A5FA8; }
+  .theme-sunrise{ --cream:#F6E5DD; --cream-hi:#FCEFE8; --surface:rgba(255,255,255,.84);
+    --ink:#46342E; --ink-2:#6A5147; --ink-3:#9C8478; --hairline:rgba(120,80,60,.16); --hairline-2:rgba(120,80,60,.09);
+    --brand-primary:#CE7A53; }
+  .theme-spring{ --cream:#E5EBE5; --cream-hi:#F1F5F0; --surface:rgba(255,255,255,.84);
+    --ink:#33433A; --ink-2:#52645A; --ink-3:#778A7E; --hairline:rgba(70,100,80,.16); --hairline-2:rgba(70,100,80,.09);
+    --brand-primary:#4F7257; }
+  .theme-autumn{ --cream:#F6E6D3; --cream-hi:#FBF2E6; --surface:rgba(255,252,248,.86);
+    --ink:#5A4638; --ink-2:#74604E; --ink-3:#A88D6B; --hairline:rgba(90,70,56,.18); --hairline-2:rgba(90,70,56,.10);
+    --brand-primary:#C56A45; }
+  .theme-winter{ --cream:#E5ECF7; --cream-hi:#F1F5FB; --surface:rgba(255,255,255,.88);
+    --ink:#1E2537; --ink-2:#3D4B66; --ink-3:#5C6B8A; --hairline:rgba(60,80,120,.18); --hairline-2:rgba(60,80,120,.10);
+    --brand-primary:#54658C; }
+
+  /* ---------- APP TOP CHROME (season-switcher motif, matches app home top) ---------- */
+  .app-chrome{ position:absolute; top:74px; left:50%; transform:translateX(-50%); z-index:4;
+    display:flex; align-items:center; gap:14px; pointer-events:none; }
+  .app-chrome .lang{ display:flex; align-items:center; gap:3px;
+    background:rgba(255,255,255,.58); border:1px solid var(--hairline-2);
+    border-radius:999px; padding:5px; box-shadow:0 6px 18px rgba(40,36,58,.08); }
+  .app-chrome .lang span{ font-family:var(--font-ui); font-weight:700; font-size:15px; letter-spacing:.05em;
+    padding:6px 15px; border-radius:999px; color:var(--ink-3); }
+  .app-chrome .lang .on{ background:var(--ink); color:var(--cream-hi); }
+  .app-chrome .seasons{ display:flex; align-items:center; gap:5px;
+    background:rgba(255,255,255,.5); border:1px solid var(--hairline-2);
+    border-radius:999px; padding:6px 12px; box-shadow:0 6px 18px rgba(40,36,58,.08); }
+  .app-chrome .ic{ width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:var(--ink-3); }
+  .app-chrome .ic svg{ width:22px; height:22px; }
+  .app-chrome .ic.is-on{ background:#fff; color:var(--brand-primary);
+    box-shadow:0 0 0 2.5px var(--brand-primary), 0 5px 12px rgba(40,36,58,.14); }
+
+  /* ---------- IMMERSIVE PHOTO SLIDES (the app's nature moods) ---------- */
+  .slide--aurora{ background:var(--night); }
+  .slide .aurora-bg, .slide .aurora-veil,
+  .slide .scene-bg, .slide .scene-veil{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .aurora-bg{ background:url('assets/nordic-aurora.jpg') center 34%/cover no-repeat; }
+  .scene-bg{ background-size:cover; background-repeat:no-repeat; }
+  /* ---------- ICON PUCK (matches the app's gradient icon badges) ---------- */
+  .puck{ width:60px; height:60px; border-radius:18px; display:grid; place-items:center; flex:0 0 auto;
+    background:linear-gradient(140deg,#EEE9F6,#E2ECF8); color:var(--brand-violet);
+    box-shadow:0 6px 16px rgba(150,134,201,.30), inset 0 1px 0 rgba(255,255,255,.85); }
+  .puck svg{ width:28px; height:28px; }
+  .puck--sm{ width:48px; height:48px; border-radius:14px; }
+  .puck--sm svg{ width:23px; height:23px; }
+  .slide--night .puck{ background:linear-gradient(140deg, rgba(192,176,245,.22), rgba(154,161,219,.15));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20); color:var(--brand-lavender); }
+  /* ---- Module accent variety on beige slides (the app's category palette) ----
+     Rotate the puck + kicker accent across cards so modules aren't monochrome. */
+  .slide:not(.slide--night) .card:nth-child(6n+1) .puck{ background:linear-gradient(140deg,#E6E8FA,#D8E1FA); color:var(--c-presence); }
+  .slide:not(.slide--night) .card:nth-child(6n+1) .kicker{ color:var(--c-presence) !important; }
+  .slide:not(.slide--night) .card:nth-child(6n+2) .puck{ background:linear-gradient(140deg,#F3E6F3,#E9DCEE); color:var(--c-sound); }
+  .slide:not(.slide--night) .card:nth-child(6n+2) .kicker{ color:var(--c-sound) !important; }
+  .slide:not(.slide--night) .card:nth-child(6n+3) .puck{ background:linear-gradient(140deg,#E4E4F4,#D6D8EE); color:var(--c-rest); }
+  .slide:not(.slide--night) .card:nth-child(6n+3) .kicker{ color:var(--c-rest) !important; }
+  .slide:not(.slide--night) .card:nth-child(6n+4) .puck{ background:linear-gradient(140deg,#EAE5F9,#DFDCF6); color:var(--c-move); }
+  .slide:not(.slide--night) .card:nth-child(6n+4) .kicker{ color:var(--c-move) !important; }
+  .slide:not(.slide--night) .card:nth-child(6n+5) .puck{ background:linear-gradient(140deg,#EEE6FA,#E4DBF7); color:var(--c-breath); }
+  .slide:not(.slide--night) .card:nth-child(6n+5) .kicker{ color:var(--c-breath) !important; }
+  .slide:not(.slide--night) .card:nth-child(6n+6) .puck{ background:linear-gradient(140deg,#E8E6F8,#DDDDF4); color:var(--c-guide); }
+  .slide:not(.slide--night) .card:nth-child(6n+6) .kicker{ color:var(--c-guide) !important; }
+  /* warm grain-free atmosphere blobs */
+  .aura{ position:absolute !important; border-radius:50%; filter:blur(80px); pointer-events:none; z-index:0; }
+  .slide > *{ position:relative; z-index:1; }
+
+  /* ---------- CHROME: header + footer ---------- */
+  .s-top{ display:flex; align-items:center; justify-content:space-between; }
+  .wm{ display:flex; align-items:center; gap:14px; }
+  .wm img{ width:30px; height:30px; display:block; }
+  .wm b{ font-family:var(--font-mark); font-weight:200; letter-spacing:.40em;
+    text-transform:uppercase; font-size:24px; color:inherit; padding-left:.40em; }
+  .slide--night .wm b{ color:var(--ink-on-dark); }
+  .s-top .eyebrow{ color:var(--ink-3); }
+  .slide--night .s-top .eyebrow{ color:#9a99b8; }
+  .s-top .cat{ display:flex; align-items:center; gap:16px; }
+  .s-top .cat .eyebrow{ font-size:22px; letter-spacing:.24em; white-space:nowrap; }
+  .cat-puck{ width:52px; height:52px; border-radius:15px; display:grid; place-items:center; flex:0 0 auto;
+    background:color-mix(in srgb, var(--brand-primary) 15%, var(--surface));
+    border:1px solid color-mix(in srgb, var(--brand-primary) 24%, transparent);
+    color:var(--brand-primary);
+    box-shadow:0 6px 16px rgba(30,40,70,.10), inset 0 1px 0 rgba(255,255,255,.55); }
+  .cat-puck svg{ width:26px; height:26px; }
+  .slide--night .cat-puck{ background:color-mix(in srgb, var(--brand-lavender) 22%, transparent);
+    border-color:rgba(255,255,255,.18); color:var(--brand-lavender);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18); }
+
+  .s-foot{
+    position:absolute; left:var(--pad-x); right:var(--pad-x); bottom:46px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:var(--font-ui); font-size:16px; font-weight:500; letter-spacing:.04em;
+    color:var(--ink-3);
+  }
+  .slide--night .s-foot{ color:#7b7a98; }
+  .s-foot .pg{ font-variant-numeric:tabular-nums; }
+
+  /* ---------- TYPE ---------- */
+  .eyebrow{ font-family:var(--font-ui); font-weight:600; font-size:16px;
+    letter-spacing:.34em; text-transform:uppercase; color:var(--brand-primary); }
+  .kicker{ font-family:var(--font-ui); font-weight:600; font-size:14px;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3); }
+  .htitle{ font-family:var(--font-display); font-weight:300; color:var(--ink);
+    font-size:60px; line-height:1.1; letter-spacing:-.012em; margin:0; text-wrap:balance; }
+  .slide--night .htitle{ color:var(--ink-on-dark); }
+  .hsub{ font-family:var(--font-ui); font-weight:400; font-size:27px; line-height:1.5;
+    color:var(--ink-2); margin:18px 0 0; max-width:1150px; }
+  .slide--night .hsub{ color:#b9b7d4; }
+  .grad-ink{ background:var(--grad-brand); -webkit-background-clip:text;
+    background-clip:text; color:transparent; }
+
+  .head-block{ margin-top:30px; }
+  .head-block .eyebrow{ display:block; margin-bottom:18px; }
+
+  /* ---------- CARD ---------- */
+  .card{ background:var(--surface); border-radius:var(--r-lg);
+    box-shadow:var(--sh-md); border:1px solid var(--hairline-2); }
+  .slide--night .card{ background:rgba(12,16,30,.46);
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:0 20px 50px rgba(0,0,0,.34);
+    backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); }
+  /* Forest pipeline: glass tinted to the green scene + larger module type */
+  .scene-forest .card{ background:rgba(17,27,19,.52); border:1px solid rgba(188,212,186,.20); }
+  .scene-forest .card div[style*="font-size:32px"]{ font-size:42px !important; line-height:1.12 !important; margin-bottom:24px !important; }
+  .scene-forest .card li{ font-size:22px !important; line-height:1.55 !important; }
+  .scene-forest .kicker{ font-size:20px !important; letter-spacing:.12em !important; white-space:nowrap !important; }
+
+  /* number / stat */
+  .stat-n{ font-family:var(--font-display); font-weight:300; line-height:.98;
+    letter-spacing:-.02em; white-space:nowrap; }
+
+  .foot-note{ font-family:var(--font-ui); font-size:18px; color:var(--ink-3);
+    font-style:italic; }
+
+  /* hairline dot */
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--brand-lavender);
+    display:inline-block; flex:none; }
+
+  /* ---------- ENTRANCE ---------- */
+  .rise{ opacity:1; }
+  @media (prefers-reduced-motion:no-preference){
+    [data-deck-active] .rise{ animation:riseIn .7s var(--ease-calm) both; }
+    [data-deck-active] .rise.d1{ animation-delay:.06s; }
+    [data-deck-active] .rise.d2{ animation-delay:.12s; }
+    [data-deck-active] .rise.d3{ animation-delay:.18s; }
+    [data-deck-active] .rise.d4{ animation-delay:.24s; }
+    [data-deck-active] .rise.d5{ animation-delay:.30s; }
+    [data-deck-active] .rise.d6{ animation-delay:.36s; }
+    [data-deck-active] .breathe{ animation:breathe 12s var(--ease-calm) infinite; }
+  }
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(26px); } to{ opacity:1; transform:none; } }
+  @keyframes breathe{ 0%,100%{ transform:scale(1); opacity:.9; } 50%{ transform:scale(1.06); opacity:1; } }
+
+  image-slot{ border-radius:inherit; --is-bg:transparent; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- ============ 01 · TITLE ============ -->
+  <section class="slide slide--night slide--aurora" data-label="Title" style="padding:0;">
+    <div class="aurora-bg"></div>
+    <div class="aurora-veil" style="background:
+      linear-gradient(180deg, rgba(11,13,24,.42) 0%, rgba(11,13,24,.26) 40%, rgba(11,13,24,.88) 100%),
+      radial-gradient(120% 85% at 50% 8%, rgba(11,13,24,0), rgba(11,13,24,.5) 82%);"></div>
+
+    <div style="position:absolute; inset:0; display:flex; flex-direction:column;
+      justify-content:center; padding:0 var(--pad-x);">
+      <img class="rise breathe" src="assets/vibe-mark.png" alt="VIBE"
+        style="width:148px; height:148px; margin-bottom:42px;">
+      <div class="rise d1" style="font-family:var(--font-mark); font-weight:200;
+        letter-spacing:.46em; text-transform:uppercase; font-size:132px; color:var(--ink-on-dark);
+        line-height:1; padding-left:.46em;">VIBE</div>
+      <div class="rise d1" style="font-family:var(--font-ui); font-weight:500; font-size:26px;
+        letter-spacing:.42em; text-transform:uppercase; color:var(--brand-lavender); margin-top:26px;">
+        Focus&nbsp;&nbsp;·&nbsp;&nbsp;Calm&nbsp;&nbsp;·&nbsp;&nbsp;Energy</div>
+
+      <h1 class="rise d2 htitle" style="font-size:66px; margin-top:54px; max-width:1150px; color:var(--ink-on-dark);">
+        The Nordic mindfulness platform,<br>built, owned, and clinically led.</h1>
+
+      <div class="rise d3" style="display:flex; align-items:center; gap:28px; margin-top:64px;">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span class="kicker" style="color:#b9b7d4;">Series A · Valuation Memorandum</span>
+          <span class="stat-n grad-ink" style="font-size:68px;">NOK 50,000,000</span>
+          <span style="font-family:var(--font-ui); font-weight:500; font-size:23px; color:#b9b7d4;">pre-money</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute; left:var(--pad-x); bottom:54px; display:flex; align-items:center; gap:14px;">
+      <span style="font-family:var(--font-ui); font-size:19px; color:#9a99b8; letter-spacing:.02em;">
+        Prepared for prospective investors&nbsp;&nbsp;·&nbsp;&nbsp;June 2026</span>
+    </div>
+    <div style="position:absolute; right:var(--pad-x); bottom:54px; color:#9a99b8;" class="kicker">VIBE · Investor Brief · Confidential</div>
+  </section>
+
+  <!-- ============ 02 · THE HEADLINE ============ -->
+  <section class="slide theme-sunrise" data-label="The headline">
+    <div class="aura" style="width:760px;height:760px;right:-200px;top:-260px;
+      background:radial-gradient(circle, rgba(192,176,245,.34), transparent 66%);"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The headline</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">Pre-launch. Production-ready.<br>Clinically anchored.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-top:auto; margin-bottom:96px;">
+      <div class="card rise d1" style="padding:46px 44px; display:flex; flex-direction:column; min-height:432px;">
+        <span class="puck" style="margin-bottom:26px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span>
+        <span class="stat-n grad-ink" style="font-size:88px;">NOK 50M</span>
+        <span style="font-family:var(--font-ui); font-weight:600; font-size:28px; color:var(--ink); margin-top:18px;">Pre-money valuation</span>
+        <span style="font-family:var(--font-ui); font-size:22px; line-height:1.5; color:var(--ink-2); margin-top:auto;">2.5× step-up from prior round at NOK 20M</span>
+      </div>
+      <div class="card rise d2" style="padding:46px 44px; display:flex; flex-direction:column; min-height:432px;">
+        <span class="puck" style="margin-bottom:26px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span>
+        <span class="stat-n grad-ink" style="font-size:88px;">MD PhD</span>
+        <span style="font-family:var(--font-ui); font-weight:600; font-size:28px; color:var(--ink); margin-top:18px;">Scientific leadership in-house</span>
+        <span style="font-family:var(--font-ui); font-size:22px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Dr. Ellen Wikenius anchors Vibe's medical credibility</span>
+      </div>
+      <div class="card rise d3" style="padding:46px 44px; display:flex; flex-direction:column; min-height:432px;">
+        <span class="puck" style="margin-bottom:26px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="stat-n grad-ink" style="font-size:88px;">100%</span>
+        <span style="font-family:var(--font-ui); font-weight:600; font-size:28px; color:var(--ink); margin-top:18px;">Owned. Built. Live.</span>
+        <span style="font-family:var(--font-ui); font-size:22px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Web, app, content, accounts, under Vibe Helse AS</span>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">2 / 15</span></div>
+  </section>
+
+  <!-- ============ 03 · THE THESIS ============ -->
+  <section class="slide slide--night slide--aurora" data-label="The thesis">
+    <div class="aurora-bg"></div>
+    <div class="aurora-veil" style="background:
+      linear-gradient(180deg, rgba(11,13,24,.74) 0%, rgba(11,13,24,.6) 45%, rgba(11,13,24,.9) 100%),
+      linear-gradient(120deg, rgba(154,161,219,.14), rgba(230,183,224,.08));"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-mark.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:#9a99b8;">The thesis</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">Calm and Headspace can't be Norwegian.</h1>
+      <p class="rise d1 hsub">Vibe is, and is the only one with a doctor at the helm of content.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:36px; margin-top:auto; margin-bottom:96px;">
+      <div class="card rise d2" style="padding:44px 40px; min-height:432px; display:flex; flex-direction:column;">
+        <span class="puck" style="margin-bottom:22px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Language</span>
+        <h3 style="font-family:var(--font-display); font-weight:300; font-size:40px; color:var(--ink); margin:20px 0 18px;">Norwegian-first</h3>
+        <p style="font-family:var(--font-ui); font-size:22px; line-height:1.62; color:var(--ink-2); margin:0;">Presence · Breath · Recovery, enforced at schema level, not bolted on. Cultural fit is the moat US incumbents cannot replicate.</p>
+      </div>
+      <div class="card rise d3" style="padding:44px 40px; min-height:432px; display:flex; flex-direction:column;">
+        <span class="puck" style="margin-bottom:22px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Science</span>
+        <h3 style="font-family:var(--font-display); font-weight:300; font-size:40px; color:var(--ink); margin:20px 0 18px;">Clinically led</h3>
+        <p style="font-family:var(--font-ui); font-size:22px; line-height:1.62; color:var(--ink-2); margin:0;">MD PhD Ellen Wikenius leads content science. Every protocol grounded in peer-reviewed evidence. A category first in Norwegian wellness.</p>
+      </div>
+      <div class="card rise d4" style="padding:44px 40px; min-height:432px; display:flex; flex-direction:column;">
+        <span class="puck" style="margin-bottom:22px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Ownership</span>
+        <h3 style="font-family:var(--font-display); font-weight:300; font-size:40px; color:var(--ink); margin:20px 0 18px;">Built lean, own everything</h3>
+        <p style="font-family:var(--font-ui); font-size:22px; line-height:1.62; color:var(--ink-2); margin:0;">Web, app, content engine and data infra owned outright. No license dependency, no platform tax, no off-balance-sheet IP.</p>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">3 / 15</span></div>
+  </section>
+
+  <!-- ============ 04 · THE PRODUCT ============ -->
+  <section class="slide theme-sommer" data-label="The product">
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The product</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></span></div>
+    </div>
+    <div class="head-block" style="margin-top:24px;">
+      <h1 class="rise htitle">The product is built. Here's what users see.</h1>
+      <p class="rise d1 hsub">Cross-platform, web, iOS and Android. Norwegian throughout. Personalised by AI.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-top:26px; justify-items:center;">
+      <!-- phone -->
+      <div class="rise d1" style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <div style="width:262px; height:500px; border-radius:42px; background:#fff; padding:11px;
+          box-shadow:var(--sh-lg); border:1px solid var(--hairline);">
+          <div style="position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:var(--c-presence-bg);">
+            <img src="assets/screens/app-kurs.png" alt="VIBE courses" style="width:100%; height:100%; object-fit:cover; display:block;">
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <span class="puck puck--sm" style="margin:0 auto 12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink);">Courses</div>
+          <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-3); margin-top:3px;">Guided series</div>
+        </div>
+      </div>
+      <div class="rise d2" style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <div style="width:262px; height:500px; border-radius:42px; background:#fff; padding:11px;
+          box-shadow:var(--sh-lg); border:1px solid var(--hairline);">
+          <div style="position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:var(--c-breath-bg);">
+            <img src="assets/screens/app-player.png" alt="VIBE session player" style="width:100%; height:100%; object-fit:cover; display:block;">
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <span class="puck puck--sm" style="margin:0 auto 12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></span>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink);">Session player</div>
+          <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-3); margin-top:3px;">Guided audio</div>
+        </div>
+      </div>
+      <div class="rise d3" style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <div style="width:262px; height:500px; border-radius:42px; background:#fff; padding:11px;
+          box-shadow:var(--sh-lg); border:1px solid var(--hairline);">
+          <div style="position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:var(--c-guide-bg);">
+            <img src="assets/screens/app-chat.png" alt="VIBE AI coach" style="width:100%; height:100%; object-fit:cover; display:block;">
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <span class="puck puck--sm" style="margin:0 auto 12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink);">AI Coach</div>
+          <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-3); margin-top:3px;">Personalised path</div>
+        </div>
+      </div>
+      <div class="rise d4" style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <div style="width:262px; height:500px; border-radius:42px; background:#fff; padding:11px;
+          box-shadow:var(--sh-lg); border:1px solid var(--hairline);">
+          <div style="position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:var(--c-sound-bg);">
+            <img src="assets/screens/app-insight.png" alt="VIBE progress" style="width:100%; height:100%; object-fit:cover; display:block;">
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <span class="puck puck--sm" style="margin:0 auto 12px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink);">Progress</div>
+          <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-3); margin-top:3px;">Streaks &amp; insights</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">4 / 15</span></div>
+  </section>
+
+  <!-- ============ 05 · THE MACRO ============ -->
+  <section class="slide slide--night" data-label="The macro">
+    <div class="scene-bg" style="background-image:url('assets/nordic-fjord.jpg'); background-position:center 45%;"></div>
+    <div class="scene-veil" style="background:linear-gradient(135deg, rgba(10,15,28,.76), rgba(12,18,34,.6)), linear-gradient(180deg, rgba(10,15,28,.32) 40%, rgba(8,12,24,.64) 100%);"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-mark.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The macro</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg></span></div>
+    </div>
+    <div class="head-block" style="margin-top:22px;">
+      <h1 class="rise htitle">Tailwinds, not headwinds, globally and at home.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:54px; margin-top:40px;">
+      <!-- NORWAY -->
+      <div class="rise d1">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+          <span class="kicker" style="color:var(--ink);">Norway</span>
+          <span style="flex:1; height:1px; background:var(--hairline);"></span>
+          <span style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3);">the demand</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card" style="padding:28px 32px; display:flex; align-items:baseline; gap:24px;">
+            <span class="stat-n" style="font-size:58px; color:var(--ink); min-width:230px;">60–70 BN</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:21px; color:var(--ink);">NOK / year, what mental illness costs society</div>
+              <div style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3); margin-top:4px;">Norwegian Institute of Public Health</div></div>
+          </div>
+          <div class="card" style="padding:28px 32px; display:flex; align-items:baseline; gap:24px;">
+            <span class="stat-n" style="font-size:58px; color:var(--ink); min-width:230px;">26%</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:21px; color:var(--ink);">of all 2025 sick leave, psychological, 8.5M lost workdays</div>
+              <div style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3); margin-top:4px;">NAV, feb 2026</div></div>
+          </div>
+          <div class="card" style="padding:28px 32px; display:flex; align-items:baseline; gap:24px;">
+            <span class="stat-n grad-ink" style="font-size:48px; min-width:230px;">RECORD</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:21px; color:var(--ink);">in Q1 2026, psychological sick leave above the 2024 peak</div>
+              <div style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3); margin-top:4px;">NAV, May 2026</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- GLOBAL -->
+      <div class="rise d2">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px;">
+          <span class="kicker" style="color:var(--ink);">Global</span>
+          <span style="flex:1; height:1px; background:var(--hairline);"></span>
+          <span style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3);">the market</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card" style="padding:28px 32px; display:flex; align-items:baseline; gap:24px;">
+            <span class="stat-n grad-ink" style="font-size:54px; min-width:250px; white-space:nowrap; flex:0 0 auto;">$9.6 → 45B</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:21px; color:var(--ink);">by 2035 · CAGR 16.7%, mental health apps, global</div>
+              <div style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3); margin-top:4px;">SNS Insider, feb 2026</div></div>
+          </div>
+          <div class="card" style="padding:28px 32px; display:flex; align-items:baseline; gap:24px;">
+            <span class="stat-n grad-ink" style="font-size:54px; min-width:250px; white-space:nowrap; flex:0 0 auto;">$2.2 → 8.7B</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:21px; color:var(--ink);">by 2035 · CAGR 15.3%, meditation app category alone</div>
+              <div style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3); margin-top:4px;">Market.us, feb 2026</div></div>
+          </div>
+          <div class="card" style="padding:28px 32px; display:flex; align-items:baseline; gap:24px;">
+            <span class="stat-n" style="font-size:54px; color:var(--ink); min-width:215px;">7M</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:21px; color:var(--ink);">members, Headspace × Cigna, B2B channel validated, Jan 2026</div>
+              <div style="font-family:var(--font-ui); font-size:18px; color:var(--ink-3); margin-top:4px;">Cigna press release, nov 2025</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">5 / 15</span></div>
+  </section>
+
+  <!-- ============ 06 · THE MARKET ============ -->
+  <section class="slide theme-spring" data-label="The market">
+    <div class="aura" style="width:760px;height:760px;right:-220px;top:-240px;
+      background:radial-gradient(circle, rgba(230,183,224,.30), transparent 66%);"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The market</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">A category proven globally, unclaimed locally.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:0.86fr 1.14fr; gap:54px; margin-top:auto; margin-bottom:96px;">
+      <!-- unicorns -->
+      <div class="rise d1">
+        <span class="kicker" style="color:var(--brand-primary);">Category produces unicorns</span>
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:22px;">
+          <div class="card" style="padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink);">Calm</div>
+            <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-2); margin-top:3px;">USD ~2.0B last private mark</div>
+          </div>
+          <div class="card" style="padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink);">Headspace</div>
+            <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-2); margin-top:3px;">USD ~3.0B at peak</div>
+          </div>
+          <div class="card" style="padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink);">BetterHelp</div>
+            <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-2); margin-top:3px;">Acquired by Teladoc, USD 4.5B</div>
+          </div>
+          <div class="card" style="padding:22px 28px;">
+            <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink);">Lifesum (SE)</div>
+            <div style="font-family:var(--font-ui); font-size:20px; color:var(--ink-2); margin-top:3px;">Nordic precedent, scaled regional play</div>
+          </div>
+        </div>
+      </div>
+      <!-- why now -->
+      <div class="rise d2">
+        <span class="kicker" style="color:var(--brand-primary);">Why Norway, why now</span>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px 20px; margin-top:22px;">
+          <div class="card" style="padding:26px 28px; display:flex; gap:18px;">
+            <span class="stat-n grad-ink" style="font-size:40px;">01</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:22px; color:var(--ink);">Demand outpacing supply</div>
+              <div style="font-family:var(--font-ui); font-size:19px; line-height:1.5; color:var(--ink-2); margin-top:6px;">Q1 2026 set a new record for psychological sick leave in Norway (NAV).</div></div>
+          </div>
+          <div class="card" style="padding:26px 28px; display:flex; gap:18px;">
+            <span class="stat-n grad-ink" style="font-size:40px;">02</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:22px; color:var(--ink);">No Norwegian-native leader</div>
+              <div style="font-family:var(--font-ui); font-size:19px; line-height:1.5; color:var(--ink-2); margin-top:6px;">Mindler is therapy. Nothing owns daily wellness in Norwegian.</div></div>
+          </div>
+          <div class="card" style="padding:26px 28px; display:flex; gap:18px;">
+            <span class="stat-n grad-ink" style="font-size:40px;">03</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:22px; color:var(--ink);">B2B channel proven</div>
+              <div style="font-family:var(--font-ui); font-size:19px; line-height:1.5; color:var(--ink-2); margin-top:6px;">Headspace × Cigna landed 7M B2B members, exact path for Vibe via corporate health.</div></div>
+          </div>
+          <div class="card" style="padding:26px 28px; display:flex; gap:18px;">
+            <span class="stat-n grad-ink" style="font-size:40px;">04</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:22px; color:var(--ink);">Government tailwind</div>
+              <div style="font-family:var(--font-ui); font-size:19px; line-height:1.5; color:var(--ink-2); margin-top:6px;">Mental health escalation plan: NOK 3 bn allocated, 10-year horizon.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">6 / 15</span></div>
+  </section>
+
+  <!-- ============ 07 · THE TECH ============ -->
+  <section class="slide theme-winter" data-label="The tech">
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The tech</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></span></div>
+    </div>
+    <div class="head-block" style="margin-top:22px;">
+      <h1 class="rise htitle">Production stack. Live. Owned. Aligned with the app.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:42px;">
+      <div class="card rise d1" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Web</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">Next.js 14</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">TypeScript + Tailwind on Vercel</div>
+      </div>
+      <div class="card rise d1" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">App</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">Expo / React Native</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Cross-platform iOS + Android + web</div>
+      </div>
+      <div class="card rise d2" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Backend</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">Supabase</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Postgres + auth + storage; Norwegian schema</div>
+      </div>
+      <div class="card rise d2" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Audio</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">Cloudflare R2</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Edge-delivered guided sessions</div>
+      </div>
+      <div class="card rise d3" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Email</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">Resend</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">velkommen@vibe.no, lifecycle + transactional</div>
+      </div>
+      <div class="card rise d3" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Analytics</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">PostHog</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Funnels, retention, A/B, wired to Supabase</div>
+      </div>
+      <div class="card rise d4" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column;">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">SEO</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">GSC + Bing</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Verified, sitemap submitted, monitoring live</div>
+      </div>
+      <div class="card rise d4" style="padding:30px 30px; min-height:238px; display:flex; flex-direction:column; background:linear-gradient(150deg, rgba(192,176,245,.18), rgba(230,183,224,.12)); box-shadow:var(--sh-lg);">
+        <span class="puck puck--sm" style="margin-bottom:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">AI (Phase 2)</span>
+        <div style="font-family:var(--font-display); font-weight:300; font-size:34px; color:var(--ink); margin:14px 0 10px;">Claude API</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2); margin-top:auto;">Coach + personalisation layer, ready to plug in</div>
+      </div>
+    </div>
+
+    <p class="rise d5" style="font-family:var(--font-ui); font-size:22px; color:var(--ink-2); margin-top:34px; max-width:1300px;">Stack led by <b style="font-weight:600; color:var(--ink);">Didrik Angell</b>. Every account, repo and key under Vibe Helse AS, zero key-person risk.</p>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">7 / 15</span></div>
+  </section>
+
+  <!-- ============ 08 · DE-RISK ============ -->
+  <section class="slide theme-sunrise" data-label="De-risk">
+    <div class="aura" style="width:820px;height:820px;left:-260px;top:-260px;
+      background:radial-gradient(circle, rgba(154,161,219,.26), transparent 66%);"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">De-risk</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">Capital already invested in the hard parts.</h1>
+      <p class="rise d1 hsub">What a NOK 50M valuation buys: a platform that doesn't start from zero.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:auto; margin-bottom:96px;">
+      <div class="card rise d1" style="padding:38px 34px; min-height:432px;">
+        <span class="puck" style="margin-bottom:24px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Infrastructure</span>
+        <ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:18px;">
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Production deploy on vibe.no</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Supabase backend, Norwegian schema</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">R2 audio pipeline + Resend email</span></li>
+        </ul>
+      </div>
+      <div class="card rise d2" style="padding:38px 34px; min-height:432px;">
+        <span class="puck" style="margin-bottom:24px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Brand &amp; content</span>
+        <ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:18px;">
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Identity, tone and taxonomy locked</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Audio lead-magnet flow specced</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">4-week SEO rollout queued</span></li>
+        </ul>
+      </div>
+      <div class="card rise d3" style="padding:38px 34px; min-height:432px;">
+        <span class="puck" style="margin-bottom:24px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Distribution</span>
+        <ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:18px;">
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">GSC + Bing verified</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Parasite-SEO playbook for LinkedIn</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Social calendar + hook bank loaded</span></li>
+        </ul>
+      </div>
+      <div class="card rise d4" style="padding:38px 34px; min-height:432px;">
+        <span class="puck" style="margin-bottom:24px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="kicker" style="color:var(--brand-primary);">Governance</span>
+        <ul style="list-style:none; margin:26px 0 0; padding:0; display:flex; flex-direction:column; gap:18px;">
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Capital raised at 20M pre-money</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">Runway modeled through early 2027</span></li>
+          <li style="display:flex; gap:14px; align-items:flex-start;"><span class="dot" style="margin-top:9px;"></span><span style="font-family:var(--font-ui); font-size:21px; line-height:1.45; color:var(--ink);">All IP, accounts, code under Vibe Helse AS</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">8 / 15</span></div>
+  </section>
+
+  <!-- ============ 09 · THE TEAM ============ -->
+  <section class="slide theme-autumn" data-label="The team">
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The team</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
+    </div>
+    <div class="head-block" style="margin-top:20px;">
+      <h1 class="rise htitle">Operators, scientists and builders, assembled.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:24px 28px; margin-top:40px;">
+      <!-- person -->
+      <div class="card rise d1" style="padding:30px 32px; display:flex; gap:24px; align-items:center;">
+        <div style="width:104px; height:104px; flex:none; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--c-presence-bg); position:relative;">
+          <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.5;"><circle cx="12" cy="8" r="4.2"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:300; font-size:31px; color:var(--ink);">Malin R. Olsen</div>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary); margin:4px 0 8px;">CEO</div>
+          <div style="font-family:var(--font-ui); font-size:19px; line-height:1.45; color:var(--ink-2);">Daily leadership. Owns voice, content quality and partner relationships.</div>
+        </div>
+      </div>
+      <div class="card rise d1" style="padding:30px 32px; display:flex; gap:24px; align-items:center;">
+        <div style="width:104px; height:104px; flex:none; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--c-breath-bg); position:relative;">
+          <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.5;"><circle cx="12" cy="8" r="4.2"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:300; font-size:31px; color:var(--ink);">Håkon Harberg</div>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary); margin:4px 0 8px;">Co-founder · Strategy &amp; Tech</div>
+          <div style="font-family:var(--font-ui); font-size:19px; line-height:1.45; color:var(--ink-2);">Serial entrepreneur with prior exits. Owns infrastructure and capital.</div>
+        </div>
+      </div>
+      <div class="card rise d2" style="padding:30px 32px; display:flex; gap:24px; align-items:center;">
+        <div style="width:104px; height:104px; flex:none; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--c-guide-bg); position:relative;">
+          <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.5;"><circle cx="12" cy="8" r="4.2"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:300; font-size:31px; color:var(--ink);">Ellen Wikenius</div>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary); margin:4px 0 8px;">MD PhD · Head of Science</div>
+          <div style="font-family:var(--font-ui); font-size:19px; line-height:1.45; color:var(--ink-2);">Medical doctor and researcher. Anchors Vibe's clinical credibility and content science.</div>
+        </div>
+      </div>
+      <div class="card rise d2" style="padding:30px 32px; display:flex; gap:24px; align-items:center;">
+        <div style="width:104px; height:104px; flex:none; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--c-rest-bg); position:relative;">
+          <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.5;"><circle cx="12" cy="8" r="4.2"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:300; font-size:31px; color:var(--ink);">Didrik Angell</div>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary); margin:4px 0 8px;">Tech Lead</div>
+          <div style="font-family:var(--font-ui); font-size:19px; line-height:1.45; color:var(--ink-2);">Leads the development team. Native app build, architecture and platform delivery.</div>
+        </div>
+      </div>
+      <div class="card rise d3" style="padding:30px 32px; display:flex; gap:24px; align-items:center;">
+        <div style="width:104px; height:104px; flex:none; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--c-move-bg); position:relative;">
+          <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.5;"><circle cx="12" cy="8" r="4.2"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:300; font-size:31px; color:var(--ink);">Annette Meiltoft</div>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary); margin:4px 0 8px;">Breath &amp; Physiology Lead</div>
+          <div style="font-family:var(--font-ui); font-size:19px; line-height:1.45; color:var(--ink-2);">Credentialed expert in respiratory and nervous-system protocols.</div>
+        </div>
+      </div>
+      <div class="card rise d3" style="padding:30px 32px; display:flex; gap:24px; align-items:center;">
+        <div style="width:104px; height:104px; flex:none; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; background:var(--c-sound-bg); position:relative;">
+          <svg viewBox="0 0 24 24" width="50" height="50" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.5;"><circle cx="12" cy="8" r="4.2"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display); font-weight:300; font-size:31px; color:var(--ink);">TBA</div>
+          <div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary); margin:4px 0 8px;">Mindfulness &amp; Technique Lead</div>
+          <div style="font-family:var(--font-ui); font-size:19px; line-height:1.45; color:var(--ink-2);">Norwegian instructor anchoring presence content and instructor network.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">9 / 15</span></div>
+  </section>
+
+  <!-- ============ 10 · THE MODEL ============ -->
+  <section class="slide slide--night" data-label="The model">
+    <div class="scene-bg" style="background-image:url('assets/nordic-fjord.jpg'); background-position:center 50%;"></div>
+    <div class="scene-veil" style="background:linear-gradient(135deg, rgba(10,15,28,.78), rgba(12,18,34,.62)), linear-gradient(180deg, rgba(10,15,28,.34) 40%, rgba(8,12,24,.66) 100%);"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-mark.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The model</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">Subscription + B2B layer. Lean economics, native to Norway.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:34px; margin-top:auto; margin-bottom:96px;">
+      <!-- consumer -->
+      <div class="card rise d1" style="padding:46px 48px; display:flex; flex-direction:column;
+        background:linear-gradient(155deg, rgba(154,161,219,.16), rgba(230,183,224,.12)); border:1px solid var(--hairline-2);">
+        <span class="kicker" style="color:var(--brand-primary);">Consumer</span>
+        <div style="display:flex; align-items:baseline; gap:16px; margin:18px 0 6px;">
+          <span class="stat-n grad-ink" style="font-size:112px;">99</span>
+          <span style="font-family:var(--font-ui); font-weight:600; font-size:30px; color:var(--ink);">NOK / month</span>
+        </div>
+        <div style="font-family:var(--font-ui); font-size:23px; color:var(--ink-2);">799 NOK / year&nbsp;&nbsp;(~33% saving)</div>
+        <div style="height:1px; background:var(--hairline); margin:28px 0;"></div>
+        <div style="font-family:var(--font-ui); font-size:22px; line-height:1.55; color:var(--ink); margin-bottom:14px;">Revenue share with instructors: <b style="font-weight:600;">70 / 30</b> in Vibe's favour.</div>
+        <div style="font-family:var(--font-ui); font-size:22px; line-height:1.55; color:var(--ink-2);">Freemium acquisition; paid conversion via audio lead-magnet + founders pricing.</div>
+      </div>
+      <!-- metrics -->
+      <div style="display:grid; grid-template-rows:1fr 1fr; grid-template-columns:1fr 1fr; gap:22px;">
+        <div class="card rise d2" style="padding:32px 34px; display:flex; flex-direction:column;">
+          <span class="stat-n grad-ink" style="font-size:68px;">~500</span>
+          <span style="font-family:var(--font-ui); font-size:20px; line-height:1.45; color:var(--ink-2); margin-top:auto;">Paying subs forecast, early 2027</span>
+        </div>
+        <div class="card rise d2" style="padding:32px 34px; display:flex; flex-direction:column;">
+          <span class="stat-n grad-ink" style="font-size:68px;">70%</span>
+          <span style="font-family:var(--font-ui); font-size:20px; line-height:1.45; color:var(--ink-2); margin-top:auto;">Net revenue retained by Vibe after creator split</span>
+        </div>
+        <div class="card rise d3" style="padding:32px 34px; display:flex; flex-direction:column;">
+          <span class="stat-n" style="font-size:52px; color:var(--ink);">B2B</span>
+          <span style="font-family:var(--font-ui); font-size:20px; line-height:1.45; color:var(--ink-2); margin-top:auto;">Corporate health layer adds enterprise ARPU</span>
+        </div>
+        <div class="card rise d3" style="padding:32px 34px; display:flex; flex-direction:column;">
+          <span class="stat-n" style="font-size:52px; color:var(--ink);">Lean</span>
+          <span style="font-family:var(--font-ui); font-size:20px; line-height:1.45; color:var(--ink-2); margin-top:auto;">Runway modeled through early 2027 on cash on hand</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">10 / 15</span></div>
+  </section>
+
+  <!-- ============ 11 · THE PIPELINE ============ -->
+  <section class="slide slide--night scene-forest" data-label="The pipeline">
+    <div class="scene-bg" style="background-image:url('assets/nordic-forest.jpg'); background-position:center 52%;"></div>
+    <div class="scene-veil" style="background:linear-gradient(180deg, rgba(8,12,10,.84) 0%, rgba(8,13,11,.58) 40%, rgba(6,10,9,.8) 100%), linear-gradient(120deg, rgba(22,42,26,.26), rgba(10,18,14,.14));"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-mark.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The pipeline</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span></div>
+    </div>
+    <div class="head-block" style="margin-top:22px;">
+      <h1 class="rise htitle">Product roadmap, 18 months of compounding value.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:22px; margin-top:auto; margin-bottom:auto;">
+      <!-- phase -->
+      <div class="rise d1" style="display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <span style="width:13px; height:13px; border-radius:50%; background:var(--grad-brand); box-shadow:var(--sh-glow);"></span>
+          <span class="kicker" style="color:var(--ink-3);">Now</span>
+        </div>
+        <div class="card" style="padding:34px 26px; flex:1; min-height:340px;">
+          <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink); margin-bottom:20px;">Foundation</div>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px;">
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">vibe.no live</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Audio lead-magnet</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">SEO infrastructure</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Norwegian content engine</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rise d2" style="display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <span style="width:13px; height:13px; border-radius:50%; border:2px solid var(--brand-lavender);"></span>
+          <span class="kicker" style="color:var(--ink-3);">Q3 2026</span>
+        </div>
+        <div class="card" style="padding:34px 26px; flex:1; min-height:340px;">
+          <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink); margin-bottom:20px;">Launch</div>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px;">
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">iOS + Android live</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">50 guided sessions</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Onboarding + personalisation</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Founders pricing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rise d3" style="display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <span style="width:13px; height:13px; border-radius:50%; border:2px solid var(--brand-lavender);"></span>
+          <span class="kicker" style="color:var(--ink-3);">Q4 2026</span>
+        </div>
+        <div class="card" style="padding:34px 26px; flex:1; min-height:340px;">
+          <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink); margin-bottom:20px;">Marketplace</div>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px;">
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Instructor portal</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Revenue share live</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Sleep stories</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Retention loops</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rise d4" style="display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <span style="width:13px; height:13px; border-radius:50%; border:2px solid var(--brand-lavender);"></span>
+          <span class="kicker" style="color:var(--ink-3);">Q1 2027</span>
+        </div>
+        <div class="card" style="padding:34px 26px; flex:1; min-height:340px;">
+          <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink); margin-bottom:20px;">AI Coach</div>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px;">
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Claude-powered guidance</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Adaptive paths</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">B2B corporate health pilot</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Web ↔ app parity</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rise d5" style="display:flex; flex-direction:column;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+          <span style="width:13px; height:13px; border-radius:50%; border:2px solid var(--brand-lavender);"></span>
+          <span class="kicker" style="color:var(--ink-3);">Q2 2027</span>
+        </div>
+        <div class="card" style="padding:34px 26px; flex:1; min-height:340px;">
+          <div style="font-family:var(--font-display); font-weight:300; font-size:32px; color:var(--ink); margin-bottom:20px;">Scale</div>
+          <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:13px;">
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Group sessions</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Wearables integration</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Series A round</li>
+            <li style="font-family:var(--font-ui); font-size:18px; line-height:1.5; color:var(--ink-2);">Nordic expansion ready</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">11 / 15</span></div>
+  </section>
+
+  <!-- ============ 12 · THE BRIDGE ============ -->
+  <section class="slide theme-sommer" data-label="The bridge">
+    <div class="aura" style="width:820px;height:820px;right:-260px;top:-280px;
+      background:radial-gradient(circle, rgba(230,183,224,.28), transparent 66%);"></div>
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The bridge</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">From NOK 20M to NOK 50M, what changed.</h1>
+    </div>
+
+    <!-- bridge bar -->
+    <div class="rise d1" style="display:flex; align-items:center; gap:34px; margin-top:38px;">
+      <div class="card" style="padding:26px 40px; display:flex; flex-direction:column; align-items:center;">
+        <span class="kicker" style="color:var(--ink-3);">Prior round</span>
+        <span class="stat-n" style="font-size:62px; color:var(--ink-2); margin-top:8px;">NOK 20M</span>
+      </div>
+      <div style="flex:1; height:2px; background:linear-gradient(90deg, var(--hairline), var(--brand-lavender)); position:relative;"></div>
+      <div style="font-family:var(--font-display); font-weight:300; font-size:52px;" class="grad-ink">2.5×</div>
+      <div style="flex:1; height:2px; background:linear-gradient(90deg, var(--brand-lavender), var(--brand-blush)); position:relative;"></div>
+      <div class="card" style="padding:26px 40px; display:flex; flex-direction:column; align-items:center;
+        background:linear-gradient(150deg, rgba(154,161,219,.16), rgba(230,183,224,.12)); border:1px solid var(--hairline-2); box-shadow:var(--sh-lg);">
+        <span class="kicker" style="color:var(--brand-primary);">This round</span>
+        <span class="stat-n grad-ink" style="font-size:62px; margin-top:8px; font-weight:400; background:linear-gradient(120deg,#6F69BE 0%,#8A6FD0 50%,#B065A8 100%); -webkit-background-clip:text; background-clip:text;">NOK 50M</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:46px;">
+      <div class="card rise d2" style="padding:34px 32px; min-height:344px;">
+        <span class="puck" style="margin-bottom:20px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></span>
+        <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink); margin:0 0 12px;">Infrastructure live</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2);">Web in prod, backend live, content pipeline running. Execution risk materially reduced.</div>
+      </div>
+      <div class="card rise d3" style="padding:34px 32px; min-height:344px;">
+        <span class="puck" style="margin-bottom:20px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span>
+        <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink); margin:0 0 12px;">MD PhD on the team</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2);">Ellen Wikenius elevates Vibe from wellness app to clinically-anchored health platform.</div>
+      </div>
+      <div class="card rise d4" style="padding:34px 32px; min-height:344px;">
+        <span class="puck" style="margin-bottom:20px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+        <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink); margin:0 0 12px;">Distribution wired up</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2);">SEO infra, parasite-SEO playbook, analytics, channel readiness is no longer hypothesis.</div>
+      </div>
+      <div class="card rise d5" style="padding:34px 32px; min-height:344px;">
+        <span class="puck" style="margin-bottom:20px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div style="font-family:var(--font-ui); font-weight:600; font-size:24px; color:var(--ink); margin:0 0 12px;">Tech team in-house</div>
+        <div style="font-family:var(--font-ui); font-size:20px; line-height:1.5; color:var(--ink-2);">Didrik leading delivery. Native app build derisked. Stack alignment complete.</div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">12 / 15</span></div>
+  </section>
+
+  <!-- ============ 13 · THE BENCHMARK ============ -->
+  <section class="slide theme-winter" data-label="The benchmark">
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The benchmark</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span></div>
+    </div>
+    <div class="head-block">
+      <h1 class="rise htitle">NOK 50M is conservative against pre-launch peers.</h1>
+    </div>
+
+    <div class="card rise d1" style="margin-top:40px; padding:14px 40px 26px; overflow:hidden;">
+      <table style="width:100%; border-collapse:separate; border-spacing:0; font-family:var(--font-ui);">
+        <thead>
+          <tr style="text-align:left;">
+            <th style="padding:22px 18px; font-weight:600; font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); border-bottom:1.5px solid var(--hairline); width:32%;">Reference</th>
+            <th style="padding:22px 18px; font-weight:600; font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); border-bottom:1.5px solid var(--hairline); width:22%;">Stage at round</th>
+            <th style="padding:22px 18px; font-weight:600; font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); border-bottom:1.5px solid var(--hairline); width:18%;">Pre-money</th>
+            <th style="padding:22px 18px; font-weight:600; font-size:15px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); border-bottom:1.5px solid var(--hairline); width:28%;">Read-across</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:22px 18px; border-bottom:1px solid var(--hairline-2);">
+              <div style="display:flex; align-items:center; gap:18px;">
+                <div style="width:50px; height:50px; flex:none; border-radius:14px; background:rgba(84,101,140,.12); border:1px solid var(--hairline-2); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:500; font-size:24px; color:var(--brand-primary);">C</div>
+                <div>
+                  <div style="font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--ink); line-height:1.1;">Calm</div>
+                  <div style="font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:5px;">Seed · 2014</div>
+                </div>
+              </div>
+            </td>
+            <td style="padding:22px 18px; font-size:21px; color:var(--ink-2); border-bottom:1px solid var(--hairline-2);">Pre-launch app</td>
+            <td style="padding:22px 18px; border-bottom:1px solid var(--hairline-2);"><span style="display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1px solid var(--hairline); background:rgba(255,255,255,.45); font-weight:600; font-size:19px; color:var(--ink); font-variant-numeric:tabular-nums;">USD ~6M</span></td>
+            <td style="padding:22px 18px; font-size:20px; color:var(--ink-2); border-bottom:1px solid var(--hairline-2);">Direct format precedent</td>
+          </tr>
+          <tr>
+            <td style="padding:22px 18px; border-bottom:1px solid var(--hairline-2);">
+              <div style="display:flex; align-items:center; gap:18px;">
+                <div style="width:50px; height:50px; flex:none; border-radius:14px; background:rgba(84,101,140,.12); border:1px solid var(--hairline-2); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:500; font-size:24px; color:var(--brand-primary);">H</div>
+                <div>
+                  <div style="font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--ink); line-height:1.1;">Headspace</div>
+                  <div style="font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:5px;">Seed · 2012</div>
+                </div>
+              </div>
+            </td>
+            <td style="padding:22px 18px; font-size:21px; color:var(--ink-2); border-bottom:1px solid var(--hairline-2);">Early subscribers</td>
+            <td style="padding:22px 18px; border-bottom:1px solid var(--hairline-2);"><span style="display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1px solid var(--hairline); background:rgba(255,255,255,.45); font-weight:600; font-size:19px; color:var(--ink); font-variant-numeric:tabular-nums;">USD ~10M</span></td>
+            <td style="padding:22px 18px; font-size:20px; color:var(--ink-2); border-bottom:1px solid var(--hairline-2);">Content + brand value recognised early</td>
+          </tr>
+          <tr>
+            <td style="padding:22px 18px; border-bottom:1px solid var(--hairline-2);">
+              <div style="display:flex; align-items:center; gap:18px;">
+                <div style="width:50px; height:50px; flex:none; border-radius:14px; background:rgba(84,101,140,.12); border:1px solid var(--hairline-2); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:500; font-size:24px; color:var(--brand-primary);">L</div>
+                <div>
+                  <div style="font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--ink); line-height:1.1;">Lifesum</div>
+                  <div style="font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:5px;">Early · SE</div>
+                </div>
+              </div>
+            </td>
+            <td style="padding:22px 18px; font-size:21px; color:var(--ink-2); border-bottom:1px solid var(--hairline-2);">Regional Nordic play</td>
+            <td style="padding:22px 18px; border-bottom:1px solid var(--hairline-2);"><span style="display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1px solid var(--hairline); background:rgba(255,255,255,.45); font-weight:600; font-size:19px; color:var(--ink); font-variant-numeric:tabular-nums;">EUR ~5–8M</span></td>
+            <td style="padding:22px 18px; font-size:20px; color:var(--ink-2); border-bottom:1px solid var(--hairline-2);">Nordic localisation premium</td>
+          </tr>
+          <tr style="background:linear-gradient(120deg, rgba(154,161,219,.18), rgba(230,183,224,.10));">
+            <td style="padding:24px 18px; border-radius:18px 0 0 18px; box-shadow:inset 4px 0 0 var(--brand-primary);">
+              <div style="display:flex; align-items:center; gap:18px;">
+                <div style="width:50px; height:50px; flex:none; border-radius:14px; background:var(--brand-primary); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(84,101,140,.35);">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2.5" fill="#fff" stroke="none"></circle><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"></path></svg>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-display); font-weight:600; font-size:26px; color:var(--brand-primary); line-height:1.1;">Norwegian SaaS seed median</div>
+                  <div style="font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); margin-top:5px;">Benchmark band</div>
+                </div>
+              </div>
+            </td>
+            <td style="padding:24px 18px; font-size:21px; color:var(--ink);">Pre-revenue · infra live</td>
+            <td style="padding:24px 18px;"><span style="display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1px solid var(--brand-primary); background:rgba(84,101,140,.16); font-weight:700; font-size:19px; color:var(--brand-primary); font-variant-numeric:tabular-nums;">NOK 40–80M</span></td>
+            <td style="padding:24px 18px; border-radius:0 18px 18px 0;">
+              <div style="display:inline-flex; align-items:center; gap:10px;">
+                <span style="width:9px; height:9px; border-radius:50%; background:var(--brand-primary); flex:none;"></span>
+                <span style="font-size:20px; font-weight:600; color:var(--ink);">Vibe sits mid-band, fully on-stack</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="rise d2" style="font-family:var(--font-ui); font-size:23px; color:var(--ink-2); margin-top:30px;">Vibe is the only Norwegian-native, fully-owned, MD-led stack at pre-launch.</p>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">13 / 15</span></div>
+  </section>
+
+  <!-- ============ 14 · THE PLAN ============ -->
+  <section class="slide theme-spring" data-label="The plan">
+    <div class="s-top">
+      <div class="wm"><img src="assets/vibe-logo.png" alt=""><b>VIBE</b></div>
+      <div class="cat"><span class="eyebrow" style="color:var(--ink-3);">The plan</span><span class="cat-puck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span></div>
+    </div>
+    <div class="head-block" style="margin-top:20px;">
+      <h1 class="rise htitle">Where new capital goes, and what it unlocks.</h1>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; margin-top:40px;">
+      <!-- use of funds -->
+      <div class="rise d1">
+        <span class="kicker" style="color:var(--brand-primary);">Use of funds</span>
+        <div style="display:flex; flex-direction:column; gap:16px; margin-top:22px;">
+          <div class="card" style="padding:24px 30px; display:flex; align-items:center; gap:26px;">
+            <span class="stat-n grad-ink" style="font-size:60px; min-width:120px;">45%</span>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-ui); font-weight:600; font-size:23px; color:var(--ink);">App build &amp; content production</div>
+              <div style="font-family:var(--font-ui); font-size:19px; color:var(--ink-2); margin-top:4px;">Native launch + 50 sessions in Norwegian</div>
+              <div style="height:7px; border-radius:9999px; background:var(--ring-track); margin-top:12px; overflow:hidden;"><span style="display:block; height:100%; width:45%; background:var(--grad-brand);"></span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:24px 30px; display:flex; align-items:center; gap:26px;">
+            <span class="stat-n grad-ink" style="font-size:60px; min-width:120px;">30%</span>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-ui); font-weight:600; font-size:23px; color:var(--ink);">Growth, SEO, social, partnerships</div>
+              <div style="font-family:var(--font-ui); font-size:19px; color:var(--ink-2); margin-top:4px;">TikTok, LinkedIn parasite, instructor network</div>
+              <div style="height:7px; border-radius:9999px; background:var(--ring-track); margin-top:12px; overflow:hidden;"><span style="display:block; height:100%; width:30%; background:var(--grad-brand);"></span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:24px 30px; display:flex; align-items:center; gap:26px;">
+            <span class="stat-n grad-ink" style="font-size:60px; min-width:120px;">15%</span>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-ui); font-weight:600; font-size:23px; color:var(--ink);">AI personalisation layer</div>
+              <div style="font-family:var(--font-ui); font-size:19px; color:var(--ink-2); margin-top:4px;">Claude-powered coach, on-stack with backend</div>
+              <div style="height:7px; border-radius:9999px; background:var(--ring-track); margin-top:12px; overflow:hidden;"><span style="display:block; height:100%; width:15%; background:var(--grad-brand);"></span></div>
+            </div>
+          </div>
+          <div class="card" style="padding:24px 30px; display:flex; align-items:center; gap:26px;">
+            <span class="stat-n grad-ink" style="font-size:60px; min-width:120px;">10%</span>
+            <div style="flex:1;">
+              <div style="font-family:var(--font-ui); font-weight:600; font-size:23px; color:var(--ink);">Operating reserve &amp; compliance</div>
+              <div style="font-family:var(--font-ui); font-size:19px; color:var(--ink-2); margin-top:4px;">GDPR, audit trail, runway buffer</div>
+              <div style="height:7px; border-radius:9999px; background:var(--ring-track); margin-top:12px; overflow:hidden;"><span style="display:block; height:100%; width:10%; background:var(--grad-brand);"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- milestones -->
+      <div class="rise d2">
+        <span class="kicker" style="color:var(--brand-primary);">Milestones (next 12 months)</span>
+        <div style="display:flex; flex-direction:column; gap:16px; margin-top:22px;">
+          <div class="card" style="padding:26px 30px; display:flex; gap:22px; align-items:center;">
+            <span style="width:48px; height:48px; flex:none; border-radius:50%; background:var(--grad-brand); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-weight:600; font-size:24px; box-shadow:var(--sh-glow);">1</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary);">Q3 2026</div>
+              <div style="font-family:var(--font-ui); font-size:22px; line-height:1.45; color:var(--ink); margin-top:4px;">Public launch, web + app, 1,000 freemium signups</div></div>
+          </div>
+          <div class="card" style="padding:26px 30px; display:flex; gap:22px; align-items:center;">
+            <span style="width:48px; height:48px; flex:none; border-radius:50%; background:var(--grad-brand); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-weight:600; font-size:24px; box-shadow:var(--sh-glow);">2</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary);">Q4 2026</div>
+              <div style="font-family:var(--font-ui); font-size:22px; line-height:1.45; color:var(--ink); margin-top:4px;">First 250 paying subs, instructor marketplace live</div></div>
+          </div>
+          <div class="card" style="padding:26px 30px; display:flex; gap:22px; align-items:center;">
+            <span style="width:48px; height:48px; flex:none; border-radius:50%; background:var(--grad-brand); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-weight:600; font-size:24px; box-shadow:var(--sh-glow);">3</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary);">Q1 2027</div>
+              <div style="font-family:var(--font-ui); font-size:22px; line-height:1.45; color:var(--ink); margin-top:4px;">B2B pilot with 2 Norwegian corporate health partners</div></div>
+          </div>
+          <div class="card" style="padding:26px 30px; display:flex; gap:22px; align-items:center;">
+            <span style="width:48px; height:48px; flex:none; border-radius:50%; background:var(--grad-brand); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-ui); font-weight:600; font-size:24px; box-shadow:var(--sh-glow);">4</span>
+            <div><div style="font-family:var(--font-ui); font-weight:600; font-size:18px; letter-spacing:.04em; color:var(--brand-primary);">Q2 2027</div>
+              <div style="font-family:var(--font-ui); font-size:22px; line-height:1.45; color:var(--ink); margin-top:4px;">~500 subs, AI coach in production, Series A ready</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-foot"><span>VIBE · Investor Brief · Confidential</span><span class="pg">14 / 15</span></div>
+  </section>
+
+  <!-- ============ 15 · CLOSING ============ -->
+  <section class="slide slide--night slide--aurora" data-label="Close" style="padding:0;">
+    <div class="aurora-bg"></div>
+    <div class="aurora-veil" style="background:
+      linear-gradient(180deg, rgba(11,13,24,.5) 0%, rgba(11,13,24,.32) 42%, rgba(11,13,24,.9) 100%),
+      radial-gradient(120% 85% at 50% 10%, rgba(11,13,24,0), rgba(11,13,24,.5) 82%);"></div>
+    <div class="aura" style="width:1100px;height:1100px;left:-220px;top:-360px;
+      background:radial-gradient(circle, rgba(154,161,219,.32), transparent 62%);"></div>
+    <div class="aura" style="width:980px;height:980px;right:-260px;bottom:-380px;
+      background:radial-gradient(circle, rgba(230,183,224,.26), transparent 62%);"></div>
+
+    <div style="position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 var(--pad-x);">
+      <img class="rise breathe" src="assets/vibe-mark.png" alt="VIBE" style="width:128px; height:128px; margin-bottom:40px;">
+      <div class="rise d1" style="font-family:var(--font-mark); font-weight:200; letter-spacing:.46em;
+        text-transform:uppercase; font-size:112px; color:var(--ink-on-dark); line-height:1; padding-left:.46em;">VIBE</div>
+      <div class="rise d2" style="font-family:var(--font-ui); font-weight:500; font-size:28px;
+        letter-spacing:.30em; text-transform:uppercase; color:var(--brand-lavender); margin-top:30px;">
+        Focus.&nbsp;&nbsp;Calm.&nbsp;&nbsp;Energy.</div>
+
+      <div class="rise d3" style="margin-top:96px; display:flex; flex-direction:column; gap:14px;">
+        <div style="font-family:var(--font-display); font-weight:300; font-size:40px; color:var(--ink-on-dark);">
+          Malin R Olsen&nbsp;&nbsp;·&nbsp;&nbsp;CEO &amp; Founder&nbsp;&nbsp;·&nbsp;&nbsp;<span style="color:var(--brand-lavender);">malin@vibe.no</span></div>
+        <div style="font-family:var(--font-ui); font-size:22px; color:#9a99b8; letter-spacing:.02em;">
+          Vibe Helse AS&nbsp;&nbsp;·&nbsp;&nbsp;Org.nr. 937 442 912&nbsp;&nbsp;·&nbsp;&nbsp;vibe.no</div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+<script>
+  /* Safety net: the stage un-hides itself on requestAnimationFrame once fonts
+     load; in a non-painting/background context rAF can stall, so guarantee the
+     reveal after a short delay. No-op in a normal tab (already revealed). */
+  setTimeout(function(){
+    var d = document.querySelector('deck-stage');
+    if (d) d.removeAttribute('data-fonts-pending');
+  }, 2400);
+</script>
+</body>
+</html>

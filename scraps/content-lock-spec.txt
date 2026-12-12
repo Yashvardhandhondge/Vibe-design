@@ -1,0 +1,506 @@
+VIBE — Developer Specification
+Content Lock at Launch — Account First, Then Membership
+30 November 2026  ·  Version 1.0  ·  Confidential  ·  Replaces the guest and gate rules in «Content Access Model» (October 2026). Campaigns and purchasable courses in that spec are not part of this build.
+1. What this is
+VIBE is launching. From launch, content can only be played by people who are entitled to it. There are three situations:
+No account: Everything is visible, nothing can be played. The app asks the person to create an account.
+Account, no membership: The free selection can be played. Everything else is visible and locked. The app asks the person to become a member.
+Member: Everything plays. No locks.
+Locked never means hidden. Images, titles, professionals, lengths, descriptions and lesson lists are always shown, so people can see exactly what they are missing. The lock sits on the play action only.
+Three things make this more than a paywall screen:
+The server decides who can play what, and the media files themselves are protected. A lock that only exists in the app is not a lock.
+After creating an account or becoming a member, the person lands back on the thing they tapped, and it opens. They are never sent back to a list.
+Locked content looks valuable, not broken. A calm lock motion and a clear unlock moment are part of the feature.
+The whole feature sits behind one server switch (off, testers, everyone). With the switch off, the app behaves exactly as it does today. This lets the build ship before launch day and be turned on without a new binary.
+2. The three states
+The server decides the state. The app never decides it locally.
+State
+ | How the server knows
+ | Can play
+ | Meets
+ | Guest
+ | No valid session
+ | Only items marked «Åpen uten bruker»
+ | Account gate
+ | Registered
+ | Signed in, no active membership
+ | Guest items plus everything with access level gratis
+ | Membership gate
+ | Member
+ | Active agreement, or paid_until in the future, or an active gift pass
+ | Everything published (premium stays hidden until it launches)
+ | No gate
+ | 
+Lapsed: A registered person who has been a member before is «lapsed». Same rules as registered, different wording in the gate (section 12).
+3. The access rule
+One server function answers the question for every item. Lists, content pages and the playback endpoint all use it, so the app and the server can never disagree.
+resolve(caller, item):
+  if item.access_level == hidden           -> item is not returned
+  if lock switch does not apply to caller  -> today's behaviour
+  if caller is member                      -> OPEN
+  if item.open_for_guests                  -> OPEN
+  if caller is guest                       -> NEEDS_ACCOUNT
+       afterAccount = OPEN              if item.access_level == gratis
+       afterAccount = NEEDS_MEMBERSHIP  otherwise
+  if item.access_level == gratis           -> OPEN
+  -> NEEDS_MEMBERSHIP
+Access level: Use the access levels that already exist on content (gratis, standard, bonus, premium, hidden). Default for new content: standard.
+open_for_guests: New boolean on content, default false. Only allowed when the level is gratis. It is the only way a guest can play anything.
+Inheritance: A series or course passes its level to its lessons unless a lesson overrides it, for example lesson 1 free.
+Later hooks: If temporary-free campaigns or course purchases from the October spec exist in the code, they slot in just before the last line. Do not build them now.
+What an account unlocks is a content decision, not a code decision. If nothing is tagged gratis, an account unlocks nothing and the person meets two walls in a row. Section 13, D1.
+4. What is always visible
+The preview is what sells the membership. The API returns the preview fields for every published item to every caller. It never returns a media address for a locked item.
+Place
+ | Always shown
+ | What is locked
+ | Cards in lists, carousels and search
+ | Image, category, title, professional, length, media type
+ | The play action. A lock mark takes its place
+ | Session page
+ | Image, title, description, professional, length, the variant list
+ | The main button becomes the gate button
+ | Course and series page
+ | Description, professional, the full lesson list with titles and lengths
+ | Each lesson row, and the main button
+ | Søvn, Lydlandskap, Pust
+ | Every card
+ | A tap opens the gate
+ | Professional's profile
+ | Bio and all their content
+ | The content rows
+ | Live
+ | Upcoming sessions with date and time
+ | Sign-up and recordings
+ | Månedens tema
+ | Theme, question and the list of exercises
+ | The exercises
+ | 
+Images are shown clearly. Do not blur, grey out or dim locked content. It must look like something worth having.
+Free items carry a small label: «Gratis» for registered users, «Gratis med bruker» for guests.
+5. The gates
+5.1 Where the lock sits
+On the card: A quiet lock mark where the play symbol would be. One symbol per card.
+On the content page: Tapping a locked card opens the content page in preview. The main button is the gate button: «Opprett bruker» for guests, «Bli medlem» for registered users.
+The gate sheet: The gate button, a locked lesson row, or a locked item with no page of its own (soundscape, breathing technique) opens the gate sheet.
+5.2 Account gate (guest)
+Shows the item the person tapped: image, title, professional and length.
+For a free item: one line saying it is free with an account.
+For a member item: two honest steps, «1 Opprett bruker · gratis» and «2 Velg medlemskap», and one line about what the account gives for free. Never let a guest create an account believing it opens the item when it does not.
+The existing sign-in choices, directly in the sheet: Vipps first, then Apple, Google and e-mail. The same buttons sign in an existing user.
+«Ikke nå», as visible as the other choices.
+5.3 Membership gate (registered)
+Shows the item the person tapped.
+What the membership gives: reuse the benefit lines from the existing membership screen.
+The conversion lines in section 6: price from, Founding places left, library size, and the trust line.
+Button «Bli medlem» opens the existing membership screen. Payment itself is unchanged.
+«Ikke nå».
+5.4 Remember what the person wanted
+This is the part that decides whether the gate converts.
+#
+ | Step
+ | 1
+ | When a gate opens, store the intent: content id, lesson id if any, and the time. Keep it through app switches (Vipps) and the terms consent step.
+ | 2
+ | After sign-in, ask the server again. If the item is now open, go to it, play the unlock motion and start it.
+ | 3
+ | If it now needs membership, show the membership gate straight away with the same item. No dead end, no return to a list.
+ | 4
+ | After the person returns from Vipps, ask the server for the entitlement every 2 seconds for up to 30 seconds. Show «Bekrefter medlemskapet …». When confirmed: unlock motion, then the item starts.
+ | 5
+ | If it is not confirmed in 30 seconds, show the calm waiting line (section 12), keep the item locked, and check again when the app comes to the foreground. Never unlock locally.
+ | 6
+ | The intent expires after 30 minutes and is cleared by «Ikke nå».
+ | 5.5 Rules for every gate
+A gate only appears because the person tapped something locked. Never on app start, never on a timer.
+«Ikke nå» closes the gate and leaves the person exactly where they were.
+6. What makes people want in
+These are the persuasion elements we use. Every one is true, and every number comes from the server.
+#
+ | Element
+ | Where
+ | Data and rule
+ | 1
+ | Full preview
+ | Everywhere
+ | Section 4. Curiosity needs something to look at
+ | 2
+ | A free selection with an account
+ | Cards, account gate
+ | Label «Gratis med bruker» for guests. Gives a reason to register
+ | 3
+ | Honest two steps
+ | Account gate, member items
+ | access.afterAccount from the server
+ | 4
+ | The gate names what they wanted
+ | Both gates
+ | The tapped item's image, title and professional
+ | 5
+ | Back to the item, and it opens
+ | After sign-in and purchase
+ | Section 5.4. The reward comes at the moment of commitment
+ | 6
+ | Founding places left
+ | Membership gate
+ | Real counter from the server. Hidden when none are left. Never hard-coded
+ | 7
+ | Price from
+ | Membership gate
+ | Lowest monthly equivalent among the visible plans, from plan data. Says that it is billed yearly
+ | 8
+ | Trust line
+ | Membership gate
+ | «Avslutt når du vil · 14 dagers angrerett». Must match the terms
+ | 9
+ | Library size
+ | Membership gate
+ | Published sessions and professionals, rounded down to the nearest ten. Hidden under 50 sessions
+ | 10
+ | Next step after a free session
+ | Completion screen
+ | One related locked item: same series, else same professional
+ | 11
+ | One calm card on Home
+ | Home
+ | Guest: create account. Registered: become a member. Can be dismissed, stays away 7 days. Never more than one
+ | 12
+ | Welcome back
+ | Membership gate, lapsed
+ | hadMembership. Their time with VIBE and favourites are kept, and the gate says so
+ | 6.1 What we do not use
+Countdown clocks, «only today», or any deadline that is not a real campaign end date.
+Invented or inflated numbers, «X people are watching», fake scarcity.
+Guilt wording on the decline choice, or a hidden or delayed «Ikke nå».
+Pop-ups on app start, or asking again right after a dismissal.
+False urgency and made-up numbers are unfair commercial practices under Norwegian marketing law and can get an app rejected in store review. They also work against a brand built on calm. The elements above convert without them.
+7. Lock and unlock motion
+The look follows the design prototype («Vibe Final Offline», tweak «Innholdslås»). This section sets the behaviour and the limits.
+Moment
+ | Behaviour
+ | At rest
+ | The lock mark is still. No looping animation on cards. Home scrolling was recently a performance problem and must not get worse
+ | A screen opens
+ | One soft pass over the visible locked cards, at most six, once per visit. Not repeated on scroll
+ | Tap on something locked
+ | The lock answers with a short held response (up to 300 ms) and a light haptic. Then the gate rises
+ | One item unlocks
+ | The lock opens and becomes the play control, 600 to 900 ms, medium haptic. Then playback starts
+ | Membership starts
+ | Back in a list, the visible locks release in one staggered wave, at most twelve cards, once
+ | Reduced motion
+ | A plain cross-fade in all of the above
+ | 
+Run on the UI thread with the animation library the app already uses. No new native module.
+8. Backend
+8.1 Access on every content object
+"access": {
+  "state": "needs_account",          // open | needs_account | needs_membership
+  "afterAccount": "needs_membership", // guests only: open | needs_membership
+  "level": "standard"                // gratis | standard | bonus
+}
+Included in every list and detail response, computed for the caller. The app renders locks from this and nothing else.
+No media address in list or detail responses for items that are not open.
+8.2 Playback
+POST /v1/playback/{contentId}
+200  { "url": "<short-lived address>", "expiresAt": "..." }
+403  { "state": "needs_membership" }
+Runs the access rule on every call. This is the real lock.
+For listening sessions the voice file follows the session's access. Background music and nature layers follow the same answer.
+Address lifetime about 6 hours, so long sleep audio is not cut. The app asks for a new one when it resumes after expiry.
+8.3 Protecting the media files
+Check in S0 how media reaches the app today. If the content API hands out permanent public addresses, anyone can copy them and the lock is cosmetic.
+R2 presigned addresses work only on the S3 API endpoint (<account>.r2.cloudflarestorage.com), with a lifetime of up to 7 days. They do not work on a custom domain.
+If media is served from a custom domain, Cloudflare's answer is WAF HMAC validation, which needs the Pro plan or above.
+Recommendation: the backend creates presigned addresses for audio and video. Images and preview material stay public.
+8.4 Entitlement
+GET /v1/me/entitlement
+{ "state": "registered",      // guest | registered | member
+  "hadMembership": true,
+  "memberUntil": null,
+  "source": null }              // vipps | gift | admin
+The app refreshes it on sign-in, sign-out, return from Vipps, app foreground, and whenever playback answers 403.
+8.5 The switch
+content_lock_mode: off, testers, everyone. Same pattern as the existing payments switch. Changing it takes effect without an app update.
+8.6 Unchanged
+Settlement, play tracking and practice time. A registered person's plays of free items are already non-paying and stay outside the pool.
+Login, Vipps, the membership screen and the payment flow.
+9. Admin panel
+Tagging: Access level visible in every content list, with a filter and bulk change. Build only what is missing.
+«Åpen uten bruker»: A checkbox on content with level gratis.
+«Gratis innhold»: One page showing what a guest can play and what a registered user can play. Show a warning when the registered list is empty: an account would unlock nothing.
+The switch: Off, testers, everyone, with a confirmation step and the name of who changed it.
+Founding counter: The number of Founding places taken comes from real agreements, not a typed number.
+Gate report: Section 10.
+10. Measuring
+Without this we cannot tell which content sells the membership. Store counts, not personal profiles. Guests are counted by install id.
+Event
+ | Sent when
+ | With
+ | gate_shown
+ | A gate opens
+ | type (account, membership), content id, screen
+ | gate_cta
+ | The main button is tapped
+ | type, content id
+ | gate_dismissed
+ | «Ikke nå» or swipe down
+ | type, content id
+ | account_created
+ | A new account is created
+ | from gate (yes or no), content id
+ | membership_started
+ | The server confirms a new membership
+ | from gate, content id, plan
+ | unlocked_play
+ | First play after an unlock
+ | content id
+ | home_card
+ | The Home card is shown, tapped or dismissed
+ | kind, action
+ | 
+Admin report: gates shown, button tapped and completed, per gate type and per week, and the ten items that led to the most new accounts and memberships.
+11. Edge cases
+Situation
+ | What happens
+ | Membership ends during playback
+ | The current item plays to the end. The next start meets the gate
+ | Person cancels in Vipps
+ | Back in the app, still locked, no error message. The intent is kept for 30 minutes
+ | Confirmation from Vipps is slow
+ | Waiting line, item stays locked, opens by itself when the server confirms
+ | Link, push or shared item to locked content
+ | The content page opens in preview. The gate comes when they tap
+ | Active gift pass
+ | Member access for the period, as in the Gift Pass spec
+ | Sign-out
+ | Guest state at once. Stored playback addresses are thrown away
+ | «Fortsett hvor du slapp» for a lapsed member
+ | Still shown, locked, with the welcome-back wording
+ | Next item in a queue is locked
+ | It does not auto-play. Playback ends after the current item
+ | Screen readers
+ | The lock is read out: «Låst. Krever bruker.» or «Låst. Krever medlemskap.»
+ | An older app build
+ | Playback answers 403. The app must not crash. Report in S0 what the current build does
+ | 12. Texts
+Use the Norwegian exactly as written. Malin approves copy, so ask before changing a string.
+Norwegian
+ | English
+ | Where
+ | Opprett bruker
+ | Create account
+ | Button, guest
+ | Bli medlem
+ | Become a member
+ | Button, registered
+ | Bli medlem igjen
+ | Become a member again
+ | Button, lapsed
+ | Ikke nå
+ | Not now
+ | Both gates
+ | Gratis
+ | Free
+ | Label, registered
+ | Gratis med bruker
+ | Free with an account
+ | Label, guest
+ | Opprett bruker for å fortsette
+ | Create an account to continue
+ | Account gate, title
+ | Denne er gratis med bruker.
+ | This one is free with an account.
+ | Account gate, free item
+ | Denne er en del av medlemskapet.
+ | This one is part of the membership.
+ | Account gate, member item
+ | 1  Opprett bruker · gratis
+ | 1  Create account · free
+ | Account gate, step 1
+ | 2  Velg medlemskap
+ | 2  Choose membership
+ | Account gate, step 2
+ | Med bruker får du grunnkurset og et utvalg økter gratis.
+ | With an account you get the foundation course and a selection of sessions for free.
+ | Account gate. Only when a free selection exists
+ | En del av medlemskapet
+ | Part of the membership
+ | Membership gate, title
+ | Medlemskapet gir deg
+ | The membership gives you
+ | Membership gate
+ | Fra kr {x} per måned ved årlig betaling
+ | From kr {x} per month, billed yearly
+ | Membership gate
+ | {n} Founding-plasser igjen
+ | {n} Founding places left
+ | Membership gate
+ | Over {n} økter fra {m} fagpersoner
+ | More than {n} sessions from {m} professionals
+ | Membership gate
+ | Avslutt når du vil · 14 dagers angrerett
+ | Cancel anytime · 14-day right of withdrawal
+ | Membership gate
+ | Velkommen tilbake. Medlemskapet ditt er avsluttet.
+ | Welcome back. Your membership has ended.
+ | Membership gate, lapsed
+ | Alt du har gjort, er tatt vare på.
+ | Everything you have done is kept.
+ | Membership gate, lapsed
+ | Bekrefter medlemskapet …
+ | Confirming your membership…
+ | After Vipps
+ | Vi venter på bekreftelse fra Vipps. Innholdet åpner seg så snart den kommer.
+ | We are waiting for confirmation from Vipps. The content opens as soon as it arrives.
+ | After 30 seconds
+ | Neste steg
+ | Next step
+ | Completion screen
+ | Grunnkurset er gratis med bruker.
+ | The foundation course is free with an account.
+ | Home card, guest
+ | Lås opp hele VIBE
+ | Unlock all of VIBE
+ | Home card, registered
+ | 13. Decisions
+#
+ | Question
+ | Status
+ | D1
+ | What does an account unlock on its own?
+ | Open. Recommended: a free selection (the foundation course plus a few short sessions), as in the CEO's pricing model. The system supports «nothing» too, by tagging
+ | D2
+ | Can a guest play anything?
+ | Decided: no, account first. Single items can be opened with «Åpen uten bruker». Recommended for Innblikk clips
+ | D3
+ | Is the 7-day free trial from the October spec part of launch?
+ | Open. Not in this build. The gate opens the existing membership screen
+ | D4
+ | Lock mark on locked content
+ | Decided. This replaces the «no padlock» rule from October
+ | D5
+ | One word for the account: «Opprett bruker» or the existing «Lag konto»
+ | Open. Recommended «Opprett bruker» everywhere. Malin approves
+ | D6
+ | Name of the membership in the gates
+ | «Medlemskapet», no tier name
+ | D7
+ | How media files are protected
+ | Yash recommends after S0 (section 8.3)
+ | D8
+ | Test memberships at kr 5 and kr 60
+ | Open. End them before real prices go live
+ | D9
+ | Playable preview, the first 30 to 60 seconds
+ | Not in this build. Needs separate preview files so the full file is never exposed
+ | 14. Build order
+Work on main. Stop after each step for a test on a physical device before the next one.
+Step
+ | Scope
+ | Stop and report
+ | S0
+ | No code. Find out: (1) which access levels exist on content and who can play what today, (2) how media addresses reach the app and from which domain, (3) how the app knows guest, registered and member, (4) what happens when the person returns from Vipps, (5) which parts of the October spec exist (guest mode, trial, campaigns, courses as products), (6) whether the app stores media for offline use, (7) whether a JS-only update is possible, (8) what the current build does on a 403 from playback
+ | The eight answers, and what in this spec you would change
+ | S1
+ | Backend: the access rule, the access object, the playback endpoint, the entitlement endpoint, media protection, open_for_guests, the switch. Schema changes through Flyway. Deploy with the switch off
+ | API tests T12 to T15. Nothing changes for users
+ | S2
+ | Admin: tagging and bulk change where missing, «Åpen uten bruker», the «Gratis innhold» page, the switch, the Founding counter
+ | Content team can start tagging
+ | S3
+ | App: lock marks, preview pages, both gates, remembered intent, the chain from account to membership, confirmation after Vipps. Switch on testers
+ | Device tests T2 to T11
+ | S4
+ | App: lock and unlock motion, Home card, next step, welcome back, events, screen reader texts
+ | Device tests T16 to T24
+ | S5
+ | Launch checklist (section 16), then the switch to everyone
+ | Confirmation in production
+ | 15. Test checklist
+#
+ | Do this
+ | Expected
+ | T1
+ | Switch off
+ | The app behaves exactly as today
+ | T2
+ | Open the app as a guest
+ | No gate on start. Every section shows images and titles
+ | T3
+ | Guest taps a member session
+ | The page opens in preview. Main button «Opprett bruker»
+ | T4
+ | Guest taps the button
+ | Account gate with the item, two steps and «Ikke nå»
+ | T5
+ | Guest signs in from the gate on a free item
+ | Back on the item, unlock motion, it plays
+ | T6
+ | Guest signs in from the gate on a member item
+ | The membership gate appears at once, with the same item
+ | T7
+ | Registered user taps «Bli medlem»
+ | The existing membership screen opens
+ | T8
+ | Complete the purchase in Vipps
+ | Back in the app, confirming, unlock motion, the item plays
+ | T9
+ | Cancel in Vipps
+ | Back in the app, still locked, no error
+ | T10
+ | Delay the confirmation from Vipps
+ | Waiting line. Opens by itself when confirmed
+ | T11
+ | Open the app as a member
+ | No locks anywhere
+ | T12
+ | Call playback for a locked item as guest and as registered
+ | 403. No media address in any content response
+ | T13
+ | Use a playback address after it has expired
+ | It fails. The app fetches a new one on resume
+ | T14
+ | Admin sets an item to gratis
+ | A registered user can play it. A guest sees «Gratis med bruker»
+ | T15
+ | Admin ticks «Åpen uten bruker»
+ | A guest can play it
+ | T16
+ | End a membership while an item is playing
+ | It plays to the end. Locks are back. Welcome-back wording
+ | T17
+ | Active gift pass
+ | Everything open
+ | T18
+ | «Ikke nå» on a gate, dismiss the Home card
+ | Back where they were. The card stays away 7 days
+ | T19
+ | Compare Founding places left with the database
+ | Same number. The line is hidden at zero
+ | T20
+ | Scroll Home and Utforsk with locks on
+ | As smooth as before, on the same test phone
+ | T21
+ | Turn on reduced motion
+ | Fades only
+ | T22
+ | VoiceOver and TalkBack on a locked card
+ | The lock state is read out
+ | T23
+ | Run the whole path from guest to member
+ | Every event in section 10 is stored once
+ | T24
+ | Switch the app to English
+ | All gate texts in English
+ | 16. Before the switch goes to everyone
+Every published item has an access level. The free selection and the «Åpen uten bruker» items are chosen.
+Real prices are active, and the test memberships at kr 5 and kr 60 are ended.
+The Founding counter shows the real number.
+The subscription section of the terms is filled in, and the terms and privacy links in checkout open.
+Media protection is verified in production (T12, T13).
+The build with S3 and S4 is live in both stores. Otherwise older builds meet 403 answers.
+The lock has run on testers in production for at least one full path from guest to member.
+Two store-review points, with no change to this spec. Apple expects apps to work without a forced login unless they are built around accounts: guests can still browse everything, and one free item can be opened with «Åpen uten bruker» if review objects. Selling a digital membership through Vipps inside the iOS app was flagged earlier, and this feature sends more people to that screen.
+
+Questions: Didrik Angell (COO / product). Related: Content Access Model (Oct 2026), Gift Pass, Terms Acceptance, Listening Format, Instructor Settlement. Design prototype: «Vibe Final Offline», tweak «Innholdslås».

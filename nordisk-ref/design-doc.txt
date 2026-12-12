@@ -1,0 +1,1194 @@
+VIBE – Designspesifikasjon
+Design · Struktur · Funksjonalitet
+Oppdatert 26. november 2026
+Dette dokumentet erstatter tidligere designspesifikasjoner og omfatter VIBEs felles
+designsystem og de fem hovedsidene:
+Hjem
+Utforsk
+Søvn
+Live
+Meg
+Eksisterende innhold, brukerdata og funksjonalitet beholdes, med unntak av endringene som
+er spesifisert nedenfor.
+DEL 1 – FELLES DESIGNSYSTEM
+1. Visuell identitet
+VIBE skal ha et sofistikert, moderne og nordisk uttrykk. Designet skal oppleves naturlig,
+varmt, rolig og profesjonelt.
+Alle hovedsidene skal følge samme designsystem. Typografi, symboler, kortstruktur,
+navigasjon og avstander skal være gjennomgående. Naturbilder og bakgrunnsfarger kan
+variere med årstidene og tidspunktet på døgnet.
+Designprinsipper
+Duse, naturlige og sofistikerte farger.
+Myke, organiske fargeoverganger.
+Matte, halvtransparente kort hvor bakgrunnen skinner gjennom.
+Myke, avrundede hjørner.
+Fjern synlige kantlinjer rundt og inne i kortene.
+Fjern dekorative skillelinjer.
+Fjern ekstra rammer, sirkler og bokser rundt symbolene.
+Fjern rammer og bakgrunn rundt VIBE-logoen.
+Unngå kraftige skygger, glans, lysende kanter og overdrevne 3D-effekter.
+Sørg for god kontrast, lesbarhet og tilstrekkelig luft.
+Typografi, transparens, kontrast og plassering skal skape det visuelle hierarkiet fremfor
+dekorative elementer.
+
+-- 1 of 38 --
+
+Uttrykket skal være rent, voksent og elegant, med innholdet i sentrum.
+2. Font og typografi
+Fontfamilie: Poppins
+Vi bruker to primære fontvekter:
+Regular – 400
+Medium – 500
+Vi går bort fra Semibold 600 og Bold 700 som standard, da disse oppleves for tunge i
+Poppins.
+Vi holder oss til fire faste skriftstørrelser: 30, 20, 16 og 13 px.
+Element 	Størrelse 	Fontvekt 	Linjehøyde
+Hovedoverskrifter 	30 px 	500 	38 px
+Seksjonsoverskrifter 20 px 	500 	28 px
+Personlig hilsen 	20 px 	400 	28 px
+Øvelsestitler 	16 px 	500 	24 px
+Fokus · Ro · Energi 	16 px 	500 	24 px
+Menyvalg 	16 px 	400 	24 px
+Beskrivelser 	13 px 	400 	20 px
+
+-- 2 of 38 --
+
+Kategori, fagperson
+og varighet 13 px 	400 	20 px
+Navigasjon og
+sekundære lenker 13 px 	500 	20 px
+Typografiske føringer
+Samme fontfamilie gjennom hele appen.
+Ingen unødvendig kursiv.
+Unngå overdreven bruk av versaler.
+Bruk vanlig stor forbokstav i titler og kategorier.
+Bruk fontvekt og størrelse for å skape hierarki.
+God linjeavstand og tilstrekkelig luft.
+Unngå små, tette og spinkle tekstelementer.
+Lengre titler skal kunne gå over flere linjer.
+Støtt brukerens innstillinger for større tekst.
+Denne typografiske standarden erstatter alle tidligere anbefalinger om fontstørrelser og
+fontvekter.
+3. Tekstfarger
+Følgende farger brukes på mørke bakgrunner og i kveldsdesignet:
+Element 	Fargekode 	Beskrivelse
+Primærtekst 	#F5F5FA 	Myk hvit
+Sekundærtekst 	#C4CBDE 	Dus blågrå
+Aksentfarge 	#C9C3EF 	Dus lavendel
+Teksten skal ha god kontrast mot både naturbilder og transparente kort.
+
+-- 3 of 38 --
+
+Hvit tekst skal oppleves myk fremfor skarp. Sekundær informasjon skal være tydelig lesbar,
+samtidig som den visuelle oppmerksomheten rettes mot hovedinnholdet.
+På lysere bakgrunner tilpasses tekstfargene for å opprettholde god kontrast.
+4. Nordisk natur, farger og bakgrunn
+VIBEs visuelle identitet skal være forankret i ekte nordisk natur, årets rytme og naturlige
+variasjoner i lys og farger.
+Uttrykket skal være sofistikert, moderne, naturlig og rolig. Fargene skal gi en følelse av å
+være hentet direkte fra originale naturfotografier.
+Vi ønsker naturens fargedybde fremfor et klassisk regnbuehjul, kunstige pastellfarger eller et
+digitalt uttrykk.
+VIBE får seks visuelle uttrykk:
+Vinter
+Vår
+Sommer
+Høst
+Kveld og natt
+Søvn
+Alle variantene følger samme designsystem. Variasjonen ligger i naturbilder, farger, lys og
+stemning.
+Nordiske sesonger – årshjulets utforming
+Årshjulet viser de nordiske sesongene gjennom 12 naturinspirerte utsnitt. Det knytter årets
+rytme til appens bakgrunn og Månedens tema.
+Design
+12 like store fargefelt på 30 grader.
+Ingen mellomrom mellom fargefeltene.
+Ingen synlige kantlinjer.
+Ingen VIBE-logo i midten.
+Matt overflate.
+Ingen skygger, glans eller 3D-effekter.
+Fotografiske naturteksturer, med lilla desember, rosa november og kobberrød
+oktober. Fargefeltene går helt inn til midten.
+Bruk samme proporsjoner som i godkjent referansebilde.
+Implementeres med 12 like SVG-sektorer med klippemasker for naturbilder. Bruk
+enkle fargefelt som alternativ i små størrelser.
+
+-- 4 of 38 --
+
+Plassering
+Desember og januar deler toppen av årshjulet, med henholdsvis lilla og blå farge.
+Juni og juli deler bunnen av årshjulet, med henholdsvis lys gul og gyllen gul farge.
+Månedene følger kalenderåret med klokken.
+Årstidene plasseres utenfor hjulet:
+Vinter – øverst.
+Vår – til høyre.
+Sommer – nederst.
+Høst – til venstre.
+Det skal kun stå navn på årstidene, uten tall.
+Typografi
+Font: Poppins.
+Fontvekt: Regular 400.
+Skriftstørrelse: 13 px.
+Linjehøyde: 20 px.
+Tekstfarge på mørk bakgrunn: #F5F5FA.
+Årshjulets fargepalett – måned for måned
+Måned Inspirasjon fra nordisk
+natur Fargekode
+Januar 	Blåtimen 	#5278C9
+Februar 	Snø og is 	#81A8D8
+Mars 	Vårens første tegn 	#6F9796
+April 	Mose og spirer 	#869F56
+
+-- 5 of 38 --
+
+Mai 	Friske bjørkeblader 	#A1B23E
+Juni 	Lyse sommerenger 	#FAD77B
+Juli 	Sol og sommerblomster 	#E49C12
+August 	Gylne kornåkre 	#E6964F
+September 	Gylne høstblader 	#BF592C
+Oktober 	Kobberrøde høstblader 	#B64454
+November 	Lyngrosa og skumring 	#B64D9E
+Desember 	Lilla vinterhimmel 	#7144A9
+Oktober skal være kobberrød, november lyngrosa og desember tydelig lilla.
+Fargene i årshjulet kan ha mer pigment og fargedybde enn appens bakgrunner.
+Fargekodene er veiledende medianfarger fra den genererte hjulreferansen, ikke fra originale
+naturfotografier. Endelige bildeutsnitt godkjennes før lansering.
+
+-- 6 of 38 --
+
+Sesongbaserte appbakgrunner – dagsdesign
+Appens dagsdesign skal følge de fire årstidene.
+Bakgrunnene bruker de nye matte fargepalettene. Naturhjulet har mer pigment og fotografisk
+tekstur; appbakgrunnen er roligere, uten glans, perlemor, lysende kanter eller refleksjoner.
+Det skal være en tydelig sammenheng mellom årshjulets farger og appens visuelle uttrykk.
+Vinter
+Inspirert av nordisk vinterhimmel, snø, frost og blåtimen.
+Farge 	Fargekode
+Lys vinterhimmel 	#C2B2CC
+Dus lavendel 	#9A99BE
+Blåtone 	#7185AB
+Dyp skiferblå 	#465C80
+
+-- 7 of 38 --
+
+Blå skal være den dominerende fargen.
+Tydelig, men dus lavendel i kombinasjon med blått.
+Naturlige, svakt rosa nyanser kan komme frem fra vinterhimmelen.
+Dempet, luftig og sofistikert uttrykk.
+Vår
+Inspirert av bjørk, mose, spirer og de første grønne bladene.
+Farge 	Fargekode
+Lys bjørk 	#D5DEC2
+Friske blader 	#A9BB91
+Mosegrønn 	#819D80
+Dyp naturgrønn 	#576F60
+Myke og naturlige grønntoner.
+Friskt, lyst og rolig uttrykk.
+Unngå sterke og kunstige grønntoner.
+Sommer
+Inspirert av sommerenger, sollys, blomster og gyllen hvete.
+Farge 	Fargekode
+Lys sommereng 	#F5EBD1
+Dus gul 	#E6D6A5
+Gylne strå 	#D4BE83
+Dempet hvetegul 	#B6A16F
+Lyse, varme og duse gultoner.
+Gul skal dominere fremfor grønn.
+Naturlig, luftig og varmt uttrykk.
+Unngå sterke, skarpe gultoner.
+Høst
+
+-- 8 of 38 --
+
+Inspirert av høstblader, kobber, lyng og varme jordfarger.
+Farge 	Fargekode
+Lys jordtone 	#DFC1B0
+Kobber 	#C38E73
+Dempet rødt 	#AB7464
+Lyngtone 	#80545F
+Varme, dempede oransje- og kobbertoner.
+Diskrete innslag av rødt og lynglilla.
+Mykt, varmt og sofistikert uttrykk.
+Unngå kraftig fargemetning på store bakgrunnsflater.
+Matte gradienter – visuell referanse.
+Originale naturbilder
+VIBE skal bruke ekte nordisk natur som utgangspunkt for bakgrunnene og fargepalettene.
+Et originalt vinterbilde deles med tech som utgangspunkt for vinterens dagsdesign.
+Bildet kan brukes på tre måter:
+Som naturlig bakgrunn.
+
+-- 9 of 38 --
+
+Som inspirasjon til fargepaletten.
+Som en kombinasjon av naturbildet øverst og en myk fargegradient lenger ned.
+Føringer for bearbeiding
+Bruk originale naturbilder i høy oppløsning.
+Bevar naturens originale lys, farger og stemning.
+Unngå generiske AI-genererte naturbilder.
+Unngå kraftige fargefiltre.
+Reduser det blå fargesløret øverst på vinterbildet.
+La vinterhimmelens naturlige farger komme frem.
+Gjør eventuell skog gradvis mykere og mer uskarp lenger ned på skjermen.
+Unngå harde overganger der naturbildet slutter.
+La naturbildet skinne forsiktig gjennom kortene.
+Sørg for god lesbarhet over hele skjermen.
+Samme prinsipp kan benyttes for originale naturbilder fra vår, sommer og høst.
+Naturen skal understøtte innholdet fremfor å konkurrere med det.
+Kveld og natt – fast midnattsblå palett
+Kvelds- og nattdesignet skal ha samme gjennomgående fargeidentitet hele året, uavhengig
+av årstid.
+Gjenbruk den mørkeste eksisterende blå bakgrunnsfargen som allerede finnes i VIBE-
+appen, som vist i referansebildet fra Live-siden.
+Tech skal hente den originale fargekoden direkte fra eksisterende app.
+Visuelt uttrykk
+Dyp, dus midnattsblå som hovedfarge.
+Et subtilt hint av lilla.
+Matte og halvtransparente kort.
+Myke, naturlige fargeoverganger.
+Ingen synlige dekorative kantlinjer.
+Ingen kraftig glød eller blanke overflater.
+Unngå at bakgrunnen blir svart eller grå.
+Veiledende nattpalett
+Element 	Fargekode
+
+-- 10 of 38 --
+
+Midnattsblå 	#10162A
+Dyp nattblå 	#1B243D
+Kortflater – visuell referanse 	#252D49
+Primærtekst 	#F5F5FA
+Sekundærtekst 	#C4CBDE
+Aksentfarge 	#C9C3EF
+Den eksisterende, originale midnattsblå fargen fra appen har prioritet fremfor den veiledende
+fargekoden.
+Kortflatene skal være transparente og tilpasses bakgrunnen. Fargekoden for kortflater er
+derfor en visuell referanse, ikke nødvendigvis en fast, heldekkende bakgrunnsfarge.
+Kvelds- og nattdesignet skal oppleves rolig, voksent og behagelig for øynene.
+Veiledende gradient: #343F60 · #293451 · #1E2843 · #151D35. Eksisterende midnattsblå
+farge har prioritet.
+Søvn – egen visuell identitet
+Søvn skal ha en egen mørk naturbakgrunn, inspirert av ekte nordisk natur om natten.
+Siden beholder denne bakgrunnen uavhengig av årstid og tidspunkt på dagen.
+Design
+Naturlig nordisk nattlandskap.
+Dype, duse midnattsblå toner.
+Originale naturfotografier i høy oppløsning.
+Myke overganger mellom naturbildet og bakgrunnsfargen.
+Matte, halvtransparente kort.
+Naturbildet skal skinne forsiktig gjennom kortene.
+Ingen synlige dekorative kantlinjer.
+
+-- 11 of 38 --
+
+Ingen kraftige lyseffekter.
+Unngå skarpe, hvite flater og sterke fargemarkeringer.
+Dempede kontraster, samtidig som teksten er tydelig lesbar.
+Søvn skal ha samme typografi, symboler, kortstruktur og navigasjon som resten av VIBE,
+men en mørkere og roligere atmosfære.
+Veiledende søvngradient: #2C3C56 · #23334C · #19283E · #111C30. Originalt nattlandskap
+har prioritet.
+Automatisk tilpasning
+Appen tilpasses automatisk nordiske sesonger og lokal tid. Foreslått kalenderinndeling:
+vinter desember–februar, vår mars–mai, sommer juni–august, høst september–november.
+Lokal måned styrer Månedens tema. Dette er en praktisk appinndeling.
+Visningsmodus 	Bakgrunn
+Dag – vinter 	Nordisk vinterpalett
+Dag – vår 	Nordisk vårpalett
+Dag – sommer 	Nordisk sommerpalett
+Dag – høst 	Nordisk høstpalett
+Kveld og natt 	Fast, eksisterende midnattsblå palett
+Søvn 	Fast, naturlig nordisk nattlandskap
+Funksjonalitet
+Dagsdesign følger årstidenes fargepalett.
+Kvelds- og nattdesign følger den faste midnattsblå paletten.
+Søvn beholder alltid sitt eget nattlandskap.
+Overgangen mellom dag og kveld skjer automatisk basert på lokal tid.
+
+-- 12 of 38 --
+
+Fjern manuell dag-/nattvelger fra Hjem.
+Eventuelle manuelle visningsvalg plasseres under Meg / Innstillinger.
+Samme funksjonalitet og navigasjon beholdes i alle visningsmoduser.
+Detaljer og markeringer
+Diskrete innslag av månedens eller årstidens farge kan benyttes i:
+Aktive navigasjonspunkter.
+Valgte elementer.
+Aktivitetsoversikter.
+Progresjonslinjer.
+Månedens tema.
+Øvrige relevante designelementer.
+Fargene skal brukes sparsomt og konsekvent.
+5. Bilder og visuelt innhold
+Bruk originale naturbilder i høy oppløsning.
+Bruk autentiske bilder av VIBEs fagpersoner.
+Unngå generiske AI-bilder.
+Bruk naturlig og konsekvent fargebehandling.
+Bruk en diskret gradient bak tekst på bilder der det er nødvendig for lesbarheten.
+Behold eksisterende innholdsbilder frem til nye bilder er godkjent.
+6. Kort, marger og avstander
+Element 	Størrelse
+Sidemarg 	20 px
+Avstand mellom seksjoner 	28 px
+Avstand mellom kort 	12 px
+Innvendig luft i kort 	16 px
+
+-- 13 of 38 --
+
+Hjørneradius på kort 	20 px
+Standard symbolstørrelse 	22 × 22 px
+Strektykkelse på symboler 	1,5 px
+Menyrader på Meg 	52 px
+Utforming av kort
+Matt, lett transparent uttrykk.
+Ingen synlige dekorative kantlinjer.
+Ingen unødvendige indre rammer.
+Ingen kraftige skygger eller refleksjoner.
+Bakgrunnen skal skinne gjennom.
+Samme visuelle uttrykk på tvers av hovedsidene.
+Transparensen kan tilpasses ved behov for bedre lesbarhet.
+Alle relevante innholdskort skal tydelig vise om innholdet er video, lyd eller live.
+7. Nye symboler – Fokus · Ro · Energi
+Bruk det aller siste godkjente referansebildet for Fokus, Ro og Energi.
+Dette erstatter samtlige tidligere symbolvarianter.
+Fokus
+Konsentriske, delvis åpne sirkler med et punkt i midten.
+Ro
+En myk bølge over to horisontale linjer, der den nederste linjen er kortere.
+Energi
+En halvsirkel over en horisontal linje med tre solstråler.
+Teknisk utforming
+
+-- 14 of 38 --
+
+Element 	Verdi
+Symbolstørrelse 	32 × 32 px
+Strektykkelse 	1,5 px
+Symbolfarge på mørk bakgrunn 	#F5F5FA
+Linjeavslutning 	Avrundet
+Fontfamilie 	Poppins
+Fontvekt 	Medium 500
+Skriftstørrelse 	16 px
+Bokstavavstand 	0,5 px
+Hjørneradius på kort 	20 px
+Kortbakgrunn 	Lett transparent og matt
+Symbolformat 	SVG
+Alle tre kort skal ha lik størrelse.
+Identisk plassering av symboler og tekst.
+Samme optiske balanse og linjetykkelse.
+Symbolene skal stå fritt uten ekstra innramming.
+
+-- 15 of 38 --
+
+Fjern synlige dekorative kantlinjer rundt kortene.
+Symbolene skal gjengis nøyaktig som i det siste godkjente referansebildet, med samme
+former og proporsjoner.
+Disse tre symbolene er en fast del av VIBEs visuelle identitet.
+8. Felles design for øvelseskort
+Dette gjelder alle relevante øvelseskort gjennom hele appen.
+Informasjonshierarki
+Eksempel:
+Bevegelse · 17 min
+Ro ned for kvelden
+Med Anette
+Kategori og varighet: Poppins Regular 400, 13 px.
+Øvelsens navn: Poppins Medium 500, 16 px.
+Fagperson: Poppins Regular 400, 13 px.
+Venstrestilt tekst.
+Lik innvendig avstand fra kantene.
+Bruk midtstilt prikk «·» mellom informasjonselementene.
+På horisontale listekort kan fagperson og varighet stå på samme linje.
+Kategorier
+Fjern dekorative kategorisymboler fra øvelseskortene.
+Kategorier vises kun som tekst:
+Pust
+Meditasjon
+Somatikk
+Bevegelse
+Hypnose
+Dyp hvile
+Søvn
+Lydlandskap
+Endre «Hverdagsbevegelse» til «Bevegelse» gjennom hele appen, inkludert øvelseskort,
+kategorier, filtre, søk og live-økter.
+Eksisterende innhold og kategoritilknytning beholdes.
+Video, lyd og live
+
+-- 16 of 38 --
+
+Brukeren skal umiddelbart kunne se hvilken medietype innholdet har.
+Video: Enkelt videokamerasymbol.
+Lyd: Enkelt hodetelefonsymbol.
+Live: Eksisterende live-/kringkastingssymbol.
+Medietype hentes automatisk fra innholdets faktiske metadata.
+På ordinære øvelseskort plasseres symbolet øverst til høyre.
+På horisontale listekort plasseres symbolet til høyre.
+Samme symbolstil og linjetykkelse.
+Ingen rammer, sirkler eller bokser rundt mediesymbolene.
+Behold nødvendig avspillingsfunksjonalitet.
+Behold dato og klokkeslett på kommende live-økter.
+Fokus, Ro og Energi beholder sine egne symboler. Funksjonelle symboler for avspilling,
+navigasjon, kalender, søk og innstillinger beholdes.
+Progresjon
+Behold registrering av gjennomførte økter.
+Bruk diskrete progresjonslinjer der det er relevant.
+Grunnkursets progresjon vises inne i kurset.
+Brukeren skal kunne fortsette der vedkommende slapp.
+Unngå unødvendige tellere og prestasjonsindikatorer på Hjem.
+9. Fagpersoner
+Dette gjelder alle steder fagpersonene presenteres.
+Erstatt initialer med ekte profilbilder.
+Alle profilbilder skal ha samme størrelse, form og utsnitt.
+Runde profilbilder uten dekorative rammer.
+Fornavn under bildet.
+Bruk originale bilder i god kvalitet.
+Naturlig og profesjonelt uttrykk.
+DEL 2 – SIDE 1: HJEM
+Hjem skal være personlig, inviterende og oversiktlig.
+1.1 Logo og toppseksjon
+Behold original VIBE-logo, sentrert øverst.
+Logoen skal stå fritt uten ramme, sirkel eller egen bakgrunn.
+Fjern språkvelger NO/EN fra toppen.
+
+-- 17 of 38 --
+
+Fjern manuell dag-/nattvelger fra toppen.
+Språkvalg og eventuelle manuelle visningsinnstillinger flyttes til Meg / Innstillinger.
+Fjern dato og klokkeslett fra toppseksjonen.
+1.2 Personlig hilsen
+Eksempel:
+God kveld, Malin
+Hva trenger du nå?
+Behold dynamisk hilsen basert på lokal tid: God morgen, God dag og God kveld.
+Behold brukerens navn.
+Hilsen i Poppins Regular 400, 20 px.
+Undertekst i Poppins Regular 400, 13 px.
+Ingen kursiv.
+Begge tekstene sentreres.
+Ingen dato eller klokkeslett.
+1.3 Fokus · Ro · Energi
+Bruk de tre nye godkjente symbolene fra siste referansebilde.
+Tre like store kort i bredden.
+Fjern kantlinjer og ekstra innramming.
+Behold duse, halvtransparente kortflater.
+Symbolstørrelse 32 × 32 px.
+Tekst i Poppins Medium 500, 16 px.
+Eksisterende funksjonalitet beholdes.
+Følg den tekniske symbolstandarden i DEL 1.
+1.4 Grunnkurs
+Nytt oppsett:
+Grunnkurs
+Start her med VIBE
+Erstatt «Nybegynner» med «Start her med VIBE».
+Fjern «Grunnkurs 7 dager» som hovedtittel.
+«Grunnkurs»: Poppins Regular 400, 13 px.
+«Start her med VIBE»: Poppins Medium 500, 16 px.
+Fjern dato og klokkeslett.
+Fjern samlet varighet og antall episoder fra hovedkortet.
+Fjern progresjonsprikker fra hovedkortet.
+Behold bilde til venstre og navigasjonspil til høyre.
+Fjern kantlinjer og indre skillelinjer.
+
+-- 18 of 38 --
+
+Selve grunnkurset, øvelsene og registrert progresjon beholdes inne i kurset.
+1.5 Anbefalt til deg
+Behold eksisterende funksjonalitet.
+Større øvelseskort i horisontal karusell.
+Behold «Se alle».
+Behold diskret karusellindikator under kortene.
+Vis kategori, varighet, tittel og fagperson.
+Vis symbol for video eller lyd.
+Fjern dekorative kategorisymboler.
+Behold avspillingsfunksjonalitet.
+Følg det nye fellesdesignet for øvelseskort.
+1.6 I dag
+Behold eksisterende funksjonalitet.
+Mindre øvelseskort i horisontal visning.
+Samme typografi og informasjonshierarki som øvrige øvelseskort.
+Vis kategori, varighet, tittel og fagperson.
+Vis symbol for video eller lyd.
+Fjern dekorative kategorisymboler.
+1.7 Siste økter
+Denne seksjonen skal fortsatt være med på Hjem, selv om den mangler i enkelte
+referansebilder.
+Behold eksisterende funksjonalitet og brukerhistorikk.
+Oppdater kortene til det nye designsystemet.
+Vis kategori, tittel, varighet, fagperson og medietype.
+Brukeren skal enkelt kunne finne tilbake til tidligere økter og fortsette der
+vedkommende slapp.
+1.8 Live-økter
+Denne seksjonen skal fortsatt være med på Hjem, selv om den mangler i enkelte
+referansebilder.
+Vis kommende live-økter.
+Behold tittel, fagperson, kategori, varighet, dato og klokkeslett.
+Behold relevant live-symbol.
+Oppdater kortene til det nye designsystemet.
+Behold eksisterende funksjonalitet.
+
+-- 19 of 38 --
+
+1.9 Månedens tema / Årshjul
+Fjern Månedens tema og Årshjul fra Hjem.
+Funksjonen skal kun være tilgjengelig under Utforsk.
+1.10 Endelig rekkefølge på Hjem
+VIBE-logo
+Personlig hilsen
+Hva trenger du nå?
+Fokus · Ro · Energi
+Grunnkurs – Start her med VIBE
+Anbefalt til deg
+I dag
+Siste økter
+Live-økter
+Fast bunnmeny
+DEL 3 – SIDE 2: UTFORSK
+Utforsk skal være strukturert, intuitiv og inspirerende.
+2.1 Logo og toppseksjon
+Behold VIBE-logo øverst, uten ramme eller egen bakgrunn.
+Behold overskriften «Utforsk».
+Sidetittel i Poppins Medium 500, 30 px.
+Fjern underteksten «Øvelser, serier og fagpersoner».
+Behold søkefunksjonen øverst til høyre.
+Fjern dekorativ ramme rundt søkesymbolet.
+2.2 Hovedkort
+Behold de fire hovedinngangene:
+Fagpersoner
+Kurs
+Live-økter
+Lydlandskap
+Design
+To kort i bredden.
+
+-- 20 of 38 --
+
+Samme størrelse og innvendige avstander.
+Hjørneradius 20 px.
+Avstand mellom kort 12 px.
+Fjern synlige kantlinjer.
+Bruk naturlige, autentiske bilder der det er aktuelt.
+Titler i Poppins Medium 500, 16 px.
+Bruk «Lydlandskap» fremfor «Lyd».
+Lydlandskap skal ha samme tydelige fontvekt som øvrige hovedkort.
+Behold eksisterende innganger og funksjonalitet.
+2.3 Månedens tema
+Endre navnet fra «Årshjul» til «Månedens tema».
+Eksempel:
+Månedens tema · November
+Selvomsorg
+Månedens tema skal kun vises under Utforsk.
+Bruk det nye naturhjulet som symbol til venstre, jf. DEL 1.
+Bruk de nye månedsfargene og bildeutsnittene; i lite format kan fargefeltene
+forenkles.
+Behold 12 like store fargefelt.
+Desember og januar deler toppen; juni og juli deler bunnen.
+Fjern VIBE-logoen i midten av årshjulssymbolet.
+Kun årets farger skal vises i symbolet.
+Ingen månedsnavn eller annen tekst inne i symbolet.
+Ingen ekstra innramming.
+Måned og tema oppdateres automatisk.
+Behold navigasjonspilen til høyre.
+Typografi
+Månedens tema og måned: Poppins Regular 400, 13 px.
+Selve temaet: Poppins Medium 500, 20 px.
+Når kortet åpnes, vises det store naturhjulet med årstidene utenfor. Eksisterende
+månedstemaer, innhold og funksjonalitet beholdes.
+Nordiske sesonger
+Følg årets rytme. Hver måned inviterer vi deg til små pauser, inspirert av naturens skiftende
+sesonger.
+Månedens tema · November
+Selvomsorg
+
+-- 21 of 38 --
+
+Vis aktuell måned og eksisterende tema dynamisk. Ved valg av en sektor vises tilhørende
+månedstema og øvelser. Årstidsbakgrunn og månedstema styres separat: tre måneder deler
+bakgrunn, men har hvert sitt tema.
+2.4 Mer å utforske
+Behold seksjonsoverskriften «Mer å utforske».
+Poppins Medium 500, 20 px.
+Pusteboble
+Pusteboble
+Pusteteknikker og guidede økter
+Bruk nøyaktig samme pusteboble som allerede finnes inne i pusteøvelsene.
+Gjenbruk eksisterende designkomponent.
+Samme form, farger og transparens.
+Mykt, matt og dempet uttrykk.
+Fjern blank såpeboble-effekt og kraftige refleksjoner.
+Ingen ekstra ramme rundt boblen.
+Tittel i Poppins Medium 500, 16 px.
+Undertekst i Poppins Regular 400, 13 px.
+Behold navigasjonspil og eksisterende funksjonalitet.
+Øvrige eksisterende kort under Mer å utforske tilpasses samme designsystem. Bakgrunnen
+skal skinne gjennom.
+2.5 Endelig rekkefølge på Utforsk
+VIBE-logo
+Utforsk og søkefunksjon
+Fagpersoner og Kurs
+Live-økter og Lydlandskap
+Månedens tema
+Mer å utforske
+Pusteboble og øvrig eksisterende innhold
+Fast bunnmeny
+DEL 4 – SIDE 3: SØVN
+Søvn blir en ny, egen hovedside i VIBE, tilgjengelig direkte fra bunnmenyen.
+Siden samler lyd og øvelser for avspenning, hvile og innsovning.
+
+-- 22 of 38 --
+
+3.1 Bakgrunn og visuelt uttrykk
+Mørk, naturlig bakgrunn inspirert av nordisk natt og natur.
+Dype, duse midnattsblå toner.
+Naturlig nattlandskap som i referansebildet.
+Bruk originalbilder i høy oppløsning.
+Bakgrunnen skal være mørk uavhengig av tidspunkt og årstid.
+Halvtransparente kort hvor naturbildet skinner gjennom.
+Fjern synlige kantlinjer.
+Fjern kraftig glans og dekorative skillelinjer.
+Samme fontfamilie, marger og hjørneradius som øvrige hovedsider.
+Sørg for god lesbarhet ved lav lysstyrke.
+3.2 Toppseksjon
+Søvn
+God natt, Malin
+Lyd og øvelser som følger deg inn i søvn.
+Sidetittel: Poppins Medium 500, 30 px.
+Personlig hilsen: Poppins Regular 400, 20 px.
+Undertekst: Poppins Regular 400, 13 px.
+Venstrestilt tekst.
+Ingen kursiv.
+Ingen dato eller klokkeslett.
+Fjern tilbakepilen, ettersom Søvn er en egen hovedside i bunnmenyen.
+3.3 Øvelser for søvn
+Øvelsene presenteres som horisontale kort, ett kort per rad.
+Eksempler fra referansebildet:
+Guidet innsovning
+Sov godt gode du
+Med Stian Sandåker · 30 min
+Medietype: Lyd
+Meditasjon
+Ro ned før søvn
+Med Malin R. Olsen · 20 min
+Medietype: Lyd
+Pust
+Hvile – kanskje inn i søvn
+
+-- 23 of 38 --
+
+Med Malin R. Olsen · 9 min
+Medietype: Video
+Bevegelse
+Myk avspenning før søvn
+Med Anette Meiltoft · 10 min
+Medietype: Video
+Kortdesign
+Lite, kvadratisk bilde med avrundede hjørner til venstre.
+Kategori øverst: Poppins Regular 400, 13 px.
+Øvelsens tittel: Poppins Medium 500, 16 px.
+Fagperson og varighet: Poppins Regular 400, 13 px.
+Video- eller lydsymbol til høyre.
+Behold avspillingsknappen.
+Fjern boksen rundt video- og lydsymbolene.
+Fjern vertikale skillelinjer.
+Fjern dekorative kategorisymboler.
+Bruk «Bevegelse» fremfor «Hverdagsbevegelse».
+Bruk vanlig stor forbokstav på kategoriene.
+Innhold, titler, fagpersoner, varighet og medietype hentes dynamisk fra eksisterende øvelser.
+Øvelsene i referansebildet er eksempler på presentasjonen.
+3.4 Lydlandskap
+Lydlandskap skal være en egen seksjon under øvelsene.
+Lydlandskap
+Natur | Musikk
+Design og funksjonalitet
+To faner brukeren enkelt kan bytte mellom.
+Aktiv fane markeres med en myk, dempet bakgrunn.
+Ingen synlige kantlinjer rundt fanene.
+Unngå skarp, hvit markering på Søvn-siden.
+Lydlandskap vises i to kolonner.
+Kortene skal være transparente slik at naturbildet skinner gjennom.
+Ingen ekstra bilder eller dekorative kategorisymboler inne i kortene.
+Kun kort med tilgjengelig innhold vises.
+Typografi
+Lydlandskap: Poppins Medium 500, 20 px.
+
+-- 24 of 38 --
+
+Natur / Musikk: Poppins Medium 500, 16 px.
+Lydlandskapets tittel: Poppins Medium 500, 16 px.
+Sekundær informasjon: Poppins Regular 400, 13 px.
+Eksempel:
+Fjellbekken på Ustaoset
+Ro · Kveld
+Nitelva
+Ro · Kveld
+3.5 Funksjonalitet for lyd
+Lyd skal kunne fortsette når skjermen låses.
+Lyd skal kunne spilles av i bakgrunnen.
+Behold mulighet for å velge lyttetid opptil to timer.
+Bruk «Lyttetid» som begrep.
+Lyd skal kunne stoppes eller pauses enkelt.
+Avspillingen avsluttes når valgt lyttetid er over.
+Brukeren skal kunne lytte uten å ha skjermen aktiv.
+Mer lyd. Mindre skjerm.
+3.6 Bunnmeny
+Samme faste bunnmeny som øvrige hovedsider.
+Søvn markeres som aktiv side.
+Bunnmenyen tilpasses den mørke bakgrunnen.
+Samme struktur, symboler og typografi som resten av appen.
+3.7 Endelig rekkefølge på Søvn
+Søvn
+Personlig hilsen
+Lyd og øvelser som følger deg inn i søvn
+Horisontale øvelseskort
+Lydlandskap
+Natur / Musikk
+Lydlandskapskort
+Fast bunnmeny
+DEL 5 – SIDE 4: LIVE
+
+-- 25 of 38 --
+
+Live-siden skal skape nærhet til fagpersonene, fellesskap og enkel tilgang til kommende og
+tidligere live-økter.
+4.1 Logo og toppseksjon
+Behold VIBE-logo øverst, uten ramme.
+Sidetittel: «Live-økter».
+Poppins Medium 500, 30 px.
+Behold kalenderfunksjonen øverst til høyre.
+Fjern dekorativ ramme rundt kalendersymbolet.
+Samme marger og avstander som øvrige hovedsider.
+4.2 Fremhevet live-økt
+Vis fremhevet live-økt i et større bildekort øverst.
+Eksempel:
+Live · Digitalt
+Ro ned før leggetid
+Med Anette · 30 min
+Fre 12. februar · 20:00
+Se detaljer
+Design og funksjonalitet
+Stort, naturlig bilde av fagpersonen eller øvelsen.
+Diskret gradient bak teksten.
+Tydelig informasjon om at økten er live.
+Vis om arrangementet er digitalt eller fysisk, basert på eksisterende informasjon.
+Behold tittel, fagperson, varighet, dato og klokkeslett.
+Tittel: Poppins Medium 500, 20 px.
+Sekundær informasjon: Poppins Regular 400, 13 px.
+Behold «Se detaljer».
+Fjern kraftig glød og dekorative kantlinjer.
+Bruk dus blå-lilla markering.
+Behold eksisterende funksjonalitet.
+4.3 Fagpersoner
+Seksjonsoverskrift: «Fagpersoner».
+Poppins Medium 500, 20 px.
+
+-- 26 of 38 --
+
+Horisontal visning.
+Erstatt initialer med ekte profilbilder.
+Runde profilbilder i samme størrelse.
+Samme naturlige utsnitt og visuelle uttrykk.
+Fjern dekorative rammer rundt profilbildene.
+Fornavn under bildet i Poppins Regular 400, 13 px.
+Behold «Se alle».
+Behold eksisterende navigasjon til fagpersonenes profiler og innhold.
+4.4 Kommende økter
+Seksjonsoverskrift: «Kommende økter».
+Poppins Medium 500, 20 px.
+Eksempel:
+Ro ned før leggetid
+Med Anette · 30 min
+Fre 12. februar · 20:00 · Bevegelse
+Kortdesign
+Horisontalt kort med bilde til venstre.
+Tittel: Poppins Medium 500, 16 px.
+Fagperson, varighet, dato, klokkeslett og kategori: Poppins Regular 400, 13 px.
+Behold kalendersymbol til høyre.
+Fjern dekorativ ramme rundt kalendersymbolet.
+Fjern kantlinjer rundt og inne i kortet.
+Halvtransparent kortflate.
+Behold «Se alle».
+Vis kommende økter basert på faktisk dato og klokkeslett.
+Dato og klokkeslett skal alltid være synlig på kommende live-økter.
+4.5 Tidligere live-økter
+Behold egen inngang:
+Se alle tidligere live-økter
+Horisontalt, halvtransparent kort.
+Poppins Medium 500, 16 px.
+Navigasjonspil til høyre.
+Ingen dekorative kantlinjer.
+Tidligere økter følger felles øvelseskortdesign.
+Vis kategori, tittel, fagperson og varighet.
+
+-- 27 of 38 --
+
+Vis symbol for video eller lyd der opptak er tilgjengelig.
+Kategorier vises som tekst.
+4.6 Endelig rekkefølge på Live
+VIBE-logo
+Live-økter og kalender
+Fremhevet live-økt
+Fagpersoner
+Kommende økter
+Se alle tidligere live-økter
+Fast bunnmeny
+DEL 6 – SIDE 5: MEG
+Meg er brukerens personlige profil og oversikt over egen tid med VIBE.
+Siden skal oppleves varm, oversiktlig og motiverende, med fokus på små pauser i
+hverdagen fremfor prestasjon.
+5.1 Logo og toppseksjon
+Behold VIBE-logo øverst, uten ramme.
+Sidetittel: «Meg».
+Poppins Medium 500, 30 px.
+Behold innstillingssymbol øverst til høyre.
+Fjern dekorativ ramme rundt innstillingssymbolet.
+Samme marger og avstander som øvrige hovedsider.
+5.2 Personlig profil
+Behold eksisterende profilkort med:
+Profilbilde eller brukerens initial dersom profilbilde mangler.
+Brukerens navn.
+Eksisterende profil- eller registreringsstatus.
+Navigasjonspil til høyre.
+Design
+Halvtransparent bakgrunn.
+Hjørneradius 20 px.
+Ingen dekorative kantlinjer.
+Navn: Poppins Medium 500, 16 px.
+Sekundær informasjon: Poppins Regular 400, 13 px.
+
+-- 28 of 38 --
+
+5.3 Din tid med VIBE
+Din tid med VIBE
+Små pauser som støtter deg i hverdagen.
+Behold VIBE-logosymbolet som en diskret del av kortet, uten ekstra ramme eller bakgrunn.
+Kortet viser:
+Minutter i dag.
+Dager på rad.
+Dager med VIBE.
+Design
+Overskrift: Poppins Medium 500, 20 px.
+Undertekst: Poppins Regular 400, 13 px.
+Aktivitetstall: Poppins Regular 400, 30 px.
+Beskrivelser: Poppins Regular 400, 13 px.
+Fjern dekorative skillelinjer.
+Fjern unødvendige rammer.
+Bruk duse blå-lilla toner.
+Sørg for god luft mellom informasjonselementene.
+Unngå sterke farger, belønningssymboler og overdrevne prestasjonsmarkeringer.
+Tallene oppdateres basert på brukerens faktiske aktivitet.
+5.4 Denne uken
+Behold ukentlig oversikt over brukerens tid med VIBE.
+Denne uken
+Man · Tir · Ons · Tor · Fre · Lør · Søn
+Overskrift: Poppins Medium 500, 20 px.
+Ukedager og minutter: Poppins Regular 400, 13 px.
+Vis antall minutter per dag.
+Behold enkel søylevisning.
+Bruk duse blå-lilla søyler.
+Dagens ukedag markeres diskret.
+Fjern unødvendige rammer og kraftige skillelinjer.
+Bruk faktiske aktivitetsdata.
+Vis null minutter på dager uten registrert aktivitet.
+Tekst under oversikten:
+Hver pause teller.
+
+-- 29 of 38 --
+
+5.5 Medlemskap og øvrige funksjoner
+Behold eksisterende innganger:
+Medlemskap
+VIBE-brukernavn
+Bibliotek
+Eventer & billetter
+Design på alle menyvalg
+Lik radhøyde på 52 px ved standard tekststørrelse.
+Menytekst: Poppins Regular 400, 16 px.
+Sekundær informasjon: Poppins Regular 400, 13 px.
+Samme plassering av tekst.
+Tynne, elegante linjesymboler på alle menyvalg.
+Symbolstørrelse 22 × 22 px.
+Strektykkelse 1,5 px.
+Lik avstand mellom symbol, tekst og navigasjonspil.
+Ingen ekstra rammer rundt symbolene.
+Diskrete navigasjonspiler.
+Fjern unødvendige skillelinjer.
+Halvtransparent bakgrunn.
+Behold eksisterende funksjonalitet.
+Medlemskap, brukernavn og øvrig personlig informasjon hentes fra brukerens faktiske profil.
+5.6 Innstillinger
+Behold eksisterende innstillinger.
+Språkvalg og eventuelle manuelle valg for dag- og kveldsdesign plasseres her fremfor på
+Hjem.
+5.7 Endelig rekkefølge på Meg
+VIBE-logo
+Meg og innstillinger
+Personlig profil
+Din tid med VIBE
+Denne uken
+Hver pause teller
+Medlemskap
+VIBE-brukernavn
+Bibliotek
+Eventer & billetter
+Fast bunnmeny
+
+-- 30 of 38 --
+
+DEL 7 – NY BUNNMENY OG GLOBAL
+NAVIGASJON
+Søvn legges til som et nytt, femte navigasjonspunkt.
+Endelig rekkefølge fra venstre til høyre:
+Menypunkt 	Symbol
+Hjem 	Originalt VIBE-logosymbol
+Utforsk 	Kompass
+Søvn 	Måne
+Live 	Live-/kringkastingssymbol
+Meg 	Person-/profilsymbol
+Design og funksjonalitet
+Samme bunnmeny på alle fem hovedsider.
+Hjem representeres av VIBEs originale logosymbol.
+Alle fem navigasjonspunkter skal ha synlig tekst under symbolet, også når de er
+inaktive.
+Navigasjonstekst: Poppins Medium 500, 13 px.
+Symbolstørrelse 22 × 22 px.
+Strektykkelse 1,5 px.
+Fem jevnt fordelte navigasjonspunkter.
+Samme størrelse og visuelle balanse på symbolene.
+Fjern ekstra rammer og sirkler.
+Fjern vertikale skillelinjer.
+Fjern lysende kantlinjer og kraftig glød.
+Aktiv side markeres diskret med en dus blå-lilla bakgrunn.
+Aktivt navigasjonspunkt skal ha samme størrelse som øvrige punkter.
+Halvtransparent bakgrunn.
+
+-- 31 of 38 --
+
+Bunnmenyen skal være fast ved scrolling.
+Sørg for tilstrekkelig avstand til telefonens nederste navigasjonsområde.
+Den gamle bunnmenyen erstattes av den nye på alle fem hovedsider.
+DEL 8 – SPRÅKLIG STANDARD
+Tidligere 	Oppdatert
+Hverdagsbevegelse 	Bevegelse
+Nybegynner 	Start her med VIBE
+Årshjul 	Månedens tema
+Lyd, som samlekategori 	Lydlandskap
+Søvntimer 	Lyttetid
+Felles føringer
+Bruk «Fagpersoner» konsekvent.
+Bruk «Live-økter» konsekvent.
+Bruk «VIBE» med store bokstaver.
+Bruk vanlig stor forbokstav i titler.
+Bruk midtstilt prikk «·» mellom informasjonselementer.
+Unngå unødvendig kursiv og versaler.
+Hold kategorinavn og navigasjonstekster korte og tydelige.
+Bruk et varmt, naturlig og inkluderende språk.
+DEL 9 – ANIMASJONER OG
+BRUKEROPPLEVELSE
+Myke overganger mellom sider.
+
+-- 32 of 38 --
+
+Diskret visuell respons når brukeren trykker på et kort.
+Rolig animasjon av pusteboblen.
+Unngå unødvendige pulserende eller blinkende elementer.
+Unngå kraftige visuelle effekter.
+Støtt telefonens innstilling for redusert bevegelse.
+Sørg for god lesbarhet og tilstrekkelig store trykkflater.
+Støtt brukerens innstillinger for større tekst.
+Designet skal fungere på både iOS og Android.
+Lengre titler skal kunne vises over flere linjer.
+Menyrader og kort skal kunne utvides ved større tekst.
+Sørg for at innholdet fungerer på små og store skjermer.
+Navigasjon og avspillingsfunksjoner skal være tilgjengelige med skjermleser.
+De oppgitte størrelsene er standardverdier. Tech bruker tilsvarende plattformtilpassede og
+skalerbare enheter på iOS og Android.
+DEL 10 – TEKNISK IMPLEMENTERING
+Alle endringene skal bygges inn i ett felles designsystem med gjenbrukbare komponenter.
+Felles designverdier
+Poppins Regular 400 og Medium 500.
+Fire faste skriftstørrelser: 30, 20, 16 og 13.
+Faste linjehøyder.
+Felles tekstfarger.
+Dag-, kveld- og sesongbakgrunner.
+Transparens.
+Hjørneradius.
+Marger og avstander.
+Symboler i SVG-format.
+Gjenbrukbare komponenter
+Øvelseskort.
+Horisontale listekort.
+Live-kort.
+Fagpersonkort.
+Lydlandskapskort.
+Profilkort.
+Menyrader.
+Aktivitetsoversikt.
+Navigasjon.
+Avspilling.
+Pusteboble.
+
+-- 33 of 38 --
+
+Originale designressurser
+Bruk originale VIBE-logoer.
+Bruk siste godkjente referansebilde for Fokus, Ro og Energi.
+Alle tidligere symbolvarianter utgår.
+Gjenbruk eksisterende pusteboble.
+Bruk siste naturhjul med 12 like felt og matte naturteksturer, jf. DEL 1.
+Gjenbruk den mørkeste eksisterende blå bakgrunnsfargen til kveldsdesign.
+Bruk nordisk vinterbilde som bakgrunns- og fargeinspirasjon.
+Bruk originale naturbilder i høy oppløsning.
+Bruk ekte profilbilder av fagpersonene.
+Behold eksisterende innhold, brukerdata og funksjonalitet med mindre annet er
+spesifisert.
+Prioritering for implementering
+Første fase:
+Implementere vinterens dagsdesign med utgangspunkt i det originale nordiske
+vinterbildet.
+Gjenbruke eksisterende midnattsblå kvelds- og nattdesign.
+Ferdigstille Søvn med naturlig nordisk nattlandskap.
+Oppdatere årshjulet med 12 naturlige månedsfarger.
+Implementere Månedens tema under Utforsk.
+Etablere felles designkomponenter og fargeverdier.
+Neste fase:
+Ferdigstille vårens fargepalett og naturbakgrunn.
+Ferdigstille sommerens fargepalett og naturbakgrunn.
+Ferdigstille høstens fargepalett og naturbakgrunn.
+Finjustere fargepalettene med utgangspunkt i originale nordiske naturfotografier.
+Teste lesbarhet, kontrast og visuell helhet på alle sesongvarianter.
+DEL 11 – SJEKKLISTE FØR
+FERDIGSTILLELSE
+Felles designsystem
+☐ Poppins implementert konsekvent.
+☐ Fontvekter 400 og 500.
+☐ Fire faste skriftstørrelser.
+☐ God lesbarhet og linjeavstand.
+☐ Originale bilder i høy oppløsning.
+
+-- 34 of 38 --
+
+☐ Felles marger, kort og hjørneradius.
+☐ Synlige dekorative kantlinjer fjernet.
+☐ Video-, lyd- og live-symboler på relevante kort.
+☐ Kategorier vises som tekst.
+☐ Bevegelse erstatter Hverdagsbevegelse.
+☐ Ekte profilbilder av fagpersonene.
+Bakgrunn
+☐ Nordisk vinterbilde vurdert som bakgrunn og fargeinspirasjon.
+☐ Dus blå-lilla fargeretning på dagtid.
+☐ Eksisterende mørkeste midnattsblå farge gjenbrukt til kveld.
+☐ Automatisk dag- og kveldsdesign.
+☐ Egen mørk naturbakgrunn på Søvn.
+☐ Fire sesongpaletter med angitte fargekoder implementert.
+☐ Nattpaletten er fast gjennom alle årstider.
+☐ Lesbarhet og kontrast testet på alle seks visuelle uttrykk.
+Side 1 – Hjem
+☐ Logo uten ramme.
+☐ Språkvelger fjernet fra toppen.
+☐ Dag-/nattvelger fjernet fra toppen.
+☐ Dato og klokkeslett fjernet ved hilsenen.
+☐ Nye symboler for Fokus, Ro og Energi.
+☐ Grunnkurs – Start her med VIBE.
+☐ Dato, klokkeslett, samlet varighet, antall episoder og progresjonsprikker fjernet
+fra grunnkurskortet.
+☐ Anbefalt til deg beholdt.
+☐ I dag beholdt.
+☐ Siste økter beholdt.
+☐ Live-økter beholdt.
+☐ Månedens tema fjernet fra Hjem.
+Side 2 – Utforsk
+☐ Undertekst fjernet.
+☐ Søkefunksjon beholdt.
+☐ Fire hovedkort.
+☐ Lydlandskap som kategorinavn.
+☐ Månedens tema med årshjulssymbol uten logo.
+☐ Eksisterende pusteboble gjenbrukt.
+☐ Øvrig eksisterende innhold beholdt.
+
+-- 35 of 38 --
+
+☐ Naturhjul med 12 like felt, lilla desember, rosa november, rød oktober og korrekt
+orientering.
+☐ Årstidene utenfor stort hjul; ingen månedsnavn eller logo inne i hjulet. Nordiske sesonger
+og Månedens tema koblet til eksisterende innhold.
+Side 3 – Søvn
+☐ Ny hovedside.
+☐ Mørk nordisk naturbakgrunn.
+☐ Personlig hilsen.
+☐ Horisontale øvelseskort.
+☐ Video- og lydsymboler.
+☐ Lydlandskap.
+☐ Faner for Natur og Musikk.
+☐ Transparente lydlandskapskort.
+☐ Valg av lyttetid opptil to timer.
+☐ Bakgrunnsavspilling.
+☐ Avspilling ved låst skjerm.
+Side 4 – Live
+☐ Fremhevet live-økt.
+☐ Kalenderfunksjon.
+☐ Fagpersoner med ekte profilbilder.
+☐ Kommende økter.
+☐ Dato og klokkeslett på kommende økter.
+☐ Tidligere live-økter.
+☐ Oppdatert kortdesign.
+Side 5 – Meg
+☐ Personlig profil.
+☐ Din tid med VIBE.
+☐ Minutter i dag.
+☐ Dager på rad.
+☐ Dager med VIBE.
+☐ Ukentlig aktivitetsoversikt.
+☐ Lik radhøyde på menyvalg.
+☐ Tynne, gjennomgående symboler.
+☐ Eksisterende medlemskap, bibliotek og øvrige funksjoner beholdt.
+Global navigasjon
+☐ Fem faste navigasjonspunkter.
+☐ Hjem med originalt VIBE-logosymbol.
+
+-- 36 of 38 --
+
+☐ Søvn lagt til som nytt navigasjonspunkt.
+☐ Synlig tekst under alle symboler.
+☐ Diskret markering av aktiv side.
+☐ Ingen dekorative rammer eller kraftig glød.
+☐ Samme bunnmeny på alle hovedsidene.
+DEL 12 – REFERANSEBILDER
+Følgende referanser deles sammen med dette dokumentet:
+Designreferanse for Hjem, Utforsk, Live og Meg.
+Designreferanse for Søvn.
+Siste godkjente symbolbilde for Fokus, Ro og Energi.
+Referanse fra eksisterende app med den mørkeste midnattsblå bakgrunnsfargen.
+Originalt naturbilde fra nordisk vinter, som inspirasjon til dagsdesign og fargepalett.
+Ny naturhjulreferanse og matt fargekart (DEL 1). Generert referanse er
+designretning; bruk originale naturbilder i produksjon.
+Eksisterende pusteboble fra pusteøvelsene.
+Referansebildene viser ønsket visuelt uttrykk, men viser ikke nødvendigvis alle seksjoner
+eller funksjoner.
+Eksisterende funksjoner som mangler i referansebildene, skal derfor beholdes med mindre
+de uttrykkelig er beskrevet som fjernet.
+Ved motstrid mellom tidligere referansebilder og dette dokumentet gjelder den nyeste
+designspesifikasjonen. For Fokus, Ro og Energi gjelder det siste godkjente symbolbildet.
+ENDELIG DESIGNRETNING
+Store tydelige knapper…
+Hjem: Personlig, inviterende og oversiktlig.
+Utforsk: Strukturert, intuitiv og inspirerende.
+Søvn: Mørk, naturlig og beroligende.
+Live: Nærhet til fagpersonene og fellesskap.
+Meg: Personlig, varmt og oversiktlig, med fokus på egen tid med VIBE.
+Dag: Fire sesongbaserte paletter inspirert av nordisk natur.
+
+-- 37 of 38 --
+
+Kveld: Den eksisterende, mørkeste midnattsblå fargen i appen.
+Søvn: Naturlig, nordisk nattlandskap.
+Typografi: Poppins Regular 400 og Medium 500.
+Skriftstørrelser: 30, 20, 16 og 13.
+Symboler: Tynne, elegante og gjennomgående.
+Kort: Matte, halvtransparente og uten dekorative kantlinjer.
+Alle fem hovedsidene skal oppleves som én helhetlig VIBE-identitet.
+Rent. Voksent. Naturlig. Sofistikert.
+VIBE
+Fokus · Ro · Energi
+Et rolig, naturlig og sofistikert visuelt uttrykk med god lesbarhet og plass til å puste.
+
+-- 38 of 38 --
+

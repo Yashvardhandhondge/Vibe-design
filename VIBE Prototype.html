@@ -1,0 +1,394 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="VIBE App Prototype" subtitle="Immersive Nordic app — onboarding, 3D session, breath, courses, sleep, library, search" viewport="920x900" -->
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE — Klikkbar prototype</title>
+<link rel="icon" type="image/png" href="assets/vibe-app-icon.png">
+<link rel="apple-touch-icon" href="assets/vibe-app-icon.png">
+<link rel="stylesheet" href="colors_and_type.css">
+<script>window.VIBE_MARK = 'assets/vibe-mark.png'; window.VIBE_MARK_LIGHT = 'assets/vibe-logo.png'; window.VIBE_ASSETS = 'assets/';</script>
+<script src="image-slot.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  html, body { margin: 0; min-height: 100%; }
+  /* translucent cards so the living glow shines through (scoped to prototype) */
+  :root { --surface: rgba(255,255,255,0.64); }
+  body {
+    background:
+      radial-gradient(44% 36% at 10% 6%, rgba(157,180,136,.18), transparent 62%),
+      radial-gradient(48% 40% at 92% 12%, rgba(168,154,214,.22), transparent 62%),
+      radial-gradient(60% 50% at 50% 110%, rgba(143,169,220,.14), transparent 60%),
+      var(--cream);
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    font-family: var(--font-ui); color: var(--ink);
+  }
+  .vibe-ic { display: inline-flex; align-items: center; justify-content: center; }
+  .vibe-ic svg { width: 100%; height: 100%; stroke-width: 1.6; }
+  .vibe-press { transition: transform var(--dur-fast) var(--ease-calm), filter var(--dur-fast) var(--ease-calm); }
+  .vibe-press:active { transform: scale(.97); filter: brightness(.97); }
+  .vibe-scroll::-webkit-scrollbar { width: 0; }
+  .vibe-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  image-slot { border-radius: inherit; }
+
+  .proto-head { text-align: center; padding: 40px 20px 4px; }
+  .proto-head .wm { display: inline-flex; align-items: center; gap: 13px; }
+  .proto-head .wm img { width: 32px; }
+  .proto-head .wm span { font-family: var(--font-mark); letter-spacing: .42em; text-transform: uppercase;
+    font-size: 24px; color: var(--ink); padding-left: .42em; }
+  .proto-head .cap { font-family: var(--font-display); font-style: italic; font-size: 16px;
+    color: var(--brand-violet); margin: 12px 0 2px; }
+  .proto-head .hint { font-family: var(--font-ui); color: var(--ink-3); font-size: 12px; margin: 7px 0 0; }
+  .stage { padding: 16px 0 60px; }
+
+  /* base states fully visible; motion only where allowed */
+  .vibe-kenburns { transform: scale(1.02); }
+  .screen-rise { }
+  .vibe-mote { opacity: 0; }
+  .vibe-breathe { transform: scale(1); }
+  .vibe-float { }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-kenburns { animation: kenburns 32s ease-in-out infinite alternate; }
+    .screen-rise { animation: rise var(--dur) var(--ease-calm); }
+    .screen-swap { animation: swap 480ms var(--ease-calm); }
+    .vibe-mote { animation: mote linear infinite; }
+    .vibe-breathe { animation: breathe 11s ease-in-out infinite; transform-origin: center; }
+    .vibe-float { animation: floaty 6s ease-in-out infinite; }
+    .vibe-navspin { animation: navspin 7s linear infinite; }
+    .vibe-d1 { animation: drift1 26s ease-in-out infinite; }
+    .vibe-d2 { animation: drift2 32s ease-in-out infinite; }
+    .vibe-d3 { animation: drift3 38s ease-in-out infinite; }
+    .vibe-shard { animation: shard ease-in-out infinite; }
+    .vibe-aurora { animation: aurora ease-in-out infinite; }
+    .vibe-twinkle { animation: twinkle ease-in-out infinite; }
+  }
+  .vibe-shard { transform: rotate(var(--rot,0deg)); opacity: .68; }
+  .vibe-aurora { transform: rotate(var(--r,0deg)); }
+  .vibe-twinkle { opacity: .45; }
+  @keyframes aurora {
+    0%,100% { transform: rotate(var(--r,0deg)) skewX(var(--sk,0deg)) translateX(-10px) scaleY(1); opacity: var(--o,.6); }
+    50% { transform: rotate(var(--r,0deg)) skewX(calc(var(--sk,0deg) - 7deg)) translateX(22px) scaleY(1.07); opacity: calc(var(--o,.6) * .7); }
+  }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.8); } 50% { opacity: .85; transform: scale(1.15); } }
+  @keyframes navspin { to { transform: rotate(360deg); } }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(42px,30px) scale(1.1); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-50px,22px) scale(1.08); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(22px,-42px) scale(1.12); } }
+  @keyframes shard { 0%,100% { transform: translateY(0) rotate(var(--rot,0deg)); } 50% { transform: translateY(-22px) rotate(calc(var(--rot,0deg) + 40deg)); } }
+  @keyframes kenburns { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.14) translate(-2%,-2%); } }
+  @keyframes rise { from { transform: translateY(12px); } to { transform: none; } }
+  @keyframes swap { from { opacity: 0; transform: translateY(12px) scale(.988); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes mote {
+    0% { opacity: 0; transform: translate(0,0); }
+    12% { opacity: .9; }
+    88% { opacity: .7; }
+    100% { opacity: 0; transform: translate(var(--drift,0), -460px); }
+  }
+  @keyframes breathe {
+    0%,100% { transform: scale(.84); }
+    18%,42% { transform: scale(1.12); }
+    60%,82% { transform: scale(.84); }
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @media (prefers-reduced-motion: no-preference) { .vibe-pulse { animation: hspulse 2.2s ease-in-out infinite; } }
+  @keyframes hspulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  /* chat typing dots */
+  .vibe-dot { animation: tdot 1.2s ease-in-out infinite; }
+  @keyframes tdot { 0%,60%,100% { opacity:.3; transform: translateY(0);} 30% { opacity:1; transform: translateY(-3px);} }
+  /* home category tiles — the glyph itself comes alive on tap, per category */
+  @keyframes glyphTossKurs { 0%{transform:translateY(0) rotate(0)} 25%{transform:translateY(-4px) rotate(-10deg)} 55%{transform:translateY(0) rotate(7deg)} 78%{transform:translateY(-1px) rotate(-3deg)} 100%{transform:translateY(0) rotate(0)} }
+  @keyframes glyphEqLyd { 0%{transform:scaleY(1)} 18%{transform:scaleY(1.34)} 38%{transform:scaleY(.68)} 58%{transform:scaleY(1.2)} 80%{transform:scaleY(.9)} 100%{transform:scaleY(1)} }
+  @keyframes glyphRockSovn { 0%{transform:rotate(0)} 28%{transform:rotate(12deg)} 58%{transform:rotate(-9deg)} 82%{transform:rotate(4deg)} 100%{transform:rotate(0)} }
+  @keyframes glyphGustPust { 0%{transform:translateX(0) scaleX(1);opacity:1} 28%{transform:translateX(4px) scaleX(1.14);opacity:.65} 55%{transform:translateX(-2px) scaleX(.95);opacity:1} 100%{transform:translateX(0) scaleX(1);opacity:1} }
+  /* sound player: soft scale-in entrance for the focal (orb / icon) — opacity stays 1 so it's
+     never hidden if the animation clock is paused (e.g. backgrounded tab) */
+  @keyframes sndFadeIn { from { transform: scale(.92); } to { transform: none; } }
+
+  /* ---- day/night theming ---- */
+  .vibe-sky-fade { transition: opacity .7s var(--ease-calm); }
+  .stage, .stage *:not(.vibe-aurora):not(.vibe-cloud):not(.vibe-twinkle) {
+    transition: color .5s ease, border-color .5s ease;
+  }
+  /* ring number must repaint instantly when theme flips (no stuck color transition) */
+  .vibe-ringnum { transition: none !important; }
+  /* day defaults (night overrides below via more-specific attr selector) */
+  .stage { --ring-core: #FBF7F1; --ring-ink: #0C1020;
+    --accent: #1A5FA8; --accent-soft: rgba(34,120,208,.12); --accent-bd: rgba(34,120,208,.30); }
+  /* day = original open daylight SKY (blue) — kept as-is */
+  .stage[data-vibe-mode="day"] {
+    --cream: #BFDCF4; --cream-deep: #B2D2EE; --cream-hi: #D6EAFA;
+    --surface: rgba(255,255,255,.7); --surface-soft: rgba(255,255,255,.52);
+    --ink: #14233F; --ink-2: #39496A; --ink-3: #5E7596;
+    --hairline: rgba(40,72,120,.16); --hairline-2: rgba(40,72,120,.09);
+    --ring-core: #F2F9FF; --ring-ink: #14233F;
+    --pill-on: rgba(80,140,220,.2); --pill-on-bd: rgba(80,140,220,.5);
+    --accent: #1A5FA8; --accent-soft: rgba(34,120,208,.14); --accent-bd: rgba(34,120,208,.34);
+  }
+  /* SOMMER: dreamy pastel coastal — soft peach/lavender/cream, plum ink, coral accent */
+  .stage[data-vibe-mode="sommer"] {
+    --cream: #F4EEE7; --cream-deep: #EBE3D9; --cream-hi: #FBF6EF;
+    --surface: rgba(255,255,255,.72); --surface-soft: rgba(255,255,255,.54);
+    --ink: #38324A; --ink-2: #564E68; --ink-3: #837A92;
+    --hairline: rgba(80,70,110,.16); --hairline-2: rgba(80,70,110,.09);
+    --ring-core: #FBF6EF; --ring-ink: #38324A;
+    --pill-on: rgba(217,120,92,.20); --pill-on-bd: rgba(217,120,92,.5);
+    --accent: #D9785C; --accent-soft: rgba(255,170,140,.22); --accent-bd: rgba(217,120,92,.44);
+  }
+  .stage[data-vibe-mode="night"] {
+    --cream: #0b1326; --cream-deep: #0f1830; --cream-hi: #16213e;
+    --surface: rgba(34,46,78,.62); --surface-soft: rgba(34,46,78,.46);
+    --ink: #EAF1FB; --ink-2: #BCC8E0; --ink-3: #8494B2;
+    --hairline: rgba(255,255,255,.14); --hairline-2: rgba(255,255,255,.08);
+    --ring-core: #16213e; --pill-on: rgba(143,169,220,.26); --pill-on-bd: rgba(143,169,220,.6);
+    --ring-ink: #EAF1FB;
+    /* dark-mode brand wash so soft brand CTAs keep contrast with light text */
+    --grad-brand-soft: linear-gradient(120deg, rgba(64,60,112,.66) 0%, rgba(82,62,114,.60) 52%, rgba(100,62,104,.54) 100%);
+    --accent: #86C5E6; --accent-soft: rgba(134,197,230,.16); --accent-bd: rgba(134,197,230,.34);
+  }
+  /* ---- VÅR (spring) — misty lavender / sage / slate, soft sage-green accent ---- */
+  .stage[data-vibe-mode="spring"] {
+    --cream: #EAE9EE; --cream-deep: #E1DEE8; --cream-hi: #F4F2F7;
+    --surface: rgba(255,255,255,.72); --surface-soft: rgba(255,255,255,.54);
+    --ink: #3E4A56; --ink-2: #5C6B7A; --ink-3: #77889E;
+    --hairline: rgba(90,107,122,.16); --hairline-2: rgba(90,107,122,.09);
+    --ring-core: #F4F2F7; --ring-ink: #3E4A56;
+    --pill-on: rgba(120,160,125,.20); --pill-on-bd: rgba(95,132,102,.5);
+    --accent: #5F8466; --accent-soft: rgba(120,160,125,.20); --accent-bd: rgba(95,132,102,.42);
+  }
+  /* ---- HØST (autumn) — warm terracotta / amber / sand, deep-brown ink ---- */
+  .stage[data-vibe-mode="autumn"] {
+    --cream: #F7E8D7; --cream-deep: #F0DAC2; --cream-hi: #FBF3E8;
+    --surface: rgba(255,252,248,.74); --surface-soft: rgba(255,252,248,.54);
+    --ink: #5A4638; --ink-2: #74604E; --ink-3: #A88D6B;
+    --hairline: rgba(90,70,56,.18); --hairline-2: rgba(90,70,56,.10);
+    --ring-core: #FBF3E8; --ring-ink: #5A4638;
+    --pill-on: rgba(226,140,110,.20); --pill-on-bd: rgba(226,140,110,.55);
+    --accent: #C56A45; --accent-soft: rgba(226,140,110,.20); --accent-bd: rgba(226,140,110,.46);
+  }
+  /* ---- VINTER (winter) — pale ice blues, navy ink, slate accent ---- */
+  .stage[data-vibe-mode="winter"] {
+    --cream: #E6EDF7; --cream-deep: #D8E2F0; --cream-hi: #F1F5FB;
+    --surface: rgba(255,255,255,.76); --surface-soft: rgba(255,255,255,.56);
+    --ink: #1E2537; --ink-2: #3D4B66; --ink-3: #5C6B8A;
+    --hairline: rgba(60,80,120,.18); --hairline-2: rgba(60,80,120,.10);
+    --ring-core: #F1F5FB; --ring-ink: #1E2537;
+    --pill-on: rgba(123,143,175,.22); --pill-on-bd: rgba(92,107,138,.55);
+    --accent: #54658C; --accent-soft: rgba(123,143,175,.22); --accent-bd: rgba(92,107,138,.44);
+  }
+  /* ---- falling particles (petals / leaves / snow) ---- */
+  .vibe-fall { opacity: 0; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-fall { animation: fall linear infinite; }
+  }
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, -14px) rotate(0deg); }
+    12% { opacity: var(--o, .9); }
+    86% { opacity: var(--o, .9); }
+    100% { opacity: 0; transform: translate(var(--sway, 24px), var(--fh, 320px)) rotate(var(--rot, 200deg)); }
+  }
+  .vibe-cloud { will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-cloud { animation-name: cloud; animation-timing-function: linear; animation-iteration-count: infinite; }
+  }
+  @keyframes cloud { from { transform: translateX(-60%); } to { transform: translateX(620%); } }
+
+  /* ---- season atmosphere: drifting mist + wind-gust leaves ---- */
+  .vibe-mist { will-change: transform; }
+  .vibe-gust { opacity: 0; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-mist { animation: mist ease-in-out infinite; }
+    .vibe-gust { animation: fallGust ease-in-out infinite; }
+  }
+  @keyframes mist { 0%,100% { transform: translateX(-7%); } 50% { transform: translateX(9%); } }
+  @keyframes fallGust {
+    0%   { opacity: 0; transform: translate(0,-14px) rotate(0deg); }
+    10%  { opacity: var(--o,.85); }
+    34%  { transform: translate(calc(var(--sway,24px) * 1.6), calc(var(--fh,320px) * .30)) rotate(calc(var(--rot,200deg) * .34)); }
+    60%  { transform: translate(calc(var(--sway,24px) * -0.8), calc(var(--fh,320px) * .62)) rotate(calc(var(--rot,200deg) * .68)); }
+    88%  { opacity: var(--o,.85); }
+    100% { opacity: 0; transform: translate(var(--sway,24px), var(--fh,320px)) rotate(var(--rot,200deg)); }
+  }
+
+  /* ---- animated splash (opening) — base = fully visible; motion never hides content ---- */
+  .splash-word, .splash-tag { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .splash-mark { animation: splashMark 1.2s var(--ease-calm) both; transform-origin: center; }
+    .splash-word { animation: splashRise .8s var(--ease-calm) .42s both; }
+    .splash-tag { animation: splashRise .8s var(--ease-calm) .64s both; }
+  }
+  @keyframes splashMark { 0% { transform: scale(.82); } 62% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @keyframes splashRise { from { transform: translateY(10px); } to { transform: none; } }
+</style>
+</head>
+<body>
+  <div class="proto-head">
+    <span class="wm"><img src="assets/vibe-mark.png" alt=""><span>VIBE</span></span>
+    <div class="cap">klar for å finne din flyt.</div>
+    <p class="hint">Klikkbar prototype · beveg musa over øktbildet for dybde · trykk deg gjennom</p>
+  </div>
+  <div class="stage"><div id="root"></div></div>
+
+  <script type="text/babel" src="ui_kits/app/shared.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/atmosphere.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/carousel.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/screens.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/mediabanner.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/screens2.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/video.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/onboarding.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/subscription.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/sound.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/breath.jsx"></script>
+  <script type="text/babel">
+    function ProfileScreen({ nav }) {
+      const go = nav || (() => {});
+      const rows = [
+        ['credit-card', 'Abonnement', 'VIBE Premium', 'subscription'],
+        ['bookmark', 'Bibliotek', '', 'library'],
+        ['graduation-cap', 'Mine kurs', '3 aktive', 'courses'],
+        ['bell', 'Påminnelser', 'kl. 07:30'],
+        ['download', 'Nedlastinger', '6 økter'],
+        ['shield-check', 'Personvern', 'Trygg & privat'],
+        ['circle-help', 'Hjelp & støtte', ''],
+      ];
+      return (
+        <ScreenBody>
+          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 400, fontSize: 28 }}>profil</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 18,
+            background: 'var(--surface)', borderRadius: 20, padding: 16, boxShadow: 'var(--sh-sm)' }}>
+            <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--grad-brand)',
+              display: 'grid', placeItems: 'center', color: 'var(--on-brand)', fontFamily: 'var(--font-display)', fontSize: 22 }}>M</div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: 16, color: 'var(--ink)' }}>Malin Berg</div>
+              <div style={{ fontFamily: 'var(--font-ui)', fontSize: 12.5, color: 'var(--ink-3)' }}>5 dager på rad · VIBE Premium</div>
+            </div>
+          </div>
+          <div style={{ background: 'var(--surface)', borderRadius: 20, marginTop: 16, boxShadow: 'var(--sh-sm)', overflow: 'hidden' }}>
+            {rows.map(([ic, t, v, dest], i) => (
+              <div key={t} onClick={() => dest && go(dest)} className={dest ? 'vibe-press' : ''} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '15px 16px',
+                borderTop: i ? '1px solid var(--hairline-2)' : 'none', cursor: dest ? 'pointer' : 'default' }}>
+                <Icon name={ic} size={20} color="var(--brand-violet)" />
+                <span style={{ flex: 1, fontFamily: 'var(--font-ui)', fontSize: 14.5, color: 'var(--ink)' }}>{t}</span>
+                <span style={{ fontFamily: 'var(--font-ui)', fontSize: 12.5, color: 'var(--ink-3)' }}>{v}</span>
+                <Icon name="chevron-right" size={18} color="var(--ink-3)" />
+              </div>
+            ))}
+          </div>
+        </ScreenBody>
+      );
+    }
+
+    const DARK = new Set(['home', 'onboarding', 'session', 'player', 'breathplay', 'sleep', 'video', 'soundplayer']);
+
+    /* ---- Animated opening splash: the VIBE mark draws itself in ---- */
+    function SplashScreen({ onFinish }) {
+      const [leaving, setLeaving] = React.useState(false);
+      React.useEffect(() => {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const hold = setTimeout(() => setLeaving(true), reduce ? 1100 : 2500);
+        const done = setTimeout(onFinish, reduce ? 1500 : 3100);
+        return () => { clearTimeout(hold); clearTimeout(done); };
+      }, [onFinish]);
+      const skip = () => { setLeaving(true); setTimeout(onFinish, 480); };
+      return (
+        <div onClick={skip} style={{ position: 'absolute', inset: 0, zIndex: 60, display: 'grid', placeItems: 'center',
+          background: 'radial-gradient(125% 120% at 50% 38%, #FBF8F2 0%, #F2ECF6 54%, #E9E2F2 100%)', overflow: 'hidden',
+          opacity: leaving ? 0 : 1, transition: 'opacity .55s var(--ease-calm)', cursor: 'pointer' }}>
+          {/* breathing lavender glow */}
+          <div className="vibe-breathe" style={{ position: 'absolute', width: 360, height: 360, borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(154,161,219,.30), rgba(192,176,245,.20) 46%, rgba(230,183,224,.12) 70%, transparent 78%)',
+            filter: 'blur(12px)' }} />
+          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div className="splash-mark" style={{ position: 'relative', filter: 'drop-shadow(0 8px 24px rgba(154,161,219,.40))' }}>
+              {/* soft tinted backing disc — gives the airy mark edge separation without recolouring it */}
+              <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', width: 176, height: 176,
+                transform: 'translate(-50%,-50%)', borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(150,158,210,.16) 0%, rgba(176,166,225,.10) 54%, rgba(176,166,225,0) 74%)',
+                border: '1px solid rgba(154,161,219,.22)',
+                boxShadow: 'inset 0 1px 14px rgba(255,255,255,.5), 0 10px 34px rgba(154,161,219,.16)' }} />
+              <img src={window.VIBE_MARK_LIGHT || window.VIBE_MARK || 'assets/vibe-logo.png'} alt="VIBE" style={{ position: 'relative', width: 132, height: 132, display: 'block' }} />
+            </div>
+            <div className="splash-word" style={{ fontFamily: 'var(--font-mark)', letterSpacing: '.5em', textTransform: 'uppercase',
+              fontWeight: 200, fontSize: 30, color: '#3B3C51', paddingLeft: '.5em', marginTop: 26 }}>VIBE</div>
+            <div className="splash-tag" style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: 15,
+              color: 'var(--brand-violet)', marginTop: 10, whiteSpace: 'nowrap' }}>klar for å finne din flyt.</div>
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [splash, setSplash] = React.useState(true);
+      const [booted, setBooted] = React.useState(false);
+      const [phase, setPhase] = React.useState('login');
+      const [profile, setProfile] = React.useState(null);
+      const [tab, setTab] = React.useState('home');
+      const [stack, setStack] = React.useState([]);
+      const [mode, setMode] = React.useState('day');
+      const [guide, setGuide] = React.useState(null);
+      const push = (name, params) => setStack(s => [...s, { name, params: params || {} }]);
+      const back = () => setStack(s => s.slice(0, -1));
+      const changeTab = (t) => { setStack([]); setTab(t); };
+      React.useEffect(() => { var st = document.querySelector('.stage'); if (st) st.setAttribute('data-vibe-mode', mode); }, [mode]);
+
+      const top = stack[stack.length - 1];
+      const current = booted ? (top ? top.name : tab) : 'onboarding';
+      const phoneDark = current === 'home' ? (mode === 'night') : DARK.has(current);
+
+      function renderTab() {
+        switch (tab) {
+          case 'home': return <HomeScreen nav={push} mode={mode} onSetMode={setMode} onGuide={setGuide} onOpenPlayer={() => push('player')} />;
+          case 'explore': return <ExploreScreen nav={push} onOpenPlayer={() => push('player')} />;
+          case 'guide': return <GuideScreen onOpenChat={(seed) => push('chat', { seed })} onOpenPlayer={() => push('session', {})} />;
+          case 'progress': return <ProgressScreen />;
+          case 'profile': return <ProfileScreen nav={push} />;
+          default: return null;
+        }
+      }
+      function renderStack(s) {
+        switch (s.name) {
+          case 'session': return <SessionDetail session={s.params} mode={mode} onBack={back} onPlay={() => push('player')} onBreath={() => push('breath')} />;
+          case 'player': return <PlayerScreen onClose={back} />;
+          case 'breath': return <BreathHub onBack={back} onOpen={(id) => push('breathplay', { id })} />;
+          case 'breathplay': return <BreathPlayer tech={s.params} onClose={back} />;
+          case 'courses': return <Courses onBack={back} onOpenCourse={(c) => push('course', c)} onOpenVideo={(v) => push('videodetail', v)} />;
+          case 'course': return <CourseDetail course={s.params} onBack={back} onPlay={(ep) => push('video', { title: (ep && ep.title) || s.params.title, series: s.params.title, instr: s.params.instr, role: s.params.role, scene: s.params.scene, dur: (ep && ep.dur) || '10 min', epNum: (ep && ep.n) || 1, n: s.params.n })} />;
+          case 'videodetail': return <VideoDetail video={s.params} onBack={back} onPlay={(v) => push('video', { title: v.title, instr: v.instr, role: v.role, scene: v.scene, dur: v.dur, cat: v.cat })} />;
+          case 'sleep': return <Sleep onBack={back} onPlay={() => push('player')} onOpenSound={(id) => push('soundplayer', { id })} />;
+          case 'search': return <Search onBack={back} onOpen={() => push('session', {})} onAskAI={() => push('chat', {})} />;
+          case 'chat': return <AIChat onBack={back} seed={s.params.seed} mode={mode}
+            onOpenSession={(sug) => push('session', { title: sug.title, scene: sug.scene, cat: sug.sub, dur: sug.dur })}
+            onOpenBreath={() => push('breath')} />;
+          case 'video': return <VideoPlayer video={s.params} onBack={back} onPlayNext={(nv) => push('video', nv)} />;
+          case 'subscription': return <Subscription onBack={back} variant="mvp" />;
+          case 'sound': return <SoundHub onBack={back} onOpen={(id) => push('soundplayer', { id })} />;
+          case 'soundplayer': return <SoundPlayer mode={s.params} onClose={back} />;
+          default: return null;
+        }
+      }
+
+      return (
+        <PhoneFrame dark={phoneDark}>
+          {!booted && <div key={phase} className="screen-rise" style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
+            {phase === 'login' && <LoginScreen onDone={() => setPhase('steps')} />}
+            {phase === 'steps' && <OnboardingCeremony onComplete={() => setBooted(true)} />}
+          </div>}
+          {booted && !top && tab !== 'home' && <AmbientSky mode={mode} />}
+          {booted && <div key={current + stack.length} className="screen-swap" style={{ position: 'absolute', inset: 0, zIndex: 1 }}>
+            {top ? renderStack(top) : renderTab()}</div>}
+          {booted && !top && <TabBar active={tab} onChange={changeTab} />}
+          {booted && guide && <IntentionGuide intent={guide} onClose={() => setGuide(null)} />}
+          {splash && <SplashScreen onFinish={() => setSplash(false)} />}
+        </PhoneFrame>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    setTimeout(() => window.lucide && window.lucide.createIcons(), 200);
+  </script>
+</body>
+</html>

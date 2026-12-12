@@ -1,0 +1,17 @@
+<!-- @dsCard group="Brand" name="Logo animation" subtitle="The mark blooms in — scale + fade, calm easing" -->
+<!doctype html><html lang="no"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0}
+  body{background:var(--cream);box-sizing:border-box;font-family:var(--font-ui);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;height:240px;}
+  #mark{width:128px;height:128px;display:block;filter:drop-shadow(0 8px 22px rgba(154,161,219,.4));transform-origin:center;}
+  .run{animation:vibeBloom 1.5s var(--ease-calm) both}
+  @keyframes vibeBloom{from{opacity:0;transform:scale(.74) rotate(-7deg)}60%{opacity:1}to{opacity:1;transform:scale(1) rotate(0)}}
+  .replay{border:1px solid var(--hairline);background:var(--surface);color:var(--ink-2);
+    font-family:var(--font-ui);font-size:12px;border-radius:var(--r-pill);padding:8px 16px;cursor:pointer}
+</style></head>
+<body>
+  <img id="mark" class="run" src="../assets/vibe-mark.png" alt="VIBE mark">
+  <button class="replay" onclick="var m=document.getElementById('mark');m.classList.remove('run');void m.offsetWidth;m.classList.add('run');">replay</button>
+</body></html>

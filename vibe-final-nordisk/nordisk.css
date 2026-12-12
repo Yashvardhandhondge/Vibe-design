@@ -1,0 +1,160 @@
+/* ============================================================
+   VIBE Final Nordisk — designsystem 26.11.2026
+   Lastes ETTER prototypens egne stilark og overstyrer dem.
+   Seks uttrykk på .stage[data-nk]: winter · spring · summer · autumn · night · sleep
+   ============================================================ */
+:root{--font-display:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--font-ui:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:#E9E8EE}
+.proto-head .cap{font-style:normal;font-family:var(--font-ui);font-size:16px;color:#3B3C51}
+.proto-head .hint{font-size:13px;color:#5B5C70}
+/* ---------- felles verdier ---------- */
+.stage{
+  --nk-r:20px;--nk-pad:16px;--nk-gap:12px;--nk-margin:20px;--nk-sec:28px;
+  --nk-ease:cubic-bezier(.42,0,.18,1); /* @kind other */
+
+  --sh-xs:0 0 0 0 transparent; /* @kind shadow */
+  --sh-sm:0 0 0 0 transparent; /* @kind shadow */
+  --sh-md:0 0 0 0 transparent; /* @kind shadow */
+  --sh-lg:0 0 0 0 transparent; /* @kind shadow */
+  --sh-glow:0 0 0 0 transparent; /* @kind shadow */
+
+  --grad-brand:linear-gradient(0deg,#5D66AC,#5D66AC); /* @kind color */
+  --on-brand:#F5F5FA;--ink-on-grad:#F5F5FA;
+  --fi-rim:transparent;--fi-hi:transparent;--fi-lo:transparent;--fi-phi:transparent;--fi-pri:transparent;--fi-ring:transparent;--fi-frame:transparent;
+  --fi-drop:0 0 0 0 transparent; /* @kind shadow */
+  --fi-puck:none; /* @kind color */
+  --fi-puck-drop:0 0 0 0 transparent; /* @kind shadow */
+  --fi-tab-bd:transparent;
+  --fi-tab-sh:none; /* @kind shadow */
+  --r-md:20px;--r-lg:20px;--r-xl:20px;
+}
+/* ---------- kveld og natt ---------- */
+.stage[data-nk="night"],.stage[data-nk="sleep"]{
+  --ink:#F5F5FA;--ink-2:#C4CBDE;--ink-3:#C4CBDE;--ink-on-dark:#F5F5FA;--on-light:#151D35;
+  --nk-accent:#C9C3EF;--brand-violet:#C9C3EF;--brand-primary:#C9C3EF;--accent:#C9C3EF;--ft-ic:#F5F5FA;--ft-fill:rgba(201,195,239,.24);--ft-fill-ink:#F5F5FA;--ft-line:transparent;
+  --surface:rgba(255,255,255,.075);--surface-soft:rgba(255,255,255,.05);--nk-card:rgba(255,255,255,.075);--nk-card-2:rgba(255,255,255,.12);
+  --nk-active:rgba(201,195,239,.2);--nk-bar:rgba(27,36,61,.78);--nk-track:rgba(255,255,255,.14);--nk-fill:#C9C3EF;--nk-fill-2:rgba(201,195,239,.5);
+  --hairline:rgba(255,255,255,.14);--hairline-2:rgba(255,255,255,.08);--ring-track:rgba(255,255,255,.14);
+  --grad-brand-soft:linear-gradient(0deg,rgba(201,195,239,.16),rgba(201,195,239,.16)); /* @kind color */
+  --c-presence-bg:rgba(201,195,239,.14);--c-breath-bg:rgba(201,195,239,.14);--c-rest-bg:rgba(201,195,239,.14);--c-move-bg:rgba(201,195,239,.14);--c-sound-bg:rgba(201,195,239,.14);--c-guide-bg:rgba(201,195,239,.14);
+  --night:#131B33;--night-2:#1B243D;
+}
+.stage[data-nk="night"]{--cream:#1E2843;--cream-deep:#19223C;--cream-hi:#252D49;
+  --nk-bg:linear-gradient(180deg,#343F60 0%,#293451 32%,#1E2843 66%,#0B1326 100%); /* @kind color */
+  --nk-bg-sub:linear-gradient(180deg,#343F60 0%,#293451 32%,#1E2843 66%,#0B1326 100%); /* @kind color */
+  }
+.stage[data-nk="sleep"]{--cream:#19283E;--cream-deep:#16243A;--cream-hi:#23334C;--nk-bar:rgba(22,34,54,.8);
+  --nk-bg:linear-gradient(180deg,#2C3C56 0%,#23334C 34%,#19283E 68%,#111C30 100%); /* @kind color */
+  --nk-bg-sub:linear-gradient(180deg,#2C3C56 0%,#23334C 34%,#19283E 68%,#111C30 100%); /* @kind color */
+  }
+/* ---------- dag: felles ---------- */
+.stage[data-vibe-mode="day"]{
+  --ink-on-dark:#F5F5FA;--nk-accent:#2B3266;--brand-violet:#2B3266;--brand-primary:#2B3266;--accent:#2B3266;--ft-fill:rgba(93,102,172,.24);--ft-line:transparent;
+  --surface:rgba(255,255,255,.46);--surface-soft:rgba(255,255,255,.3);--nk-card:rgba(255,255,255,.46);--nk-card-2:rgba(255,255,255,.62);
+  --nk-active:rgba(93,102,172,.22);--nk-bar:rgba(255,255,255,.64);--nk-track:rgba(13,19,36,.16);--nk-fill:#4E5799;--nk-fill-2:rgba(78,87,153,.45);
+  --hairline:rgba(13,19,36,.16);--hairline-2:rgba(13,19,36,.09);--ring-track:rgba(13,19,36,.14);
+  --grad-brand-soft:linear-gradient(0deg,rgba(93,102,172,.16),rgba(93,102,172,.16)); /* @kind color */
+  --c-presence-bg:rgba(93,102,172,.14);--c-breath-bg:rgba(93,102,172,.14);--c-rest-bg:rgba(93,102,172,.14);--c-move-bg:rgba(93,102,172,.14);--c-sound-bg:rgba(93,102,172,.14);--c-guide-bg:rgba(93,102,172,.14);
+  --night:#131B33;--night-2:#1B243D;
+}
+.stage[data-nk="winter"]{--ink:#0D1324;--ink-2:#151C30;--ink-3:#151C30;--on-light:#0D1324;--ft-ic:#0D1324;--ft-fill-ink:#0D1324;
+  --cream:#8B92B7;--cream-deep:#7F88B0;--cream-hi:#C9C4DA;
+  --nk-wash:rgba(194,178,204,.1); /* @kind color */
+  --nk-pos:50% 0%; /* @kind other */
+
+  --nk-bg:linear-gradient(180deg,#C2B2CC 0%,#9A99BE 30%,#7185AB 92%,#465C80 100%); /* @kind color */
+  --nk-bg-sub:linear-gradient(180deg,#C2B2CC 0%,#9A99BE 30%,#7185AB 90%,#465C80 150%); /* @kind color */
+  }
+.stage[data-nk="spring"]{--ink:#0E1A12;--ink-2:#142117;--ink-3:#142117;--on-light:#0E1A12;--ft-ic:#0E1A12;--ft-fill-ink:#0E1A12;
+  --cream:#9BB08B;--cream-deep:#8FA784;--cream-hi:#DCE4CC;
+  --nk-wash:rgba(213,222,194,.66); /* @kind color */
+  --nk-pos:50% 22%; /* @kind other */
+
+  --nk-bg:linear-gradient(180deg,#D5DEC2 0%,#A9BB91 30%,#819D80 88%,#576F60 100%); /* @kind color */
+  --nk-bg-sub:linear-gradient(180deg,#D5DEC2 0%,#A9BB91 30%,#819D80 88%,#576F60 150%); /* @kind color */
+  }
+.stage[data-nk="summer"]{--ink:#1B160C;--ink-2:#2A2314;--ink-3:#2A2314;--on-light:#1B160C;--ft-ic:#1B160C;--ft-fill-ink:#1B160C;
+  --cream:#DFCD99;--cream-deep:#D8C58E;--cream-hi:#F7EFDA;
+  --nk-wash:rgba(245,235,209,.6); /* @kind color */
+  --nk-pos:50% 8%; /* @kind other */
+
+  --nk-bg:linear-gradient(180deg,#F5EBD1 0%,#E6D6A5 30%,#D4BE83 76%,#B6A16F 100%); /* @kind color */
+  --nk-bg-sub:linear-gradient(180deg,#F5EBD1 0%,#E6D6A5 30%,#D4BE83 76%,#B6A16F 100%); /* @kind color */
+  }
+.stage[data-nk="autumn"]{--ink:#1C100E;--ink-2:#22130F;--ink-3:#22130F;--on-light:#1C100E;--ft-ic:#1C100E;--ft-fill-ink:#1C100E;
+  --cream:#BA856E;--cream-deep:#B07A68;--cream-hi:#E5CBBC;
+  --nk-wash:rgba(223,193,176,.66); /* @kind color */
+  --nk-pos:50% 30%; /* @kind other */
+
+  --nk-bg:linear-gradient(180deg,#DFC1B0 0%,#C38E73 30%,#AB7464 94%,#80545F 100%); /* @kind color */
+  --nk-bg-sub:linear-gradient(180deg,#DFC1B0 0%,#C38E73 30%,#AB7464 92%,#80545F 160%); /* @kind color */
+  }
+/* ---------- bakgrunnen: årstidens gradient, eventuelt med naturbildet øverst ---------- */
+.nk-bd{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--nk-bg-sub);overflow:hidden}
+.nk-bd[data-photo="1"]{background:var(--nk-bg)}
+.nk-bd-img{position:absolute;left:0;right:0;top:0;height:62%;background-size:cover;background-position:var(--nk-pos,50% 0%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 40%,rgba(0,0,0,.55) 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 40%,rgba(0,0,0,.55) 68%,transparent 100%)}
+.nk-bd-wash{position:absolute;left:0;right:0;top:0;height:62%;background:var(--nk-wash,transparent);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 46%,transparent 100%)}
+/* ---------- matt: ingen skygger, glød, glans, kantlinjer eller 3D ---------- */
+[data-phone-screen] *:not([data-nk-keep]){box-shadow:none!important;text-shadow:none!important}
+[data-phone-screen] :is([style*="border: 1px solid"],[style*="border: 1.5px solid"],[style*="border: 0.5px solid"],[style*="border-top: 1px solid"],[style*="border-bottom: 1px solid"],[style*="border-left: 1px solid"],[style*="border-right: 1px solid"],[style*="border-top: 0.5px solid"],[style*="border-bottom: 0.5px solid"]):not([data-nk-keep]){border-color:transparent!important}
+[data-phone-screen] [style*="outline: 1px solid"]{outline-color:transparent!important}
+[data-phone-screen] [style*="drop-shadow"]{filter:none!important}
+/* pucker og kupler rundt symboler: flaten fjernes, symbolet står fritt */
+[data-phone-screen] :is([style*="radial-gradient(120% 120% at 3"],[style*="var(--fi-puck)"]):not([data-nk-keep]){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-phone-screen] :is([style*="radial-gradient(120% 120% at 3"],[style*="var(--fi-puck)"]):not([data-nk-keep]) .vibe-ic{color:var(--ink)!important}
+[data-phone-screen] :is([style*="radial-gradient(120% 120% at 3"],[style*="var(--fi-puck)"]):not([data-nk-keep]) svg[fill]:not([fill="none"]){fill:var(--ink)!important}
+[data-phone-screen] :is([style*="radial-gradient(120% 120% at 3"],[style*="var(--fi-puck)"]):not([data-nk-keep]) svg[stroke]:not([stroke="none"]){stroke:var(--ink)!important}
+/* lyssveip, glorier, ringer og glødflekker */
+[data-phone-screen] :is(.nh-sweep,.fi-bas-sweep,.vibe-sheen,.lh-ripple,.nh-halo,.vibe-glow-pulse,.vibe-navspin,.vibe-mote,.vibe-shard,.vibe-aurora,.vibe-twinkle,.vibe-fall,.vibe-gust,.vibe-mist,.vibe-cloud,.fav-ring,.fav-spark){display:none!important}
+[data-phone-screen] [aria-hidden][style*="filter: blur("]:not([data-nk-keep]){display:none!important}
+[data-phone-screen] :is([style*="lnHalo"],[style*="nhHalo"],[style*="lnSheen"],[style*="filvGlow"],[style*="filvRing"],[style*="lnSpark"]){display:none!important}
+[data-phone-screen] .vibe-kenburns{animation:none!important;transform:none!important}
+[data-phone-screen] .vibe-livedot{animation:none!important}
+.fx-tap{display:none!important}
+[data-vcard]{animation:none!important;transform:none!important;background:var(--nk-card-2)!important;color:var(--ink)!important}
+[data-vcard]::before,[data-vcard]::after{display:none!important}
+[data-vcard] [data-vmark],[data-vcard] [data-vpill]{background:transparent!important}
+/* ugjennomsiktige skjermflater slipper bakgrunnen gjennom */
+[data-phone-screen] [style*="inset: 0px"][style*="background: var(--cream)"]{background:transparent!important}
+[data-phone-screen] [style*="backdrop-filter"]:not([data-nk-keep]){-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
+/* ---------- symboler: 1,5 px strek, avrundede ender ---------- */
+.vibe-ic svg{stroke-width:1.5!important;stroke-linecap:round;stroke-linejoin:round}
+.vibe-ic svg *{vector-effect:non-scaling-stroke}
+.nk-ic{display:block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nk-ic *{vector-effect:non-scaling-stroke}
+/* ---------- typografi ---------- */
+.stage{font-family:var(--font-ui)}
+.vibe-display,.vibe-h1{font-family:var(--font-ui);font-weight:500;font-size:30px;line-height:38px;letter-spacing:0}
+.vibe-h2,.vibe-h3{font-family:var(--font-ui);font-weight:500;font-size:20px;line-height:28px;letter-spacing:0}
+.vibe-title{font-weight:500;font-size:16px;line-height:24px}
+.vibe-body{font-size:16px;line-height:24px}
+.vibe-small,.vibe-meta,.vibe-eyebrow{font-weight:400;font-size:13px;line-height:20px;letter-spacing:0;text-transform:none}
+.vibe-display-italic{font-style:normal;font-weight:400;font-family:var(--font-ui);color:inherit}
+[data-phone-screen] :is(i,em){font-style:normal}
+[data-phone-screen] :is(b,strong){font-weight:500}
+/* tekststørrelse «Stor» (tweak): de fire størrelsene løftes ett hakk */
+.stage[data-nk-text="stor"] [data-phone-screen] [style*="font-size: 13px"]{font-size:15px!important;line-height:23px!important}
+.stage[data-nk-text="stor"] [data-phone-screen] [style*="font-size: 16px"]{font-size:19px!important;line-height:28px!important}
+.stage[data-nk-text="stor"] [data-phone-screen] [style*="font-size: 20px"]{font-size:23px!important;line-height:32px!important}
+.stage[data-nk-text="stor"] [data-phone-screen] [style*="font-size: 30px"]{font-size:34px!important;line-height:42px!important}
+.stage[data-nk-text="stor"] [data-phone-screen] [data-nk-row]{min-height:60px}
+/* ---------- trykk og bevegelse ---------- */
+.vibe-press{transition:opacity .25s var(--nk-ease)!important}
+.vibe-press:active{opacity:.78;filter:none!important}
+.nk-rise{opacity:1}
+@media (prefers-reduced-motion:no-preference){.nk-rise{animation:nkRise .6s var(--nk-ease) both}}
+@keyframes nkRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nkFade{from{opacity:0}to{opacity:1}}
+@keyframes nkBreath{0%,100%{transform:scale(.86)}43%{transform:scale(1)}}
+.nk-hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding-left:20px}
+.nk-hscroll::-webkit-scrollbar{display:none}
+.nk-hscroll>*{scroll-snap-align:start;flex:0 0 auto}
+[data-phone-screen] a{color:var(--ink)}
+[data-phone-screen] a:hover{color:var(--nk-accent)}
+[data-phone-screen] :is(button,[role="button"]):focus-visible{outline:2px solid var(--nk-accent);outline-offset:2px}
+/* runde pucker rundt symboler (knapper og merker): flaten fjernes, symbolet står fritt. Merkefyll (valgt-markering) beholdes. */
+[data-phone-screen] :is(button,span,a)[style*="border-radius: 50%"]:not([data-nk-keep]):not(:empty):not([style*="var(--grad-brand)"]){background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.stage[data-vibe-mode="night"] [data-phone-screen] :is(button,span,a)[style*="border-radius: 50%"]:not([data-nk-keep]):not([style*="var(--grad-brand)"]) .vibe-ic{color:#F5F5FA!important}
+.stage[data-vibe-mode="night"] [data-phone-screen] :is(button,span,a)[style*="border-radius: 50%"]:not([data-nk-keep]):not([style*="var(--grad-brand)"])>svg[fill]:not([fill="none"]){fill:#F5F5FA!important}

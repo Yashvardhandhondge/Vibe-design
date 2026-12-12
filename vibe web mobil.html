@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="no" class="intro-lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE — din energi. din hverdag. (mobil)</title>
+<link rel="icon" type="image/png" href="assets/vibe-app-icon.png">
+<link rel="apple-touch-icon" href="assets/vibe-app-icon.png">
+<link rel="stylesheet" href="colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>window.VIBE_MARK = 'assets/vibe-mark.png'; window.VIBE_ASSETS = 'assets/';</script>
+<style>
+  html, body { margin: 0; }
+  html { background: var(--cream); }
+  body {
+    background: transparent;
+    font-family: var(--font-ui); color: var(--ink); min-height: 100vh; padding-bottom: 8px;
+    -webkit-font-smoothing: antialiased;
+  }
+  #root { position: relative; z-index: 1; max-width: 480px; margin: 0 auto;
+    background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 220px);
+    box-shadow: 0 0 80px rgba(40,52,90,.06); }
+
+  /* ---- living, breathing background gradient (behind the hero text) ---- */
+  .page-breath { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .pb { position: absolute; border-radius: 50%; will-change: transform, opacity; }
+  .pb-teal { top: -22%; left: -14%; width: 60vw; height: 60vw; opacity: .8;
+    background: radial-gradient(circle, rgba(90,232,224,.20), rgba(90,232,224,.07) 42%, transparent 66%); }
+  .pb-blue { top: -26%; right: -16%; width: 66vw; height: 66vw; opacity: .8;
+    background: radial-gradient(circle, rgba(34,120,208,.18), rgba(34,120,208,.06) 44%, transparent 68%); }
+  .pb-warm { top: 8%; right: 4%; width: 52vw; height: 52vw; opacity: .7;
+    background: radial-gradient(circle, rgba(150,134,201,.12), transparent 64%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pb-teal { animation: pbBreatheA 13s ease-in-out infinite; }
+    .pb-blue { animation: pbBreatheB 16s ease-in-out infinite; }
+    .pb-warm { animation: pbBreatheC 19s ease-in-out infinite; }
+  }
+  @keyframes pbBreatheA {
+    0%, 100% { transform: scale(.9) translate(0, 0); opacity: .5; }
+    50%      { transform: scale(1.16) translate(3%, 4%); opacity: .95; }
+  }
+  @keyframes pbBreatheB {
+    0%, 100% { transform: scale(1.12) translate(0, 0); opacity: .92; }
+    50%      { transform: scale(.86) translate(-4%, 3%); opacity: .48; }
+  }
+  @keyframes pbBreatheC {
+    0%, 100% { transform: scale(.95) translate(0, 0); opacity: .55; }
+    50%      { transform: scale(1.18) translate(-3%, -2%); opacity: .85; }
+  }
+  .vibe-ic { display: inline-flex; align-items: center; justify-content: center; }
+  .vibe-ic svg { width: 100%; height: 100%; stroke-width: 1.6; }
+  .vibe-press { transition: transform var(--dur-fast) var(--ease-calm), filter var(--dur-fast) var(--ease-calm); }
+  .vibe-press:active { transform: scale(.97); filter: brightness(.98); }
+  .vibe-card { transition: transform var(--dur) var(--ease-calm), box-shadow var(--dur) var(--ease-calm); }
+  .vibe-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+  a { transition: color var(--dur-fast) var(--ease-calm); }
+  a:hover { color: var(--brand-primary); }
+  ::selection { background: rgba(34,120,208,.18); }
+
+  /* ---- refined header nav typography + animated underline ---- */
+  .vibe-navlink {
+    position: relative; font-family: var(--font-ui); font-size: 14px; font-weight: 600;
+    letter-spacing: .012em; line-height: 1; padding: 4px 1px 6px;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11"; transition: color var(--dur-fast) var(--ease-calm);
+  }
+  .vibe-navlink::after {
+    content: ''; position: absolute; left: 1px; right: 1px; bottom: 0; height: 2px; border-radius: 2px;
+    background: var(--grad-brand); transform: scaleX(0); transform-origin: left center;
+    transition: transform .34s var(--ease-calm); opacity: .92;
+  }
+  .vibe-navlink:hover { color: var(--ink) !important; }
+  .vibe-navlink:hover::after { transform: scaleX(1); }
+  .vibe-navlink.is-active { color: var(--ink) !important; }
+
+  /* accent word — brand-gradient text fill (animation added under no-preference) */
+  .hero-accent-flow {
+    font-style: italic;
+    background: linear-gradient(100deg, #6F69BE 0%, #8E86D2 34%, #A879C4 56%, #8E86D2 80%, #6F69BE 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+
+  .season-caption { animation: capRise .5s var(--ease-calm) both; }
+  @keyframes capRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* breathing pacer */
+  .breath-ripple { opacity: 0; }
+  .breath-label { animation: capRise .9s var(--ease-calm) both; }
+  @media (prefers-reduced-motion: no-preference) {
+    .breath-ripple { animation: ripple 12s var(--ease-calm) infinite; }
+    .breath-glow { animation: glowPulse 12s ease-in-out infinite; }
+    .petal-drift { animation-name: petalDrift; animation-timing-function: ease-in-out; animation-iteration-count: infinite; will-change: transform; }
+  }
+  @keyframes ripple { 0% { transform: scale(.6); opacity: 0; } 14% { opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+  @keyframes glowPulse { 0%, 100% { transform: scale(.86); opacity: .5; } 50% { transform: scale(1.14); opacity: .9; } }
+  @keyframes petalDrift {
+    0%   { transform: translate(0, 0) rotate(0deg); }
+    50%  { transform: translate(10px, -22px) rotate(20deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-kenburns { animation: kb 26s ease-in-out infinite alternate; }
+    .vibe-breathe { animation: breathe 6s var(--ease-calm) infinite; }
+
+    /* hero — calm breathing atmosphere (echoes 6s inn/ut rhythm) */
+    .hero-aura { will-change: transform, opacity; }
+    .hero-aura-1 { animation: heroAura1 13s ease-in-out infinite; }
+    .hero-aura-2 { animation: heroAura2 16s ease-in-out infinite; }
+    /* slow light wash drifting across the forest image */
+    .hero-shimmer { animation: heroShimmer 17s ease-in-out infinite; }
+    /* large ambient breathing mark in the open hero space */
+    .hero-bigmark { animation: heroBigmark 12s var(--ease-calm) infinite; will-change: transform, opacity; }
+    /* gently floating scroll-down cue mark */
+    .hero-floatcue { animation: heroFloat 4.2s ease-in-out infinite; }
+    /* flowing brand gradient on the accent word */
+    .hero-accent-flow { animation: accentFlow 9s ease-in-out infinite; }
+    /* calm staggered entrance for hero copy — gated so it plays AFTER
+       the splash dissolves, layered on top of the page settle-in */
+    html.page-reveal .hero-enter > * { animation: heroEnter .9s var(--ease-calm) both; }
+    .hero-enter > *:nth-child(1) { animation-delay: .04s; }
+    .hero-enter > *:nth-child(2) { animation-delay: .12s; }
+    .hero-enter > *:nth-child(3) { animation-delay: .20s; }
+    .hero-enter > *:nth-child(4) { animation-delay: .28s; }
+    .hero-enter > *:nth-child(5) { animation-delay: .36s; }
+    .hero-enter > *:nth-child(6) { animation-delay: .44s; }
+    .hero-enter > *:nth-child(7) { animation-delay: .52s; }
+    .hero-enter > *:nth-child(8) { animation-delay: .60s; }
+    /* invite pulse around the play button */
+    .play-pulse::after { content: ''; position: absolute; inset: -1.5px; border-radius: 50%;
+      border: 1.5px solid var(--ink); opacity: 0; animation: playPulse 3.4s ease-out infinite; }
+  }
+  /* ---- cream hero (ported 1:1 from the desktop site) ---- */
+  .hero-night { --ink:#3B3C51; --ink-2:#5B5C70; --ink-3:#8B8AA0; --hairline:#E5E0E3; --hairline-2:#EFEAEF; }
+  .hero-aurora-bg { position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(110% 80% at 18% 2%, #FCFAF6 0%, rgba(252,250,246,0) 58%),
+      radial-gradient(85% 62% at 88% 8%, rgba(192,176,245,.32), transparent 64%),
+      radial-gradient(78% 55% at 70% 98%, rgba(230,183,224,.24), transparent 62%),
+      linear-gradient(180deg, #F9F5EF 0%, #F5F0EA 58%, #EFE9E1 100%); }
+  .hero-aurora-veil { position:absolute; inset:0; z-index:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 36%, rgba(237,232,224,.55) 100%); }
+  .hero-night ::selection { background: rgba(192,176,245,.34); }
+  .hero-night input::placeholder { color: var(--ink-3); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-mark-breathe { animation: heroMarkBreathe 12s var(--ease-calm) infinite; transform-origin:center; }
+    .hero-scrollcue { animation: heroFloat 4.2s ease-in-out infinite; }
+    .hero-scrollwheel { animation: heroWheel 1.9s var(--ease-calm) infinite; }
+  }
+  @keyframes heroWheel { 0% { transform: translateY(0); opacity:.35; } 22% { opacity:1; } 65% { transform: translateY(18px); opacity:.9; } 100% { transform: translateY(20px); opacity:0; } }
+  @keyframes heroAuroraKB { from { transform: scale(1.04) translateY(0); } to { transform: scale(1.16) translate(-1.5%,-2%); } }
+  @keyframes heroMarkBreathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+  @keyframes accentFlow { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes heroEnter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes playPulse { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+  @keyframes kb { from { transform: scale(1.02) translate(0,0); } to { transform: scale(1.12) translate(1.5%,-1%); } }
+  @keyframes breathe { 0%,100% { transform: scale(.92); opacity: .8; } 50% { transform: scale(1.06); opacity: 1; } }
+  @keyframes heroAura1 {
+    0%, 100% { transform: scale(.9) translate(0, 0); opacity: .5; }
+    50%      { transform: scale(1.16) translate(14px, 18px); opacity: .85; }
+  }
+  @keyframes heroAura2 {
+    0%, 100% { transform: scale(1.08) translate(0, 0); opacity: .8; }
+    50%      { transform: scale(.88) translate(-18px, 14px); opacity: .45; }
+  }
+  @keyframes heroShimmer {
+    0%   { transform: translateX(-40%) rotate(8deg); opacity: 0; }
+    35%  { opacity: .55; }
+    65%  { opacity: .55; }
+    100% { transform: translateX(140%) rotate(8deg); opacity: 0; }
+  }
+  @keyframes heroBigmark {
+    0%, 100% { transform: scale(.86) rotate(-3deg); opacity: .05; }
+    50%      { transform: scale(1.08) rotate(3deg); opacity: .11; }
+  }
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-9px); }
+  }
+
+  /* ---- hero phone mockup: ported app motion (floating glass pills + motes) ---- */
+  .vibe-float { transform: translateY(0); }
+  .vibe-mote { opacity: 0; }
+  .hero-phone-bob { will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-float { animation: floaty 6s ease-in-out infinite; }
+    .vibe-mote { animation: mote linear infinite; }
+    .hero-phone-bob { animation: phoneBob 9s ease-in-out infinite; }
+    .hero-sheet-rise { animation: sheetRise .9s var(--ease-calm) .25s both; }
+  }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  @keyframes mote {
+    0% { opacity: 0; transform: translate(0,0); }
+    12% { opacity: .9; }
+    88% { opacity: .7; }
+    100% { opacity: 0; transform: translate(var(--drift,0), -460px); }
+  }
+  @keyframes phoneBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes sheetRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+  /* ============================================================
+     APP MOTION — ported verbatim from VIBE Prototype.html so the
+     in-page app mockup animates 1:1 with the real prototype.
+     ============================================================ */
+  .vibe-scroll::-webkit-scrollbar { width: 0; }
+  .vibe-scroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .vibe-ringnum { transition: none !important; }
+  .vibe-sky-fade { transition: opacity .7s var(--ease-calm); }
+  .vibe-aurora { transform: rotate(var(--r,0deg)); }
+  .vibe-twinkle { opacity: .45; }
+  .vibe-fall { opacity: 0; will-change: transform, opacity; }
+  .vibe-cloud { will-change: transform; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-navspin { animation: navspin 7s linear infinite; }
+    .vibe-aurora { animation: aurora ease-in-out infinite; }
+    .vibe-twinkle { animation: twinkle ease-in-out infinite; }
+    .vibe-fall { animation: fall linear infinite; }
+    .vibe-cloud { animation-name: cloud; animation-timing-function: linear; animation-iteration-count: infinite; }
+  }
+  @keyframes navspin { to { transform: rotate(360deg); } }
+  @keyframes aurora {
+    0%,100% { transform: rotate(var(--r,0deg)) skewX(var(--sk,0deg)) translateX(-10px) scaleY(1); opacity: var(--o,.6); }
+    50% { transform: rotate(var(--r,0deg)) skewX(calc(var(--sk,0deg) - 7deg)) translateX(22px) scaleY(1.07); opacity: calc(var(--o,.6) * .7); }
+  }
+  @keyframes twinkle { 0%,100% { opacity: .2; transform: scale(.8); } 50% { opacity: .85; transform: scale(1.15); } }
+  @keyframes cloud { from { transform: translateX(-60%); } to { transform: translateX(620%); } }
+
+  /* ---- season atmosphere: drifting mist + wind-gust leaves ---- */
+  .vibe-mist { will-change: transform; }
+  .vibe-gust { opacity: 0; will-change: transform, opacity; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vibe-mist { animation: mist ease-in-out infinite; }
+    .vibe-gust { animation: fallGust ease-in-out infinite; }
+  }
+  @keyframes mist { 0%,100% { transform: translateX(-7%); } 50% { transform: translateX(9%); } }
+  @keyframes fallGust {
+    0%   { opacity: 0; transform: translate(0,-14px) rotate(0deg); }
+    10%  { opacity: var(--o,.85); }
+    34%  { transform: translate(calc(var(--sway,24px) * 1.6), calc(var(--fh,320px) * .30)) rotate(calc(var(--rot,200deg) * .34)); }
+    60%  { transform: translate(calc(var(--sway,24px) * -0.8), calc(var(--fh,320px) * .62)) rotate(calc(var(--rot,200deg) * .68)); }
+    88%  { opacity: var(--o,.85); }
+    100% { opacity: 0; transform: translate(var(--sway,24px), var(--fh,320px)) rotate(var(--rot,200deg)); }
+  }
+  @keyframes fall {
+    0% { opacity: 0; transform: translate(0, -14px) rotate(0deg); }
+    12% { opacity: var(--o, .9); }
+    86% { opacity: var(--o, .9); }
+    100% { opacity: 0; transform: translate(var(--sway, 24px), var(--fh, 320px)) rotate(var(--rot, 200deg)); }
+  }
+
+  @media (max-width: 900px) {
+    header nav { display: none !important; }
+    section { grid-template-columns: 1fr !important; }
+  }
+
+  /* ============================================================
+     LOAD-IN INTRO — calm, instant (plain HTML/CSS so it paints
+     before React/Babel boot). Breathing mark + wordmark, then a
+     soft dissolve to reveal the page.
+     ============================================================ */
+  html.intro-lock, html.intro-lock body { overflow: hidden; }
+  html.intro-lock { background: var(--cream); }
+  #vibe-intro {
+    position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+    background: var(--cream); overflow: hidden;
+    opacity: 1; transition: opacity 1s var(--ease-calm), transform 1.1s var(--ease-calm), filter 1.1s var(--ease-calm);
+  }
+  #vibe-intro.done { opacity: 0; transform: scale(1.04); filter: blur(6px); pointer-events: none; }
+  #vibe-intro .intro-aurora { position: absolute; inset: 0;
+    background:
+      radial-gradient(110% 80% at 18% 2%, #FCFAF6 0%, rgba(252,250,246,0) 58%),
+      radial-gradient(85% 62% at 88% 8%, rgba(192,176,245,.32), transparent 64%),
+      radial-gradient(78% 55% at 70% 98%, rgba(230,183,224,.24), transparent 62%),
+      linear-gradient(180deg, #F9F5EF 0%, #F5F0EA 58%, #EFE9E1 100%); }
+  #vibe-intro .intro-veil { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 36%, rgba(237,232,224,.55) 100%); }
+  #vibe-intro .intro-core { position: relative; display: flex; flex-direction: column; align-items: center; }
+  #vibe-intro .intro-glow { position: absolute; top: 46px; left: 50%; width: 220px; height: 220px;
+    transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(192,176,245,.5), rgba(230,183,224,.22) 46%, transparent 70%); filter: blur(8px); }
+  #vibe-intro .intro-mark { position: relative; width: 92px; height: 92px; display: block;
+    filter: drop-shadow(0 10px 30px rgba(154,161,219,.45)); }
+  #vibe-intro .intro-word { position: relative; margin-top: 22px; font-family: var(--font-mark); font-weight: 200;
+    text-transform: uppercase; font-size: 34px; letter-spacing: .42em; padding-left: .42em; color: var(--ink); }
+  #vibe-intro .intro-tag { position: relative; margin-top: 14px; font-family: var(--font-display); font-style: italic;
+    font-size: 17px; color: var(--brand-violet); }
+  /* base (reduced-motion / no-JS) = fully visible */
+  #vibe-intro .intro-mark, #vibe-intro .intro-word, #vibe-intro .intro-tag { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    #vibe-intro .intro-glow { animation: introGlowIn 1.7s var(--ease-calm) both; }
+    #vibe-intro .intro-mark { transform-origin: center;
+      animation: introMark 2.4s var(--ease-calm) both, heroMarkBreathe 11s var(--ease-calm) 2.4s infinite; }
+    #vibe-intro .intro-word { opacity: 0; animation: introRise 1s var(--ease-calm) .55s both; }
+    #vibe-intro .intro-tag { opacity: 0; animation: introRise 1s var(--ease-calm) .85s both; }
+  }
+  @keyframes introGlowIn { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.7); } 100% { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+  @keyframes introMark {
+    0% { opacity: 0; transform: scale(.78) translateY(6px); }
+    55% { opacity: 1; transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes introRise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ============================================================
+     PAGE SETTLE-IN — once the splash begins to dissolve, the
+     landing page breathes itself into place: a soft fade up from
+     a faint blur, gently overlapping the intro's exit so the two
+     melt into each other rather than cutting. Transition-based, so
+     the RESTING state is fully visible — if timing is ever
+     interrupted the page still ends up shown, never stuck hidden.
+     Base / reduced-motion / no-JS = fully visible.
+     ============================================================ */
+  #root { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    #root { will-change: opacity, transform, filter;
+      transition: opacity 1.5s var(--ease-calm), transform 1.6s var(--ease-calm), filter 1.2s var(--ease-calm); }
+    html.intro-lock #root { opacity: 0; transform: translateY(16px) scale(.992); filter: blur(6px); }
+  }</style>
+</head>
+<body>
+  <div id="vibe-intro" aria-hidden="true">
+    <div class="intro-aurora"></div>
+    <div class="intro-veil"></div>
+    <div class="intro-core">
+      <div class="intro-glow"></div>
+      <img class="intro-mark" src="assets/vibe-mark.png" alt="VIBE">
+      <div class="intro-word">VIBE</div>
+      <div class="intro-tag">pust inn. pust ut.</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var intro = document.getElementById('vibe-intro');
+      var root = document.documentElement;
+      if (!intro) { root.classList.remove('intro-lock'); return; }
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hold = reduce ? 550 : 2550;
+      var done = false;
+      function finish() {
+        if (done) return; done = true;
+        intro.classList.add('done');
+        root.classList.remove('intro-lock');
+        root.classList.add('page-reveal');
+        setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); }, 1100);
+      }
+      var t = setTimeout(finish, hold);
+      intro.addEventListener('click', function () { clearTimeout(t); finish(); });
+    })();
+  </script>
+
+  <div class="page-breath" aria-hidden="true">
+    <span class="pb pb-teal"></span>
+    <span class="pb pb-blue"></span>
+    <span class="pb pb-warm"></span>
+  </div>
+  <div id="root"></div>
+
+  <script type="text/babel" src="ui_kits/app/i18n.jsx"></script>
+  <script type="text/babel" src="web/landing-data.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/shared.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/atmosphere.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/carousel.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/screens.jsx"></script>
+  <script type="text/babel" src="web/landing-breath.jsx"></script>
+  <script type="text/babel" src="web/landing-phone.jsx"></script>
+  <script type="text/babel" src="web/landing-hero-phone.jsx"></script>
+  <script type="text/babel" src="web/landing-sections.jsx"></script>
+  <script type="text/babel" src="web/landing-mobile.jsx"></script>
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('root')).render(<MobileSite />);
+    setTimeout(() => window.lucide && window.lucide.createIcons(), 300);
+    setTimeout(() => window.initScrollReveal && window.initScrollReveal(), 400);
+  </script>
+</body>
+</html>

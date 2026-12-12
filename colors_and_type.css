@@ -1,0 +1,281 @@
+/* ============================================================
+   VIBE — Colors & Type Foundations
+   A calm Norwegian mindfulness app. Warm cream canvas,
+   deep indigo ink, and a periwinkle→lavender→blush gradient
+   drawn from the four-petal logo mark.
+   ============================================================ */
+
+/* ---- Fonts — VIBE's official typography system (Brand_Guidelines.pdf) ----
+   Primary  : Montserrat  — the brand's primary typeface. Thin geometric sans,
+              ExtraLight/Light for the VIBE wordmark + every emotional headline,
+              set lowercase, wide-tracked. Airy, premium, calm.
+   Hierarchy: Poppins     — Light/Regular/Medium/Bold for Header · Subtitle · Body ·
+              Title. All interface + body copy.
+   Both downloadable on Google Fonts, exactly as specified in the brand guidelines. */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* ---------- CANVAS & SURFACES ----------
+     Values taken from the real repo (src/constants/colors.ts):
+     light theme background #F5F0EA (cream), dark theme #0C1020. */
+  --cream:        #F5F0EA;   /* primary app/page background — warm, relaxing (repo lightTheme) */
+  --cream-deep:   #EDE8E0;   /* recessed panels / elevated (repo backgroundElevated) */
+  --cream-hi:     #FBF8F2;   /* raised tint */
+  --surface:      #FFFFFF;   /* cards, sheets */
+  --surface-soft: #FBF8F2;   /* subtle card on cream */
+  --night:        #0C1020;   /* dark / immersive screens (repo dark background) */
+  --night-2:      #111830;   /* dark elevated (repo backgroundElevated dark) */
+
+  /* ---------- INK / TEXT (repo neutrals) ---------- */
+  --ink:        #3B3C51;   /* primary text — official brand slate (#3b3c51) */
+  --ink-2:      #5B5C70;   /* secondary text — softened slate */
+  --ink-3:      #8B8AA0;   /* tertiary / captions / meta — muted lavender-grey */
+  --ink-on-dark:#EDEAF4;   /* text on night surfaces */
+  --ink-on-grad:#3B3C51;   /* text on pastel brand fills — slate reads on the light gradient */
+  --hairline:   #E5E0E3;   /* borders on cream — official pink-grey #e5e0e3 */
+  --hairline-2: #EFEAEF;   /* faint dividers */
+
+  /* ---------- BRAND GRADIENT (the four-petal logo) ----------
+     The official identity gradient — periwinkle → lavender → blush — lifted
+     straight from the delivered logo + Brand_Guidelines.pdf primary palette. */
+  --brand-periwinkle: #9AA1DB;  /* official #9aa1db — first petal stop */
+  --brand-indigo:     #A8A4E3;  /* official #a8a4e3 — soft indigo */
+  --brand-lavender:   #C0B0F5;  /* official #c0b0f5 — core lavender */
+  --brand-lilac:      #D9C4ED;  /* official #d9c4ed */
+  --brand-blush:      #E6B7E0;  /* official #e6b7e0 — last petal stop */
+  --brand-mist:       #E5E0E3;  /* official #e5e0e3 — pink-grey neutral */
+  --brand-primary: #6F69BE;  /* readable lavender-violet accent on cream (links, icons, active) */
+  --on-brand:      #3B3C51;  /* slate text/icon on pastel brand fills */
+  /* legacy aliases — older files reference these names for the gradient stops/accent */
+  --brand-teal:    #9AA1DB;
+  --brand-blue:    #C0B0F5;
+  --brand-teal-deep:#6F69BE;
+  --brand-violet:  #6F69BE;
+  --grad-brand:      linear-gradient(120deg, #9AA1DB 0%, #C0B0F5 52%, #E6B7E0 100%); /* @kind color */
+  --grad-brand-soft: linear-gradient(120deg, #E6E7F6 0%, #ECE6FA 52%, #F7E8F4 100%); /* @kind color */
+  --grad-night:      linear-gradient(165deg, #1A1B33 0%, #0F1024 62%, #0A0A18 100%); /* @kind color */
+
+  /* ---------- CATEGORY GRADIENTS (verbatim from repo categoryGradients) ---------- */
+  --grad-meditation:  linear-gradient(135deg, #9AA1DB, #C0B0F5); /* @kind color */
+  --grad-sleep:       linear-gradient(135deg, #A8A4E3, #3B3C51); /* @kind color */
+  --grad-yoga:        linear-gradient(135deg, #C0B0F5, #8E94D6); /* @kind color */
+  --grad-breathwork:  linear-gradient(135deg, #D9C4ED, #9AA1DB); /* @kind color */
+  --grad-relief:      linear-gradient(135deg, #C0B0F5, #E6B7E0); /* @kind color */
+  --grad-soundscapes: linear-gradient(135deg, #E6B7E0, #A8A4E3); /* @kind color */
+
+  /* ---------- CATEGORY ACCENTS (cool, on cream) ---------- */
+  --c-presence:  #6E73C0;  /* Meditasjon — periwinkle   */
+  --c-breath:    #8167C2;  /* Pusteøvelser — violet     */
+  --c-rest:      #5B57A6;  /* Søvn — deep indigo        */
+  --c-move:      #7A6BC2;  /* Lindring / gåtur — lilac  */
+  --c-sound:     #9B6BBE;  /* Lydlandskap — orchid      */
+  --c-guide:     #6F69BE;  /* AI Veiviser — primary     */
+  /* matching soft tint backgrounds for icon badges */
+  --c-presence-bg: #E7E8F6;
+  --c-breath-bg:   #ECE6F8;
+  --c-rest-bg:     #E6E5F2;
+  --c-move-bg:     #EAE6F7;
+  --c-sound-bg:    #F2E6F2;
+  --c-guide-bg:    #E9E7F7;
+
+  /* ---------- ENERGY / METRIC RINGS (the brand ring family) ---------- */
+  --ring-fokus:  #6E73C0;  /* periwinkle */
+  --ring-ro:     #C49AD0;  /* orchid */
+  --ring-energi: #9AA1DB;  /* soft periwinkle */
+  --ring-track:  #E6E2D6;  /* unfilled track on cream */
+
+  /* ---------- SEMANTIC ---------- */
+  --positive:  #2E9E8F;   /* calm teal-green */
+  --caution:   #D89A4E;   /* warm amber (functional contrast) */
+  --alert:     #C75D6B;   /* muted rose */
+  --info:      #6F69BE;
+
+  /* ---------- RADII (repo borderRadius) ---------- */
+  --r-xs: 8px;      /* repo sm */
+  --r-sm: 12px;     /* repo md */
+  --r-md: 16px;     /* repo lg — default card */
+  --r-lg: 24px;     /* repo xl — large card / image */
+  --r-xl: 28px;     /* hero panels / sheets */
+  --r-pill: 9999px; /* repo full */
+
+  /* ---------- SHADOWS (soft, diffuse, cool) ---------- */
+  --sh-xs:  0 1px 2px rgba(20,28,52,0.04);
+  --sh-sm:  0 2px 10px rgba(24,40,72,0.06);
+  --sh-md:  0 8px 26px rgba(24,40,72,0.08);
+  --sh-lg:  0 18px 48px rgba(16,28,60,0.12);
+  --sh-glow:0 12px 38px rgba(154,161,219,0.42);  /* lavender glow under brand CTAs */
+
+  /* ---------- PHOTO BANNER SCRIM (theme-aware; dark mode overrides below) ---------- */
+  --banner-tint-1: rgba(245,243,238,0.82);
+  --banner-tint-2: rgba(245,243,238,0.32);
+  --banner-text-sh: rgba(245,243,238,0.7);
+
+  /* gold for the active billing-toggle thumb — flips dark in night mode (light thumb) */
+  --gold-toggle: #F3D9A4;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --s-12: 48px; --s-16: 64px; --s-20: 80px; --s-24: 96px;
+
+  /* ---------- TYPE FAMILIES ---------- */
+  --font-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;  /* airy light headlines + wordmark */
+  --font-ui:      'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* body & UI */
+  --font-mark:    'Montserrat', 'Helvetica Neue', Arial, sans-serif; /* logotype / wide-tracked labels */
+
+  /* ---------- MOTION ---------- */
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --ease-soft: cubic-bezier(0.4, 0.0, 0.2, 1); /* @kind other */
+  --dur-fast: 180ms; /* @kind other */
+  --dur:      320ms; /* @kind other */
+  --dur-slow: 560ms; /* @kind other */
+}
+
+/* ============================================================
+   SEMANTIC TYPE SCALE
+   Headlines are Montserrat (light, lowercase, calm). UI/body is Poppins.
+   ============================================================ */
+.vibe-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.vibe-h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.vibe-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.vibe-h3 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.vibe-title {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.vibe-body {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.vibe-small {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.vibe-meta {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+/* Eyebrow / section label — uppercase, tracked, tiny */
+.vibe-eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+/* Logotype */
+.vibe-wordmark {
+  font-family: var(--font-mark);
+  font-weight: 200;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+/* Accent word inside a serif headline */
+.vibe-accent { color: var(--brand-violet); }
+/* Soft emotional accent — italic serif (e.g. "klar for å finne din flyt.") */
+.vibe-display-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.005em;
+  color: var(--brand-violet);
+}
+
+/* ============================================================
+   SMOOTH SCROLL + SCROLL-REVEAL
+   In-page anchors glide; sections & cards fade up as they
+   enter the viewport. Both gated on reduced-motion so the
+   page stays fully usable (and instantly visible) without it.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+/* keep anchored sections clear of the sticky header */
+section[id], footer { scroll-margin-top: 104px; }
+@media (max-width: 900px) { section[id], footer { scroll-margin-top: 84px; } }
+
+/* hidden pre-reveal state — only applied by JS under no-preference,
+   so default (no-JS / reduced-motion) content is always visible */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.85s var(--ease-calm),
+    transform 0.85s var(--ease-calm) !important;
+  transition-delay: var(--rd, 0s) !important;
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   HERO BREATH — "pust inn. / pust ut." becomes a breathing
+   guide. One 12s cycle = 4s inn · 2s hold · 4s ut · 2s hvil.
+   The active line gently brightens + expands; the resting line
+   softens — so the eye (and breath) follows the rhythm.
+   Base state (reduced-motion / no-JS) = both lines fully visible.
+   ============================================================ */
+.hero-breath { display: inline-block; transform-origin: left center; will-change: transform, opacity; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-breath-in  { animation: heroBreathIn  12s var(--ease-calm) infinite; }
+  .hero-breath-out { animation: heroBreathOut 12s var(--ease-calm) infinite; }
+}
+@keyframes heroBreathIn {
+  0%   { opacity: .36; transform: scale(.985); }
+  33%  { opacity: 1;   transform: scale(1.045); }  /* inhale → full */
+  50%  { opacity: 1;   transform: scale(1.045); }  /* hold */
+  83%  { opacity: .36; transform: scale(.985); }   /* recede during exhale */
+  100% { opacity: .36; transform: scale(.985); }   /* rest */
+}
+@keyframes heroBreathOut {
+  0%   { opacity: .36; transform: scale(.985); }
+  33%  { opacity: .36; transform: scale(.985); }   /* quiet during inhale + hold */
+  50%  { opacity: 1;   transform: scale(1.045); }  /* exhale begins → lead */
+  83%  { opacity: 1;   transform: scale(.99); }    /* gently releases */
+  100% { opacity: .36; transform: scale(.985); }   /* rest */
+}

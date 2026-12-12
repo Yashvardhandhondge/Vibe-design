@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIBE — Hjem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#0c1220;
+    --bg-2:#141b2e;
+    --aurora-mint:#7fd8c4;
+    --aurora-lav:#9a8fd9;
+    --aurora-rose:#d99aa8;
+    --ink:#f3f1ea;
+    --ink-dim:#b9bccb;
+    --ink-faint:#7d8196;
+    --glass:rgba(255,255,255,0.045);
+    --glass-border:rgba(255,255,255,0.09);
+    --gold:#cbb995;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#05070c;
+    font-family:'Jost',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px 16px;
+    min-height:100vh;
+  }
+  .frame{
+    width:390px;
+    max-width:100%;
+    min-height:844px;
+    border-radius:44px;
+    overflow:hidden;
+    position:relative;
+    background:
+      radial-gradient(120% 55% at 15% -5%, rgba(127,216,196,0.20), transparent 60%),
+      radial-gradient(100% 45% at 90% 8%, rgba(154,143,217,0.22), transparent 55%),
+      radial-gradient(90% 40% at 50% 100%, rgba(217,154,168,0.10), transparent 60%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, #0a0e18 100%);
+    box-shadow: 0 40px 90px rgba(0,0,0,0.55);
+    color:var(--ink);
+  }
+
+  /* ---- status/header ---- */
+  .statusbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 26px 0 26px;
+    font-size:13px; color:var(--ink-dim); letter-spacing:0.02em;
+  }
+
+  .mark{
+    display:flex; flex-direction:column; align-items:center;
+    padding:26px 0 6px 0;
+  }
+  .mark svg{ width:46px; height:46px; opacity:0.92; }
+  .mark .wordmark{
+    font-family:'Jost',sans-serif;
+    font-weight:500;
+    font-size:12px;
+    letter-spacing:0.32em;
+    color:var(--ink-faint);
+    margin-top:8px;
+  }
+
+  .greeting{
+    text-align:center;
+    padding:14px 30px 0 30px;
+  }
+  .greeting h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:29px;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:0.01em;
+  }
+  .greeting .date-pill{
+    display:inline-block;
+    margin-top:12px;
+    padding:6px 18px;
+    border:1px solid var(--glass-border);
+    border-radius:100px;
+    font-size:11px;
+    letter-spacing:0.18em;
+    color:var(--ink-dim);
+    background:var(--glass);
+  }
+  .greeting .practice-line{
+    margin:14px 0 0 0;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--ink-dim);
+  }
+
+  /* ---- sesongfokus (energisenter) banner ---- */
+  .season-banner{
+    margin:26px 24px 0 24px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px 20px;
+    border-radius:20px;
+    background:
+      radial-gradient(120% 140% at 0% 100%, rgba(154,143,217,0.24), transparent 60%),
+      radial-gradient(90% 90% at 100% 0%, rgba(127,216,196,0.12), transparent 60%),
+      var(--glass);
+    border:1px solid rgba(154,143,217,0.28);
+  }
+  .season-icon{
+    flex:0 0 auto;
+    width:48px; height:48px;
+    border-radius:50%;
+    background:rgba(154,143,217,0.14);
+    border:1px solid rgba(154,143,217,0.32);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .season-icon svg{ width:24px; height:24px; }
+  .season-text .eyebrow{
+    font-family:'Jost'; font-weight:500; font-size:10px;
+    letter-spacing:0.24em; color:#b3a8e8;
+  }
+  .season-text h3{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500; font-size:22px; margin:4px 0 5px 0; color:var(--ink);
+  }
+  .season-text p{
+    margin:0; font-size:11.5px; line-height:1.55; color:var(--ink-faint);
+  }
+
+  /* ---- state rings (Fokus / Ro / Energi) ---- */
+  .states{
+    display:flex;
+    justify-content:space-between;
+    padding:30px 30px 4px 30px;
+    gap:10px;
+  }
+  .state{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .ring{
+    position:relative;
+    width:64px; height:64px;
+  }
+  .ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .ring .track{ fill:none; stroke:rgba(255,255,255,0.08); stroke-width:4; }
+  .ring .fill{ fill:none; stroke-width:4; stroke-linecap:round; }
+  .ring .pct{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Jost'; font-size:13px; font-weight:500; color:var(--ink);
+  }
+  .state .label{
+    font-family:'Cormorant Garamond', serif;
+    font-size:15px;
+    letter-spacing:0.03em;
+    color:var(--ink-dim);
+  }
+
+  .ring-caption{
+    text-align:center;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    color:var(--ink-faint);
+    margin:10px 30px 0 30px;
+  }
+
+  /* ---- filter block (need + time) ---- */
+  .filter-block{
+    margin:30px 24px 0 24px;
+  }
+  .filter-heading{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--ink);
+    text-align:center;
+    margin:0 0 12px 0;
+  }
+  .filter-block .filter-heading.second{
+    margin-top:22px;
+  }
+  .pill-row{
+    display:flex;
+    gap:9px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .filter-pill{
+    padding:9px 18px;
+    border-radius:100px;
+    border:1px solid var(--glass-border);
+    background:var(--glass);
+    font-size:12.5px;
+    color:var(--ink-dim);
+    letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .filter-pill.active{
+    background:linear-gradient(135deg, var(--aurora-mint), var(--aurora-lav));
+    color:#0c1220;
+    font-weight:600;
+    border-color:transparent;
+  }
+  .filter-cta{
+    margin:22px auto 0 auto;
+    max-width:260px;
+    padding:13px 0;
+    border-radius:100px;
+    text-align:center;
+    background:linear-gradient(135deg, var(--aurora-mint), var(--aurora-lav));
+    color:#0c1220;
+    font-family:'Jost'; font-weight:600; font-size:13px;
+    letter-spacing:0.03em;
+  }
+
+  .session-row{
+    margin:22px 24px 0 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 10px 15px 22px;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:20px;
+    backdrop-filter: blur(6px);
+  }
+  .session-row .txt{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    color:var(--ink);
+  }
+  .session-row .sub{
+    font-size:10.5px;
+    color:var(--ink-faint);
+    letter-spacing:0.06em;
+    margin-top:2px;
+  }
+  .session-row .start-btn{
+    display:flex; align-items:center; gap:6px;
+    padding:9px 16px;
+    border-radius:100px;
+    background:linear-gradient(135deg, var(--aurora-mint), var(--aurora-lav));
+    color:#0c1220;
+    font-family:'Jost'; font-weight:600; font-size:12.5px;
+    letter-spacing:0.05em;
+    white-space:nowrap;
+  }
+
+  /* ---- filter chips (state + duration) ---- */
+  .utvalg-header{
+    margin:34px 30px 14px 30px;
+  }
+  .utvalg-header .eyebrow{
+    font-family:'Jost'; font-weight:500; font-size:10.5px;
+    letter-spacing:0.28em; color:var(--ink-faint);
+  }
+  .utvalg-header .title-row{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:6px;
+  }
+  .utvalg-header h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500; font-size:26px; margin:0; color:var(--ink);
+  }
+  .utvalg-header .kurert-pill{
+    display:flex; align-items:center; gap:6px;
+    padding:7px 14px;
+    border:1px solid var(--glass-border);
+    border-radius:100px;
+    background:var(--glass);
+    font-size:10.5px; color:var(--ink-dim); letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .utvalg-header p{
+    margin:10px 0 0 0;
+    font-size:12.5px; line-height:1.6; color:var(--ink-faint);
+  }
+
+  .utvalg-scroll{
+    display:flex;
+    gap:12px;
+    padding:0 30px 6px 30px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+  .utvalg-scroll::-webkit-scrollbar{ display:none; }
+
+  .utvalg-card{
+    position:relative;
+    flex:0 0 248px;
+    height:330px;
+    border-radius:24px;
+    scroll-snap-align:start;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.12);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:16px;
+  }
+  .utvalg-card.morgen{ background:
+      radial-gradient(90% 70% at 25% 15%, rgba(203,185,149,0.42), transparent 60%),
+      radial-gradient(100% 80% at 80% 90%, rgba(127,216,196,0.28), transparent 65%),
+      linear-gradient(160deg, #1c2233, #0d1220); }
+  .utvalg-card.dag{ background:
+      radial-gradient(90% 70% at 75% 10%, rgba(127,216,196,0.34), transparent 60%),
+      radial-gradient(100% 80% at 15% 90%, rgba(154,143,217,0.24), transparent 65%),
+      linear-gradient(160deg, #162330, #0d1220); }
+  .utvalg-card.ettermiddag{ background:
+      radial-gradient(90% 70% at 20% 20%, rgba(217,154,168,0.30), transparent 60%),
+      radial-gradient(100% 80% at 85% 85%, rgba(154,143,217,0.26), transparent 65%),
+      linear-gradient(160deg, #1e1d2c, #0d1220); }
+  .utvalg-card.kveld{ background:
+      radial-gradient(90% 70% at 70% 15%, rgba(154,143,217,0.36), transparent 60%),
+      radial-gradient(100% 80% at 20% 90%, rgba(217,154,168,0.16), transparent 65%),
+      linear-gradient(160deg, #12162a, #070912); }
+
+  .utvalg-top{
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .utvalg-tag{
+    display:flex; align-items:center; gap:6px;
+    padding:6px 12px 6px 6px;
+    border-radius:100px;
+    background:rgba(10,14,24,0.55);
+    border:1px solid rgba(255,255,255,0.16);
+    backdrop-filter:blur(4px);
+  }
+  .utvalg-tag .dot{
+    width:22px; height:22px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.14);
+  }
+  .utvalg-tag .dot svg{ width:12px; height:12px; }
+  .utvalg-tag span{ font-size:11.5px; color:var(--ink); }
+  .utvalg-time{
+    display:flex; align-items:center; gap:5px;
+    padding:6px 11px;
+    border-radius:100px;
+    background:rgba(10,14,24,0.55);
+    border:1px solid rgba(255,255,255,0.16);
+    font-size:11px; color:var(--ink);
+  }
+  .utvalg-time svg{ width:11px; height:11px; opacity:0.8; }
+
+  .utvalg-play{
+    align-self:center;
+    width:46px; height:46px; border-radius:50%;
+    border:1.5px solid rgba(255,255,255,0.65);
+    background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .utvalg-play svg{ width:16px; height:16px; }
+
+  .utvalg-bottom .utvalg-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px; color:var(--ink); margin:0 0 4px 0; line-height:1.25;
+  }
+  .utvalg-bottom .utvalg-credit{
+    font-size:10.5px; color:var(--ink-faint); margin:0 0 12px 0;
+  }
+  .utvalg-bottom .utvalg-row{
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .utvalg-cta{
+    padding:8px 14px;
+    border-radius:100px;
+    background:var(--ink);
+    color:#0c1220;
+    font-size:11px; font-weight:600;
+    display:flex; align-items:center; gap:5px;
+  }
+  .utvalg-mute{
+    width:28px; height:28px; border-radius:50%;
+    border:1px solid rgba(255,255,255,0.3);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .utvalg-mute svg{ width:12px; height:12px; }
+
+  /* ---- section label ---- */
+  .section-label{
+    margin:32px 30px 14px 30px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    color:var(--ink);
+  }
+
+  /* ---- practice categories grid ---- */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:0 24px;
+  }
+  .cat-card{
+    position:relative;
+    padding:20px 18px 46px 18px;
+    border-radius:18px;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    min-height:106px;
+    overflow:hidden;
+  }
+  .cat-card::before{
+    content:"";
+    position:absolute; inset:0;
+    opacity:0.5;
+  }
+  .cat-card.tilstedevaerelse::before{ background:radial-gradient(120% 100% at 100% 0%, rgba(127,216,196,0.18), transparent 60%); }
+  .cat-card.sovn::before{ background:radial-gradient(120% 100% at 100% 0%, rgba(154,143,217,0.20), transparent 60%); }
+  .cat-card.bevegelse::before{ background:radial-gradient(120% 100% at 100% 0%, rgba(217,154,168,0.16), transparent 60%); }
+  .cat-card.lyd::before{ background:radial-gradient(120% 100% at 100% 0%, rgba(203,185,149,0.18), transparent 60%); }
+
+  .cat-card .title{
+    position:relative;
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    color:var(--ink);
+    margin:0 0 6px 0;
+  }
+  .cat-card .desc{
+    position:relative;
+    font-size:11.5px;
+    color:var(--ink-faint);
+    line-height:1.5;
+  }
+
+  /* ---- bottom nav ---- */
+  .bottom-nav{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:16px 10px 26px 10px;
+    background:linear-gradient(180deg, rgba(10,14,24,0) 0%, rgba(10,14,24,0.85) 30%, #0a0e18 100%);
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .nav-item{
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    font-size:10px;
+    color:var(--ink-faint);
+    letter-spacing:0.02em;
+  }
+  .nav-item.active{ color:var(--ink); }
+  .nav-item svg{ width:19px; height:19px; }
+  .nav-item.active svg{ stroke:var(--aurora-mint); }
+
+  .spacer{ height:110px; }
+</style>
+</head>
+<body>
+
+<div class="frame">
+
+  <div class="statusbar">
+    <span>9:41</span>
+    <span>◦ ◦ ◦</span>
+  </div>
+
+  <div class="mark">
+    <svg viewBox="0 0 100 100" fill="none">
+      <ellipse cx="50" cy="50" rx="42" ry="14" stroke="url(#g1)" stroke-width="1.6" transform="rotate(45 50 50)"/>
+      <ellipse cx="50" cy="50" rx="42" ry="14" stroke="url(#g2)" stroke-width="1.6" transform="rotate(-45 50 50)"/>
+      <circle cx="50" cy="50" r="9" stroke="#f3f1ea" stroke-width="1.6"/>
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="100" y2="100">
+          <stop offset="0%" stop-color="#7fd8c4"/>
+          <stop offset="100%" stop-color="#9a8fd9"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="100" y1="0" x2="0" y2="100">
+          <stop offset="0%" stop-color="#d99aa8"/>
+          <stop offset="100%" stop-color="#9a8fd9"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="wordmark">VIBE</div>
+  </div>
+
+  <div class="greeting">
+    <h1>God morgen, Malin</h1>
+    <div class="date-pill">17. SEPTEMBER</div>
+    <p class="practice-line">10 minutter igjen av din daglige praksis</p>
+  </div>
+
+  <div class="season-banner">
+    <div class="season-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#b3a8e8" stroke-width="1.5">
+        <path d="M2 12c3.5-5 8-7.5 10-7.5S18.5 7 22 12c-3.5 5-8 7.5-10 7.5S5.5 17 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </div>
+    <div class="season-text">
+      <div class="eyebrow">SESONGFOKUS</div>
+      <h3>Pineal gland</h3>
+      <p>Se, observere og møte det indre øyet. Denne perioden retter vi blikket innover.</p>
+    </div>
+  </div>
+
+  <div class="states">
+    <div class="state">
+      <div class="ring">
+        <svg viewBox="0 0 64 64">
+          <circle class="track" cx="32" cy="32" r="27"/>
+          <circle class="fill" cx="32" cy="32" r="27" stroke="#7fd8c4"
+            stroke-dasharray="169.6" stroke-dashoffset="144.2"/>
+        </svg>
+        <div class="pct">15%</div>
+      </div>
+      <div class="label">Fokus</div>
+    </div>
+    <div class="state">
+      <div class="ring">
+        <svg viewBox="0 0 64 64">
+          <circle class="track" cx="32" cy="32" r="27"/>
+          <circle class="fill" cx="32" cy="32" r="27" stroke="#9a8fd9"
+            stroke-dasharray="169.6" stroke-dashoffset="42.4"/>
+        </svg>
+        <div class="pct">75%</div>
+      </div>
+      <div class="label">Ro</div>
+    </div>
+    <div class="state">
+      <div class="ring">
+        <svg viewBox="0 0 64 64">
+          <circle class="track" cx="32" cy="32" r="27"/>
+          <circle class="fill" cx="32" cy="32" r="27" stroke="#d99aa8"
+            stroke-dasharray="169.6" stroke-dashoffset="152.6"/>
+        </svg>
+        <div class="pct">10%</div>
+      </div>
+      <div class="label">Energi</div>
+    </div>
+  </div>
+
+  <p class="ring-caption">Din fordeling denne uken</p>
+
+  <div class="filter-block">
+    <p class="filter-heading">Hva trenger du akkurat nå?</p>
+    <div class="pill-row">
+      <div class="filter-pill active">Ro</div>
+      <div class="filter-pill">Fokus</div>
+      <div class="filter-pill">Energi</div>
+    </div>
+
+    <p class="filter-heading second">Hvor mye tid har du?</p>
+    <div class="pill-row">
+      <div class="filter-pill">1–3 min</div>
+      <div class="filter-pill active">3–6 min</div>
+      <div class="filter-pill">6–10 min</div>
+      <div class="filter-pill">10+ min</div>
+    </div>
+
+    <div class="filter-cta">Vis meg øvelser →</div>
+
+    <div class="session-row">
+      <div>
+        <div class="txt">Grunnleggende</div>
+        <div class="sub">2–5 MIN · STARTPUNKT</div>
+      </div>
+      <div class="start-btn">Start →</div>
+    </div>
+  </div>
+
+  <div class="utvalg-header">
+    <div class="eyebrow">INNBLIKK</div>
+    <div class="title-row">
+      <h2>Dagens utvalg</h2>
+      <div class="kurert-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7fd8c4" stroke-width="1.8"><path d="M6 3c8 0 12 4 12 12-8 0-12-4-12-12z"/><path d="M6 21c4-6 8-9 12-12"/></svg>
+        kuratert · tilpasset dagen
+      </div>
+    </div>
+    <p>Korte videoer fra veilederne, tilpasset tiden på døgnet. Bla i ditt eget tempo — trykk for lyd.</p>
+  </div>
+
+  <div class="utvalg-scroll">
+
+    <div class="utvalg-card morgen">
+      <div class="utvalg-top">
+        <div class="utvalg-tag">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#cbb995" stroke-width="1.8"><path d="M4 12h16M4 8h10M4 16h13"/></svg></div>
+          <span>fokus</span>
+        </div>
+        <div class="utvalg-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          0:34
+        </div>
+      </div>
+      <div class="utvalg-play"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M8 5v14l11-7L8 5z"/></svg></div>
+      <div class="utvalg-bottom">
+        <p class="utvalg-title">Pust deg våken</p>
+        <p class="utvalg-credit">Ellen Wikenius · fra økten «Pust og fokus»</p>
+        <div class="utvalg-row">
+          <div class="utvalg-cta">Se hele økten →</div>
+          <div class="utvalg-mute"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17 8l4 8M21 8l-4 8"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="utvalg-card dag">
+      <div class="utvalg-top">
+        <div class="utvalg-tag">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#7fd8c4" stroke-width="1.8"><path d="M4 12h16M4 8h10M4 16h13"/></svg></div>
+          <span>fokus</span>
+        </div>
+        <div class="utvalg-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          0:41
+        </div>
+      </div>
+      <div class="utvalg-play"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M8 5v14l11-7L8 5z"/></svg></div>
+      <div class="utvalg-bottom">
+        <p class="utvalg-title">Dyp hvile for mer fokus</p>
+        <p class="utvalg-credit">Adela Sanchez · fra økten «Naturlig fokus»</p>
+        <div class="utvalg-row">
+          <div class="utvalg-cta">Se hele økten →</div>
+          <div class="utvalg-mute"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17 8l4 8M21 8l-4 8"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="utvalg-card ettermiddag">
+      <div class="utvalg-top">
+        <div class="utvalg-tag">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#9a8fd9" stroke-width="1.8"><path d="M3 12c3-4 6-4 9 0s6 4 9 0"/></svg></div>
+          <span>ro</span>
+        </div>
+        <div class="utvalg-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          0:39
+        </div>
+      </div>
+      <div class="utvalg-play"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M8 5v14l11-7L8 5z"/></svg></div>
+      <div class="utvalg-bottom">
+        <p class="utvalg-title">Mykne kroppen etter dagen</p>
+        <p class="utvalg-credit">Anette Meiltoft · fra økten «Kroppsskanning i ro»</p>
+        <div class="utvalg-row">
+          <div class="utvalg-cta">Se hele økten →</div>
+          <div class="utvalg-mute"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17 8l4 8M21 8l-4 8"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="utvalg-card kveld">
+      <div class="utvalg-top">
+        <div class="utvalg-tag">
+          <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="#9a8fd9" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div>
+          <span>søvn</span>
+        </div>
+        <div class="utvalg-time">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          0:52
+        </div>
+      </div>
+      <div class="utvalg-play"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M8 5v14l11-7L8 5z"/></svg></div>
+      <div class="utvalg-bottom">
+        <p class="utvalg-title">Kveldshypnose for dyp søvn</p>
+        <p class="utvalg-credit">Stian Sandåker · fra økten «Inn i søvnen»</p>
+        <div class="utvalg-row">
+          <div class="utvalg-cta">Se hele økten →</div>
+          <div class="utvalg-mute"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17 8l4 8M21 8l-4 8"/></svg></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="section-label">Prøv disse enkle øvelsene</p>
+
+  <div class="grid">
+    <div class="cat-card tilstedevaerelse">
+      <div class="title">Tilstedeværelse</div>
+      <div class="desc">Pust · Meditasjon</div>
+    </div>
+    <div class="cat-card sovn">
+      <div class="title">Søvn</div>
+      <div class="desc">Dyp hvile · Hypnose</div>
+    </div>
+    <div class="cat-card bevegelse">
+      <div class="title">Bevegelse</div>
+      <div class="desc">Flyt · Stretching</div>
+    </div>
+    <div class="cat-card lyd">
+      <div class="title">Lyd</div>
+      <div class="desc">Mantra · Frekvenser</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9h5v-6h2v6h5v-9"/></svg>
+      Hjem
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      Utforsk
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+      Event
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5M4 19h16M8 15v4M12 11v8M16 7v12"/></svg>
+      Fremgang
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Profil
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+:root{
+    --ease-breath:cubic-bezier(0.42,0,0.58,1); /* @kind other */
+    --ease-rise:cubic-bezier(0.22,0.61,0.36,1); /* @kind other */
+    --dur-micro:180ms; /* @kind other */
+    --dur-soft:420ms; /* @kind other */
+    --dur-scene:800ms; /* @kind other */
+    --dur-ambient:10s; /* @kind other */
+    --accent:#6F69BE;--accent-soft:rgba(154,161,219,.18);--accent-bd:rgba(111,105,190,.34);--pill-on:rgba(154,161,219,.2);--pill-on-bd:rgba(111,105,190,.5)}
+  :root,html[data-stemning]{--puck-ink:color-mix(in srgb, var(--accent) 55%, #6F69BE)}
+  html,body{margin:0}
+  html{background:var(--cream);transition:background .6s var(--ease-calm);scroll-padding-top:86px;scroll-behavior:auto}
+  section{scroll-margin-top:86px}
+  /* ---- scroll-ytelse: hopp over arbeid for seksjoner utenfor skjermen ---- */
+  /* ---- scroll-ytelse: ALT prerendres ved last (én engangskost) — content-visibility:auto ga render-burst + scrollhøyde-hopp ved hver seksjonsgrense ---- */
+  .tur-layer[data-off] *{animation-play-state:paused !important}
+  .pz *,.pz{animation-play-state:paused !important}
+  /* GPU: hver telefon-mockup blir sin egen backdrop-rot (filter) + eget komposittlag (translateZ).
+     Glasspillene INNI telefonene slutter da å re-blurre siden bak for hver scrollframe —
+     de sampler kun telefonens eget innhold, som er statisk relativt til pillene. Null visuell endring (telefonene er opake). */
+  .hero-phone,.st-phone,.tur-phone,.kurs-phone{filter:brightness(1);transform:translateZ(0)}
+  /* himmelens pust fryses mens brukeren faktisk scroller — klassen settes på .sky alene (6 noder å invalidere, ikke 5000) */
+  /* INGEN klasse-toggling under scroll — pause/gjenoppta var selv kilden til hakk + synlig frys.
+     I stedet: himmelen er sitt eget isolerte, GPU-komposittede lag som aldri repaintes av scroll. */
+  .sky{contain:layout paint;overflow:hidden}
+  /* IKKE will-change per partikkel — ett GPU-lag per blad × retina ga lag-eksplosjon */
+  /* RETINA-FIKSEN: hver frosted-glass-flate som scroller over den faste (og pustende) himmelen
+     må re-blurre bakgrunnen sin på NYTT for hver eneste scrollframe — på en 2500px retina-skjerm
+     er det titalls megapiksler blur per frame. Ekte blur beholdes kun der den er billig:
+     faste elementer (header, språkpille, meny — én flate hver) og inni telefonene (isolert av filter-roten,
+     samples kun mot telefonens eget statiske innhold). Alt annet beholder fill/kant/skygge — uønsket blur av.
+     Over de myke gradientene er forskjellen knapt synlig; scrollkostnaden faller dramatisk. */
+  body [style*="backdrop-filter"]:not(.v2h):not(.v2h *):not(.v2-lang):not(.v2-lang *):not(.hero-phone *):not(.st-phone *):not(.tur-phone *):not(.kurs-phone *){backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  /* overskriftene starter med stor bokstav (h1 i heroen beholder sin egen særpreg) */
+  section h2::first-letter{text-transform:uppercase}
+  .mark-disc{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  /* de FASTE glasspillene (språk, header, meny) laget en synlig, uklippet rektangelkant — Chrome klipper
+     ikke backdrop-området til border-radius når elementet ligger i et fixed lag. Erstattet med tett fyll. */
+  .v2-lang .v2-bd,.v2h .v2-bd{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+    background:color-mix(in srgb, var(--surface) 86%, transparent) !important}
+  html.pz-all *{animation-play-state:paused !important}
+  body{font-family:var(--font-ui);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* desktop: bredere ramme så innholdet får puste ut mot sidene — gjelder ALLE seksjoner via .wrap */
+  @media (min-width:1024px){.wrap{max-width:1240px;padding:0 48px}}
+  @media (min-width:1440px){.wrap{max-width:1320px;padding:0 56px}}
+  /* hero: teksten mot venstre kant, telefonen mot høyre — gapet tar opp bredden */
+  @media (min-width:1024px){.hero-grid2{grid-template-columns:1fr 380px !important;gap:clamp(64px,9vw,150px) !important}}
+  /* app-turen: tekst til venstre, telefon i midt/høyre — paret trekkes inn mot midten
+     så det står i samme bånd som kurs- og stemninger-seksjonene */
+  @media (min-width:1024px){
+    .tur-grid{max-width:980px;margin:0 auto;grid-template-columns:minmax(0,1fr) 330px !important;gap:64px !important}
+    .tur-copy{order:1}.tur-phone{order:2}
+    .tur-dots{order:3;position:absolute;right:28px;top:50%;transform:translateY(-50%)}
+  }
+  a{transition:color var(--dur-fast) var(--ease-calm)}a:hover{color:var(--accent)}
+  ::selection{background:rgba(154,161,219,.28)}
+  .vibe-ic{display:inline-flex;align-items:center;justify-content:center}.vibe-ic svg{width:100%;height:100%}
+  .vibe-press{transition:transform var(--dur-micro) var(--ease-rise),box-shadow var(--dur-micro) var(--ease-rise),filter var(--dur-micro) var(--ease-rise)}
+  .vibe-press:hover{transform:translateY(-3px)}.vibe-press:active{transform:scale(.97)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .th{transition:background-color .6s var(--ease-calm),color .6s var(--ease-calm),border-color .6s var(--ease-calm),box-shadow .6s var(--ease-calm)}
+  /* 3D icon puck — app-verbatim lavender glass (screens.jsx home tiles) */
+  .puck{border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    background:radial-gradient(120% 120% at 32% 24%,#FFFFFF 0%,#EFEAF7 56%,#E2DCF0 100%);
+    box-shadow:var(--sh-sm),inset 0 1.5px 0 rgba(255,255,255,.85)}
+  .puck-on{border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    background:radial-gradient(120% 120% at 32% 24%,color-mix(in srgb,var(--accent) 45%,#fff) 0%,var(--accent) 62%,color-mix(in srgb,var(--accent) 78%,#2A2540) 100%);
+    box-shadow:0 6px 15px -4px var(--accent-bd),inset 0 1.5px 0 rgba(255,255,255,.5)}
+  .nl-input:focus{border-color:var(--accent) !important;box-shadow:0 0 0 4px var(--accent-soft),var(--sh-sm),inset 0 1px 0 rgba(255,255,255,.6)}
+  .nl-input::placeholder{color:var(--ink-3)}
+  /* pop-out: samme hevede behandling som appens primærknapper (grad-brand + glow + inset høylys) */
+  .nl-input{box-shadow:var(--sh-sm),inset 0 1px 0 rgba(255,255,255,.6)}
+  .nl-btn{position:relative;overflow:hidden;
+    box-shadow:var(--sh-glow),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -9px 18px rgba(70,58,120,.16) !important;
+    transition:transform .18s var(--ease-calm),box-shadow .18s var(--ease-calm)}
+  .nl-btn::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 52%)}
+  .nl-btn>*{position:relative}
+  .nl-btn:hover{transform:translateY(-2px);
+    box-shadow:0 16px 42px rgba(154,161,219,.5),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -9px 18px rgba(70,58,120,.14) !important}
+  .nl-btn:active{transform:translateY(1px) scale(.985);
+    box-shadow:0 5px 14px rgba(154,161,219,.34),inset 0 2px 7px rgba(70,58,120,.26),inset 0 0 0 1px rgba(255,255,255,.4) !important}
+
+  /* ---- sky (§5.2) ---- */
+  .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+  .sky-scale{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+  .sky-layer{position:absolute;inset:0}
+  .sky-cur{opacity:1;animation:skyIn var(--dur-scene) var(--ease-calm) both}
+  @keyframes skyIn{from{opacity:0}to{opacity:1}}
+  .sky-glow{position:absolute;border-radius:50%;filter:blur(34px);opacity:.5}
+  .sky-glow-a{top:-18%;left:-10%;width:55vw;height:55vw;background:radial-gradient(circle,rgba(192,176,245,.34),transparent 66%)}
+  .sky-glow-b{top:6%;right:-12%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(230,183,224,.26),transparent 66%)}
+  .sky-aurora{position:absolute;inset:0;opacity:0;transition:opacity var(--dur-scene) var(--ease-calm)}
+  html[data-stemning="natt"] .sky-aurora{opacity:1}
+  .aur{position:absolute;border-radius:50%;filter:blur(40px);will-change:transform}
+  .aur-a{top:-6%;left:8%;width:58vw;height:36vw;background:radial-gradient(ellipse,rgba(90,232,224,.08),transparent 70%)}
+  .aur-b{top:10%;right:4%;width:52vw;height:34vw;background:radial-gradient(ellipse,rgba(143,169,220,.10),transparent 70%)}
+  .star{position:absolute;border-radius:50%;background:#EAF1FB;opacity:.3}
+  @media (prefers-reduced-motion:no-preference){
+    /* skyBreath-skaleringen er permanent AV: en evig fullskjerm-transform på forelderen til alle
+       blur/blend-lag holdt GPU-en varm 60 fps kontinuerlig. Pust-seksjonen synker fortsatt himmelen via JS. */
+    .aur-a{animation:aurDrift 26s ease-in-out infinite alternate}
+    .aur-b{animation:aurDrift 26s ease-in-out infinite alternate-reverse}
+    .star{animation:twinkle2 5s ease-in-out infinite}
+  }
+  @keyframes skyBreath{from{transform:scale(1)}to{transform:scale(1.035)}}
+  @keyframes aurDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(4%,3%) scale(1.08)}}
+  @keyframes twinkle2{0%,100%{opacity:.3}50%{opacity:.9}}
+
+  /* ---- reveals (§5.1.2) ---- */
+  .rv{opacity:0;transform:translateY(22px)}
+  .rv-in{opacity:1;transform:none;transition:opacity var(--dur-soft) var(--ease-rise),transform var(--dur-soft) var(--ease-rise)}
+  .rv:not(.rv-in){transition:opacity .3s ease,transform .3s ease} /* stille tilbaketrekking ved re-armering */
+  /* ---- seksjons-inntog: hele seksjonen ånder inn når den kommer til syne, begge retninger ---- */
+  @media (prefers-reduced-motion:no-preference){
+    section:where(:not(#hero)):where(:not(#tur))>*,footer>*{opacity:.001;transform:translateY(34px) scale(.992);
+      transition:opacity .9s var(--ease-rise),transform .9s var(--ease-rise)}
+    section.sec-in>*,footer.sec-in>*{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){.rv{transform:none}.rv-in{transition:opacity 160ms ease}}
+
+  /* ---- four-petal mark draw-in ---- */
+  .vm-draw .vm-petal{stroke-dasharray:170;stroke-dashoffset:170;animation:vmDraw .9s var(--ease-rise) forwards}
+  .vm-draw .vm-seed{stroke-dasharray:40;stroke-dashoffset:40;animation:vmDraw .5s var(--ease-rise) forwards}
+  @keyframes vmDraw{to{stroke-dashoffset:0}}
+
+  /* ---- hero ---- */
+  @media (prefers-reduced-motion:no-preference){
+    .h1-inn,.h1-ut{transform-origin:left center;will-change:transform,opacity}
+    html.v2-go .h1-inn{animation:riseIn .7s var(--ease-rise) .1s both, heroBreathIn 12s var(--ease-calm) 1.6s infinite}
+    html.v2-go .h1-ut{animation:settleDown .7s var(--ease-rise) .7s both, heroBreathOut 12s var(--ease-calm) 1.6s infinite}
+    html.v2-go .h1-ut.sheen{animation:settleDown .7s var(--ease-rise) .7s both, sheenMove 8s ease-in-out infinite, heroBreathOut 12s var(--ease-calm) 1.6s infinite}
+    html.v2-go .he{animation:riseIn .7s var(--ease-rise) both}
+    html.v2-go .he-1{animation-delay:.05s}html.v2-go .he-2{animation-delay:.14s}html.v2-go .he-3{animation-delay:1.1s}html.v2-go .he-4{animation-delay:1.22s}html.v2-go .he-5{animation-delay:1.34s}
+    html.v2-go .hero-phone{animation:riseIn .9s var(--ease-rise) .5s both}
+    .sheen{background:linear-gradient(100deg,#6F69BE,#8E86D2 34%,#A879C4 56%,#8E86D2 80%,#6F69BE);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheenMove 8s ease-in-out infinite}
+    html[data-stemning="natt"] .sheen{background-image:linear-gradient(100deg,#9FE0EC,#C0B0F5 40%,#E6B7E0 60%,#C0B0F5 80%,#9FE0EC)}
+    .bob{animation:bob2 6s ease-in-out infinite}
+    .cue-dot{animation:cueBreath 2.4s var(--ease-breath) infinite}
+    .kb-pan{animation:kbPan 18s ease-in-out infinite alternate}
+    .mote2{animation-name:moteRise;animation-timing-function:linear;animation-iteration-count:infinite}
+    .chipdrift-track{animation:chipDrift 24s linear infinite}
+    .chipdrift:hover .chipdrift-track{animation-play-state:paused}
+    .cardrift-track{animation:cardDrift 30s ease-in-out infinite alternate}
+    .cardrift:hover .cardrift-track{animation-play-state:paused}
+    .morph{animation:inhaleIn .32s var(--ease-rise) both}
+    .phase-in{animation:riseIn .5s var(--ease-rise) both}
+    .ripple{animation:ripple2 12s var(--ease-breath) infinite}
+    .pacer-glow{animation:glowBreathe 12s ease-in-out infinite}
+    .foot-mark{display:inline-flex;animation:footSpin 60s linear infinite}
+  }
+  .sheen{font-style:italic;color:var(--accent)}
+  @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes settleDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  /* hero breath — 12 s syklus: 4 s inn · 2 s hold · 4 s ut · 2 s hvil (som i v1) */
+  @keyframes heroBreathIn{0%{opacity:.36;transform:scale(.985)}33%{opacity:1;transform:scale(1.045)}50%{opacity:1;transform:scale(1.045)}83%{opacity:.36;transform:scale(.985)}100%{opacity:.36;transform:scale(.985)}}
+  @keyframes heroBreathOut{0%{opacity:.36;transform:scale(.985)}33%{opacity:.36;transform:scale(.985)}50%{opacity:1;transform:scale(1.045)}83%{opacity:1;transform:scale(.99)}100%{opacity:.36;transform:scale(.985)}}
+  @keyframes sheenMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  @keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes cueBreath{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+  @keyframes kbPan{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+  .mote2{position:absolute;bottom:-8px;border-radius:50%;background:rgba(255,255,255,.7);opacity:0}
+  @keyframes moteRise{0%{opacity:0;transform:translate(0,0)}12%{opacity:.8}88%{opacity:.5}100%{opacity:0;transform:translate(var(--mdrift,0),-420px)}}
+  @keyframes chipDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes cardDrift{from{transform:translateX(0)}to{transform:translateX(calc(-50% + 90px))}}
+  @keyframes inhaleIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .ripple{position:absolute;width:200px;height:200px;border-radius:50%;border:1.5px solid var(--accent-bd);opacity:0}
+  @keyframes ripple2{0%{transform:scale(.6);opacity:0}14%{opacity:.5}100%{transform:scale(1.8);opacity:0}}
+  .pacer-glow{position:absolute;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,var(--accent-soft),transparent 70%)}
+  @keyframes glowBreathe{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+  @keyframes footSpin{to{transform:rotate(360deg)}}
+
+  /* ---- batch 4/5: pillar glyphs, tur, veiviser, veilederne, footer ---- */
+  .rail{scrollbar-width:none;-ms-overflow-style:none}.rail::-webkit-scrollbar{height:0}
+  .rail:active{cursor:grabbing}
+  .dots{display:inline-flex;gap:5px;align-items:center;height:20px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);display:block;opacity:.35}
+  .onair{position:absolute;inset:-4px;border-radius:20px;border:1.5px solid var(--accent-bd);opacity:0}
+  .aichip{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  .aichip::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 50% 50%,var(--accent-soft),transparent 62%);opacity:0;transform:scale(.35);transition:opacity .55s var(--ease-calm),transform .55s var(--ease-calm)}
+  .aichip:active::after{opacity:1;transform:scale(1);transition-duration:.1s}
+  .aichip:hover{border-color:var(--accent-bd) !important;box-shadow:var(--sh-md) !important}
+  .aichip:active{transform:scale(.955)}
+  .aichip.on{box-shadow:0 8px 22px -6px var(--accent-soft),0 0 0 3px var(--accent-soft) !important}
+  .breathline{stroke-dasharray:1400;stroke-dashoffset:1400}
+  .breathline.drawn{animation:drawLine 1.2s var(--ease-rise) forwards}
+  @keyframes drawLine{to{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion:no-preference){
+    .dots i{animation:dotPulse 1.1s ease-in-out infinite}
+    .dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+    .onair{animation:onAir 2.4s var(--ease-calm) infinite}
+    .orb-pulse{animation:glowBreathe 4s ease-in-out infinite}
+    .vibe-pulse{animation:breathe 2.6s var(--ease-breath) infinite}
+    .aichip.hint{animation:chipHint 3.4s var(--ease-calm) infinite}
+    @keyframes chipHint{0%,100%{box-shadow:var(--sh-sm)}46%{box-shadow:var(--sh-sm),0 0 0 4px var(--accent-soft)}}
+    .ring-rot{animation:spin22 22s linear infinite}
+    .ring-rot.paused{animation-play-state:paused}
+    .ring-breathe{animation:glowBreathe 9s ease-in-out infinite}
+    .eqbar{animation:eqBar 1.8s ease-in-out infinite;transform-origin:50% 100%}
+    /* tilstedeværelse: konsentriske ringer som puster utover — samme rolige opacity-språk som de andre */
+    .gl-on.gl-presence .gl-ripple-1{animation:ringPulse 4.4s var(--ease-breath) infinite}
+    .gl-on.gl-presence .gl-ripple-2{animation:ringPulse 4.4s var(--ease-breath) .5s infinite}
+    .gl-on:not(.gl-presence) .gl-petal{animation:petalBloom 3s var(--ease-breath) infinite;transform-box:fill-box;transform-origin:center}
+    .gl-on .gl-wind-1{animation:windDrift 2.4s var(--ease-calm) infinite}
+    .gl-on .gl-wind-2{animation:windDrift 2.4s var(--ease-calm) .3s infinite}
+    .gl-on .gl-moon{animation:moonTilt 3s var(--ease-calm) infinite;transform-box:fill-box;transform-origin:center}
+    .gl-on .gl-star-1{animation:twinkle2 1.6s ease-in-out infinite}
+    .gl-on .gl-star-2{animation:twinkle2 1.6s ease-in-out .5s infinite}
+    .gl-on .gl-body{animation:sway 3s var(--ease-breath) infinite;transform-box:fill-box;transform-origin:50% 100%}
+    .gl-on .gl-shadow{animation:squash 3s var(--ease-breath) infinite;transform-box:fill-box;transform-origin:center}
+    .gl-on .gl-bar{animation:eqBar 1.8s ease-in-out infinite}
+    .gl-on .gl-spark{animation:sparkPulse 3.2s var(--ease-breath) infinite;transform-box:fill-box;transform-origin:center}
+    .gl-on .gl-orbit{animation:orbit 3.2s var(--ease-calm) infinite;transform-box:fill-box;transform-origin:16px 16px}
+  }
+  @keyframes dotPulse{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:.85;transform:translateY(-2px)}}
+  @keyframes glyphBloom{0%,100%{opacity:.62}50%{opacity:1}}
+  @keyframes petalGlow{0%,100%{opacity:.42}50%{opacity:1}}
+  @keyframes ringPulse{0%,100%{opacity:.22}50%{opacity:.92}}
+  @keyframes onAir{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(1.35);opacity:0}}
+  @keyframes spin22{to{transform:rotate(360deg)}}
+  @keyframes eqBar{0%,100%{transform:scaleY(.42)}50%{transform:scaleY(1)}}
+  @keyframes petalBloom{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  @keyframes windDrift{0%{transform:translateX(0);opacity:1}45%{transform:translateX(6px);opacity:.5}100%{transform:translateX(0);opacity:1}}
+  @keyframes moonTilt{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg)}}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes squash{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.86)}}
+  @keyframes sparkPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+  @keyframes orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+  /* ---- app-kit motion (portert fra vibe web.html så de EKTE app-komponentene animerer 1:1) ---- */
+  .vibe-scroll::-webkit-scrollbar{width:0}
+  .vibe-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .vibe-ringnum{transition:none !important}
+  .v2h-lang button{padding:4px 12px !important;font-size:11px !important}
+  .v2-lang{transition:opacity .34s var(--ease-calm),transform .34s var(--ease-calm)}
+  html.v2-hdr-on .v2-lang{opacity:0;transform:translateY(-6px);pointer-events:none}
+  .vibe-sky-fade{transition:opacity .7s var(--ease-calm)}
+  .vibe-aurora{transform:rotate(var(--r,0deg))}
+  .vibe-twinkle{opacity:.45}
+  .vibe-fall{opacity:0}
+  .vibe-cloud{}
+  .vibe-float{transform:translateY(0)}
+  .vibe-mote{opacity:0}
+  .vibe-mist{}
+  .vibe-gust{opacity:0}
+  .vm-fade{opacity:1}
+  .v2h-a::after{content:'';position:absolute;left:11px;right:11px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:center;opacity:.45;transition:transform .26s var(--ease-calm)}
+  .v2h-a:hover{color:var(--ink)}
+  html[data-stemning="night"] .v2h-a{color:#DDE7F7 !important}
+  html[data-stemning="night"] .v2h-a.is-on,html[data-stemning="night"] .v2h-a:hover{color:#fff !important}
+  html[data-stemning="night"] .v2h-lbl{color:#DDE7F7 !important}
+  .v2h-a:hover::after,.v2h-a.is-on::after{transform:scaleX(1)}
+  /* hamburgermeny (mobil/tablet) */
+  .v2h-burger{display:none}
+  /* hero-underteksten: tre «mer»-linjer i display-fonten, avsluttende setning som stille etterslag */
+  .hero-sub{margin:22px 0 30px;max-width:520px}
+  .hero-lead{margin:0;display:grid;gap:3px;font-family:var(--font-display);font-weight:300;
+    font-size:clamp(20px,1.65vw,25px);line-height:1.3;color:var(--ink);letter-spacing:-.005em;text-wrap:balance}
+  /* rolig lysstrøk, linje for linje: ett sveip per setning, 12s runde, lang pause mellom */
+  @media (prefers-reduced-motion:no-preference){
+    .hero-lead span{background-image:linear-gradient(100deg,transparent 32%,color-mix(in srgb, var(--accent) 92%, #fff) 46%,color-mix(in srgb, var(--accent) 55%, #fff) 50%,transparent 64%),linear-gradient(var(--ink),var(--ink));
+      background-size:260% 100%,100% 100%;background-repeat:no-repeat,no-repeat;background-position:150% 0,0 0;
+      -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+      animation:leadSheen 12s var(--ease-breath) infinite}
+    .hero-lead span:nth-child(2){animation-delay:2.4s}
+    .hero-lead span:nth-child(3){animation-delay:4.8s}
+    #hero.pz .hero-lead span{animation-play-state:paused}
+  }
+  @keyframes leadSheen{0%{background-position:130% 0,0 0}26%{background-position:-30% 0,0 0}100%{background-position:-30% 0,0 0}}
+  .hero-lead span:nth-child(2){padding-left:.9em}
+  .hero-lead span:nth-child(3){padding-left:1.8em}
+  .hero-tail{margin:15px 0 0;font-family:var(--font-ui);font-size:clamp(14.5px,1.05vw,15.5px);line-height:1.6;color:var(--ink-2);max-width:400px}
+  .hero-tail::before{content:'';display:block;width:34px;height:1px;background:var(--hairline);margin:0 0 13px}
+  @media (max-width:767px){.hero-sub{margin:18px 0 26px}.hero-lead{font-size:clamp(19px,5.4vw,23px)}.hero-lead span:nth-child(2){padding-left:.7em}.hero-lead span:nth-child(3){padding-left:1.4em}}
+  /* nyhetsbrev: når knappen faller ned på egen linje skal den fylle bredden */
+  @media (max-width:520px){.nl-form .nl-btn{flex:1 1 100%;padding-top:15px !important;padding-bottom:15px !important}}
+  .v2h-sep{display:none}
+  @media (min-width:1024px){.v2h-menu{display:none}}
+  @media (max-width:1023px){
+    .v2h-sep{display:block;width:1px;height:16px;background:var(--hairline);margin:0 1px;flex:0 0 auto}
+    .v2h-burger{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:26px;height:26px;border-radius:999px;cursor:pointer;padding:0;flex:0 0 auto;position:relative;
+      background:transparent;border:none;
+      transition:background .3s var(--ease-calm)}
+    .v2h-burger::after{content:'';position:absolute;inset:-10px;border-radius:999px}
+    .v2h-burger .bl{display:block;width:15px;height:1.5px;border-radius:2px;background:var(--ink);
+      transition:transform .4s var(--ease-calm),opacity .26s var(--ease-calm)}
+    .v2h-burger.is-open{background:var(--accent-soft);border-color:transparent}
+    .v2h-burger.is-open .b1{transform:translateY(5.5px) rotate(45deg)}
+    .v2h-burger.is-open .b2{opacity:0;transform:scaleX(.35)}
+    .v2h-burger.is-open .b3{transform:translateY(-5.5px) rotate(-45deg)}
+  }
+  .v2h-menu{position:absolute;top:calc(100% + 10px);right:0;left:0;width:auto;max-width:none;border-radius:22px;overflow:hidden;z-index:2;
+    background:color-mix(in srgb, var(--surface) 76%, transparent);border:1px solid var(--hairline);box-shadow:var(--sh-lg);
+    backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+    transform-origin:top right;opacity:0;transform:translateY(-10px) scale(.97);max-height:0;pointer-events:none;visibility:hidden;
+    transition:opacity .34s var(--ease-calm),transform .44s var(--ease-calm),max-height .46s var(--ease-calm),visibility 0s linear .46s}
+  .v2h-menu.is-open{opacity:1;transform:translateY(0) scale(1);max-height:340px;pointer-events:auto;visibility:visible;transition-delay:0s}
+  .v2h-menu-in{display:flex;flex-direction:column;gap:2px;padding:10px}
+  .v2h-mi,.v2h-mcta{opacity:0;transform:translateY(-7px);text-decoration:none;font-family:var(--font-ui)}
+  .v2h-mi{font-size:15px;font-weight:500;color:var(--ink-2);padding:12px 14px;border-radius:14px;
+    transition:opacity .3s var(--ease-calm),transform .36s var(--ease-calm),background .2s var(--ease-calm),color .2s var(--ease-calm)}
+  .v2h-menu.is-open .v2h-mi,.v2h-menu.is-open .v2h-mcta{opacity:1;transform:none}
+  .v2h-mi:hover,.v2h-mi.is-on{background:var(--accent-soft);color:var(--ink)}
+  .v2h-mcta{margin-top:6px;text-align:center;font-size:14.5px;font-weight:600;color:var(--on-brand);padding:13px 14px;border-radius:16px;
+    background:var(--grad-brand);box-shadow:var(--sh-sm);transition:opacity .3s var(--ease-calm),transform .36s var(--ease-calm)}
+  .v2h-a.is-on{background:color-mix(in srgb, var(--accent-soft) 70%, transparent)}
+  .v2h-cta{transition:transform .18s var(--ease-calm),box-shadow .18s var(--ease-calm)}
+  .v2h-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(154,161,219,1)}
+  .sw-dot:hover{transform:scale(1.24) !important}
+  .sky-season{position:absolute;left:0;right:0;top:0;pointer-events:none;contain:strict;transform:translateZ(0);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.34) 72%,rgba(0,0,0,.12) 88%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.34) 72%,rgba(0,0,0,.12) 88%,transparent 100%)}
+  /* halver partikkeltettheten i sidebakgrunnen (appen beholder sin egen) */
+  .sky-season .vibe-twinkle:nth-child(2n),.sky-season .vibe-fall:nth-child(2n),.sky-season .vibe-gust:nth-child(2n){display:none}
+  .sky-fall{pointer-events:none;overflow:hidden}
+  .hero-copy{position:relative}
+  #hero{overflow:clip} /* scrimen har egen bunnfade nå, så klippet gir ingen synlig kant */
+  html:not([data-stemning]) .hero-copy::before{display:none}
+  .ai-panel{background:var(--grad-brand-soft)}
+  html[data-stemning="night"] .ai-panel{background:linear-gradient(120deg,#1b2342 0%,#212349 52%,#2b2450 100%)}
+  .hero-copy::before{content:'';position:absolute;inset:-150px -190px -120px -180px;pointer-events:none;z-index:-1;filter:blur(26px);
+    -webkit-mask-image:radial-gradient(58% 54% at 40% 40%,#000 0%,rgba(0,0,0,.6) 58%,transparent 100%);mask-image:radial-gradient(58% 54% at 40% 40%,#000 0%,rgba(0,0,0,.6) 58%,transparent 100%);
+    background:radial-gradient(52% 48% at 40% 38%, color-mix(in srgb, var(--cream-hi) 72%, transparent), color-mix(in srgb, var(--cream-hi) 34%, transparent) 52%, transparent 74%)}
+  html[data-stemning="night"] .hero-copy::before{background:radial-gradient(54% 50% at 40% 38%, rgba(11,19,38,.6), rgba(11,19,38,.3) 52%, transparent 76%)}
+  .hero-mark img,.hero-mark svg{filter:drop-shadow(0 1px 3px color-mix(in srgb, var(--ink) 30%, transparent))}
+  .hero-mark>.th:last-child{position:relative;z-index:2}
+  .mark-disc{position:relative;flex:0 0 auto;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;
+    background:color-mix(in srgb, var(--surface) 55%, transparent);border:1px solid var(--hairline);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+    box-shadow:0 8px 22px rgba(20,28,48,.12), inset 0 1px 0 rgba(255,255,255,.5)}
+  @media (prefers-reduced-motion:no-preference){
+    .vibe-kenburns{animation:kb 26s ease-in-out infinite alternate}
+    .vibe-breathe{animation:breathe 6s var(--ease-calm) infinite}
+    .vibe-float{animation:floaty 6s ease-in-out infinite}
+    .vibe-mote{animation:mote linear infinite}
+    .vibe-navspin{animation:navspin 7s linear infinite}
+    .vibe-aurora{animation:aurora ease-in-out infinite}
+    .vibe-twinkle{animation:twinkle ease-in-out infinite}
+    .vibe-fall{animation:fall linear infinite}
+    .vibe-cloud{animation-name:cloud;animation-timing-function:linear;animation-iteration-count:infinite}
+    .vibe-mist{animation:mist ease-in-out infinite}
+    .vibe-gust{animation:fallGust ease-in-out infinite}
+    .vm-fade{animation:markIn .9s var(--ease-rise) both}
+  }
+  @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(1.5%,-1%)}}
+  @keyframes breathe{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes mote{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}88%{opacity:.7}100%{opacity:0;transform:translate(var(--drift,0),-460px)}}
+  @keyframes navspin{to{transform:rotate(360deg)}}
+  @keyframes aurora{0%,100%{transform:rotate(var(--r,0deg)) skewX(var(--sk,0deg)) translateX(-10px) scaleY(1);opacity:var(--o,.6)}50%{transform:rotate(var(--r,0deg)) skewX(calc(var(--sk,0deg) - 7deg)) translateX(22px) scaleY(1.07);opacity:calc(var(--o,.6) * .7)}}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:.85;transform:scale(1.15)}}
+  @keyframes cloud{from{transform:translateX(-60%)}to{transform:translateX(620%)}}
+  @keyframes mist{0%,100%{transform:translateX(-7%)}50%{transform:translateX(9%)}}
+  @keyframes fallGust{0%{opacity:0;transform:translate(0,-14px) rotate(0deg)}10%{opacity:var(--o,.85)}34%{transform:translate(calc(var(--sway,24px) * 1.6),calc(var(--fh,320px) * .30)) rotate(calc(var(--rot,200deg) * .34))}60%{transform:translate(calc(var(--sway,24px) * -0.8),calc(var(--fh,320px) * .62)) rotate(calc(var(--rot,200deg) * .68))}88%{opacity:var(--o,.85)}100%{opacity:0;transform:translate(var(--sway,24px),var(--fh,320px)) rotate(var(--rot,200deg))}}
+  @keyframes fall{0%{opacity:0;transform:translate(0,-14px) rotate(0deg)}12%{opacity:var(--o,.9)}86%{opacity:var(--o,.9)}100%{opacity:0;transform:translate(var(--sway,24px),var(--fh,320px)) rotate(var(--rot,200deg))}}
+  @keyframes markIn{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+
+  /* ---- intro breath (S0) ---- */
+  html.v2-intro,html.v2-intro body{overflow:hidden}
+  #v2-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--cream);transition:opacity .6s var(--ease-calm),transform .6s var(--ease-calm)}
+  #v2-intro.done{opacity:0;transform:translateY(-3%);pointer-events:none}
+  #v2-intro .in-line{margin-top:18px;font-family:var(--font-display);font-weight:300;font-style:italic;font-size:19px;color:var(--ink-2);opacity:0}
+  @media (prefers-reduced-motion:no-preference){
+    #v2-intro .in-mark{animation:introBreath 1.4s var(--ease-breath) .95s 1}
+    #v2-intro .in-line{animation:riseIn .8s var(--ease-rise) 1s both}
+  }
+  @keyframes introBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+  /* ---- responsive (§10) ---- */
+  @media (max-width:1023px){
+    .kurs-grid{grid-template-columns:1fr !important}
+    .kurs-phone{order:0 !important}
+    .st-grid{grid-template-columns:1fr !important}
+    .st-grid,.st-grid>div,.kurs-grid,.kurs-grid>div,.hero-grid2>div{min-width:0}
+    /* seks stemningschips får ikke plass: horisontal scroll med kantfade (§10) */
+    #stemninger .sw-full,#hero .sw-full{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+      -webkit-mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 90%,transparent 100%)}
+    #stemninger .sw-full::-webkit-scrollbar,#hero .sw-full::-webkit-scrollbar{display:none}
+    #stemninger .sw-full>*,#hero .sw-full>*{flex:0 0 auto}
+    .st-phone{display:none !important}
+    .st-hint{display:block !important}
+    .v2h-links{display:none !important}
+    .v2h-lbl{display:none !important}
+    .bento{grid-template-columns:1fr 1fr !important}
+    .tur-grid{grid-template-columns:1fr 260px 30px !important;gap:26px !important}
+    #veiviser .th.rv{grid-template-columns:1fr !important;padding:38px 26px !important}
+  }
+  @media (max-width:767px){
+    /* header: gi plass til hamburgeren */
+    .v2h a[aria-label="VIBE"] span{display:none}
+    .v2h-tray{gap:6px !important;padding:3px 9px !important}
+    .v2h-burger{width:24px;height:24px}
+    .v2h-lang > *{box-sizing:border-box;display:inline-flex;align-items:center}
+    .v2h-tray{min-height:29px;box-sizing:border-box;padding:2px 9px !important}
+    .v2h-lang > *{transform:scale(.92);transform-origin:left center}
+    .wrap{padding:0 20px}
+    /* dynamic island / notch: la pillene starte under den */
+    .v2h{top:calc(52px + env(safe-area-inset-top, 0px)) !important}
+    .v2-lang{top:calc(52px + env(safe-area-inset-top, 0px)) !important;left:20px !important}
+    #hero{padding-top:108px !important;padding-bottom:28px !important}
+    /* mobil: seksjonene skal ikke tvinges til nesten full skjermhøyde — det gir store døde felt
+       over og under kort innhold. La dem følge innholdet med jevn luft i stedet. */
+    #stemninger,#pust,#utforsk,#kurs,#veiviser,#veilederne,#fellesskapet{min-height:0 !important;padding:52px 0 !important}
+    #nyhetsbrev{padding:56px 0 48px !important}
+    /* heroen skal romme badges + «se hvordan VIBE fungerer» innenfor første skjerm */
+    #hero .hero-sub{margin:12px 0 12px !important}
+    #hero .hero-tail{margin-top:11px}
+    #hero .hero-tail::before{margin-bottom:10px}
+    #hero .he-2{margin-bottom:10px !important}
+    #hero .he-5{margin-top:10px !important}
+    /* logo: litt mindre og mer luft ned mot eyebrow'en */
+    #hero .hero-mark{gap:11px !important;margin-bottom:14px !important}
+    #hero .hero-mark img,#hero .hero-mark svg{width:56px !important;height:56px !important}
+    #hero .hero-mark .th{font-size:clamp(29px,8.4vw,38px) !important}
+    #hero h1{font-size:clamp(38px,11.5vw,52px) !important}
+    .v2h{gap:8px !important}
+    .kurs-grid{gap:32px !important}
+    .hero-grid2{grid-template-columns:1fr !important;gap:36px !important}
+    .hero-phone{display:flex;justify-content:center}
+    .hero-phone figure{width:280px !important;height:574px !important}
+    .sw-full{overflow-x:auto;flex-wrap:nowrap !important;padding-bottom:6px;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+    .bento{grid-template-columns:1fr !important}
+    .tur-grid{grid-template-columns:1fr !important;gap:30px !important;justify-items:center}
+    .tur-sticky{padding-top:96px;box-sizing:border-box} /* la telefonen starte under headerpillen, gruppen forblir sentrert */
+    .tur-copy{order:2;text-align:center}
+    /* telefonen skaleres ned så telefon + tekst + prikker holder seg innenfor 100svh */
+    .tur-phone{order:1}
+    .tur-dots{margin-top:0}
+    .tur-dots{order:3;flex-direction:row !important}
+    .rail{padding-left:20px !important;padding-right:20px !important}
+    .foot-grid{grid-template-columns:1fr 1fr !important}
+  }
+  @media (max-height:640px){
+    .tur-sticky{position:relative;height:auto;padding:60px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .h1-inn,.h1-ut,.bob,.cue-dot,.kb-pan,.mote2,.chipdrift-track,.cardrift-track,.ripple,.pacer-glow,.sheen,.foot-mark,.ring-rot,.orb-pulse,.eqbar,.aichip.hint{animation:none !important}
+    .mote2,.star{display:none}
+    .breathline{stroke-dashoffset:0}
+    .tur-sticky{position:relative;height:auto;padding:60px 0}
+  }

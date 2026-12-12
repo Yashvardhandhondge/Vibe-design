@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- @dsCard group="Brand" name="VIBE Web v2 · mobil" subtitle="Samme stemningsmotor i en iPhone-ramme (393 × 852)" viewport="1280x900" -->
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE – mobil (iPhone)</title>
+<link rel="icon" type="image/png" href="assets/vibe-app-icon.png">
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  html,body{margin:0;height:100%}
+  body{display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#F3F0F4 0%,#E4E0E8 58%,#D4CFDB 100%);font-family:var(--font-ui)}
+  .stage{display:grid;place-items:center;width:100%;height:100%}
+  .fitbox{position:relative;width:419px;height:878px}
+  .dev{position:absolute;top:0;left:0;width:419px;height:878px;transform-origin:top left;
+    border-radius:62px;background:#0B0D13;padding:13px;box-sizing:border-box;
+    box-shadow:0 48px 90px rgba(24,30,58,.30),0 8px 22px rgba(24,30,58,.18),inset 0 0 0 1.5px rgba(255,255,255,.10),inset 0 0 0 6px #16181f}
+  .screen{position:relative;width:393px;height:852px;border-radius:49px;overflow:hidden;background:var(--cream);isolation:isolate}
+  .screen iframe{display:block;width:393px;height:852px;border:0;background:transparent}
+  .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:35px;border-radius:20px;background:#05070C;z-index:4;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+  .home{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:138px;height:5px;border-radius:3px;background:#fff;opacity:.6;mix-blend-mode:difference;z-index:4;pointer-events:none}
+  .btn{position:absolute;background:#1A1D25;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  .btn-mute{left:-2px;top:150px;width:3px;height:30px}
+  .btn-vu{left:-2px;top:206px;width:3px;height:56px}
+  .btn-vd{left:-2px;top:274px;width:3px;height:56px}
+  .btn-pwr{right:-2px;top:222px;width:3px;height:88px}
+  .caption{position:fixed;left:50%;top:12px;transform:translateX(-50%);font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8B8AA0;opacity:.75}
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="fitbox" id="fitbox">
+    <div class="dev" id="dev">
+      <div class="screen">
+        <iframe id="frame" src="vibe-web-v2-mobil-skjerm.html" title="VIBE mobil – pust inn. pust ut." scrolling="yes"></iframe>
+        <div class="island"></div>
+        <div class="home"></div>
+      </div>
+      <div class="btn btn-mute"></div>
+      <div class="btn btn-vu"></div>
+      <div class="btn btn-vd"></div>
+      <div class="btn btn-pwr"></div>
+    </div>
+    </div>
+  </div>
+  <div class="caption">iphone 15 · 393 × 852</div>
+<script>
+  (function () {
+    var dev = document.getElementById('dev'), box = document.getElementById('fitbox');
+    function fit() {
+      var s = Math.min(1, (window.innerHeight - 76) / 878, (window.innerWidth - 48) / 419);
+      dev.style.transform = 'scale(' + s.toFixed(4) + ')';
+      box.style.width = Math.round(419 * s) + 'px';
+      box.style.height = Math.round(878 * s) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit, { passive: true });
+  })();
+</script>
+</body>
+</html>

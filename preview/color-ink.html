@@ -1,0 +1,19 @@
+<!-- @dsCard group="Colors" -->
+<!doctype html><html lang="no"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html,body{margin:0}
+  body{background:var(--cream);padding:28px 32px;box-sizing:border-box;font-family:var(--font-ui);}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .cell{border-radius:var(--r-sm);height:72px;display:flex;align-items:flex-end;padding:8px;box-sizing:border-box;}
+  .lab{font-size:11px;line-height:1.25;}
+  .lab b{display:block;font-weight:600;}
+</style></head>
+<body>
+  <div class="grid">
+    <div class="cell" style="background:var(--ink)"><span class="lab" style="color:#c9ccdb"><b style="color:#fff">ink</b>3B3C51</span></div>
+    <div class="cell" style="background:var(--ink-2)"><span class="lab" style="color:#dfe1ea"><b style="color:#fff">ink-2</b>5B5C70</span></div>
+    <div class="cell" style="background:var(--ink-3)"><span class="lab" style="color:#fff"><b style="color:#fff">ink-3</b>8B8AA0</span></div>
+    <div class="cell" style="background:var(--surface);border:1px solid var(--hairline)"><span class="lab" style="color:var(--ink-2)"><b style="color:var(--ink)">hairline</b>E5E0E3</span></div>
+  </div>
+</body></html>

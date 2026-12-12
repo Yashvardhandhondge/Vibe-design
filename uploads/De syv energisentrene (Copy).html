@@ -1,0 +1,821 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>De syv energisentrene (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#f5f2ec;
+    --paper:#faf8f3;
+    --ink:#1e2536;
+    --ink-soft:#4a5163;
+    --ink-mute:#8a8f9d;
+    --rule:#d9d3c6;
+    --rule-soft:#e8e3d6;
+    --accent:#2a3a5c;
+    --c-rot:#8b3a2f;
+    --c-sakral:#c7772e;
+    --c-mage:#c9a227;
+    --c-hjerte:#5a8c5d;
+    --c-hals:#6b8fa8;
+    --c-oye:#3d4a7a;
+    --c-krone:#7a5a9a;
+    --serif:'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#141519;
+      --paper:#1c1d22;
+      --ink:#eae6dc;
+      --ink-soft:#b5b0a3;
+      --ink-mute:#787468;
+      --rule:#2e2f35;
+      --rule-soft:#25262b;
+      --accent:#a8b8d8;
+      --c-rot:#c86756;
+      --c-sakral:#e09a56;
+      --c-mage:#e0c25a;
+      --c-hjerte:#8bb88e;
+      --c-hals:#9ab5c8;
+      --c-oye:#8b98c8;
+      --c-krone:#b090c8;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#141519;
+    --paper:#1c1d22;
+    --ink:#eae6dc;
+    --ink-soft:#b5b0a3;
+    --ink-mute:#787468;
+    --rule:#2e2f35;
+    --rule-soft:#25262b;
+    --accent:#a8b8d8;
+    --c-rot:#c86756;
+    --c-sakral:#e09a56;
+    --c-mage:#e0c25a;
+    --c-hjerte:#8bb88e;
+    --c-hals:#9ab5c8;
+    --c-oye:#8b98c8;
+    --c-krone:#b090c8;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    max-width:1240px;
+    margin:0 auto;
+    padding:56px 40px 96px;
+  }
+  header.masthead{
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:end;
+    gap:32px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:56px;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-weight:400;
+    font-variation-settings:"opsz" 144;
+    font-size:clamp(48px,7vw,88px);
+    line-height:0.92;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    margin:0;
+    text-wrap:balance;
+  }
+  .brand em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--ink-soft);
+  }
+  .kicker{
+    font-family:var(--sans);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    margin:0 0 18px;
+  }
+  .meta{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:14px;
+    color:var(--ink-soft);
+    text-align:right;
+    max-width:220px;
+    line-height:1.4;
+  }
+  .triad{
+    display:flex;
+    gap:24px;
+    justify-content:flex-end;
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    margin-top:14px;
+  }
+  .triad span{color:var(--ink-soft);font-weight:500}
+  .layout{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:56px;
+    align-items:start;
+  }
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:40px}
+    .page{padding:32px 20px 64px}
+    header.masthead{grid-template-columns:1fr;align-items:start}
+    .meta,.triad{text-align:left;justify-content:flex-start;max-width:none}
+  }
+  /* CENTER LIST */
+  .centers{
+    position:sticky;
+    top:32px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    border-left:1px solid var(--rule);
+  }
+  @media (max-width:900px){
+    .centers{position:static;flex-direction:row;overflow-x:auto;border-left:none;border-bottom:1px solid var(--rule);padding-bottom:8px;gap:0}
+  }
+  .center-btn{
+    all:unset;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:14px;
+    padding:14px 16px 14px 20px;
+    border-left:2px solid transparent;
+    margin-left:-1px;
+    transition:background 200ms, border-color 200ms;
+    position:relative;
+  }
+  @media (max-width:900px){
+    .center-btn{border-left:none;border-bottom:2px solid transparent;flex:0 0 auto;padding:10px 14px}
+  }
+  .center-btn:hover{background:var(--rule-soft)}
+  .center-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .center-btn[aria-selected="true"]{
+    background:var(--rule-soft);
+    border-left-color:var(--dot);
+  }
+  @media (max-width:900px){
+    .center-btn[aria-selected="true"]{border-left-color:transparent;border-bottom-color:var(--dot)}
+  }
+  .dot{
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--dot);
+    box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--dot);
+    opacity:0.55;
+    transition:opacity 200ms, transform 200ms;
+  }
+  .center-btn[aria-selected="true"] .dot,
+  .center-btn:hover .dot{opacity:1;transform:scale(1.08)}
+  .num{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:300;
+    font-size:13px;
+    color:var(--ink-mute);
+    font-variant-numeric:oldstyle-nums;
+  }
+  .name{
+    font-family:var(--serif);
+    font-size:17px;
+    font-weight:400;
+    color:var(--ink);
+    letter-spacing:-0.005em;
+  }
+  .center-btn[aria-selected="true"] .name{font-weight:500}
+  /* CONTENT */
+  .content{min-width:0}
+  .panel{display:none;animation:fade 320ms ease-out}
+  .panel.active{display:block}
+  @keyframes fade{
+    from{opacity:0;transform:translateY(4px)}
+    to{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .panel.active{animation:none}
+    *{transition:none !important}
+  }
+  .panel-head{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:28px;
+    align-items:start;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:36px;
+  }
+  .sigil{
+    width:88px;height:88px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:1px solid var(--rule);
+    background:var(--paper);
+    position:relative;
+  }
+  .sigil::after{
+    content:"";
+    position:absolute;
+    inset:12px;
+    border-radius:50%;
+    background:var(--dot);
+    opacity:0.85;
+  }
+  .sigil span{
+    position:relative;
+    z-index:1;
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:300;
+    font-size:34px;
+    color:var(--paper);
+    font-variant-numeric:oldstyle-nums;
+    mix-blend-mode:normal;
+  }
+  .title-block h2{
+    font-family:var(--serif);
+    font-variation-settings:"opsz" 144;
+    font-weight:400;
+    font-size:clamp(32px,4.5vw,52px);
+    line-height:1;
+    letter-spacing:-0.015em;
+    margin:0 0 12px;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .title-block .subtitle{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:300;
+    font-size:20px;
+    color:var(--ink-soft);
+    margin:0 0 18px;
+    line-height:1.35;
+  }
+  .attrs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    font-size:12px;
+    color:var(--ink-mute);
+    letter-spacing:0.06em;
+  }
+  .attrs strong{
+    color:var(--ink-soft);
+    font-weight:500;
+    font-family:var(--sans);
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:10.5px;
+    margin-right:6px;
+  }
+  /* SECTIONS */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:2px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    margin-bottom:36px;
+  }
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  .cell{
+    background:var(--paper);
+    padding:22px 24px;
+  }
+  .cell h3{
+    font-family:var(--sans);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    margin:0 0 10px;
+  }
+  .cell p{
+    font-family:var(--serif);
+    font-size:15.5px;
+    line-height:1.55;
+    color:var(--ink);
+    margin:0;
+    max-width:60ch;
+  }
+  .prose{
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.6;
+    color:var(--ink);
+    max-width:62ch;
+    margin:0 0 40px;
+  }
+  .prose::first-letter{
+    font-family:var(--serif);
+    font-weight:400;
+    font-size:3.2em;
+    float:left;
+    line-height:0.9;
+    padding:6px 10px 0 0;
+    color:var(--dot);
+  }
+  /* PATTERNS */
+  .patterns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:36px;
+  }
+  .pattern{
+    font-family:var(--sans);
+    font-size:12px;
+    padding:5px 12px;
+    border:1px solid var(--rule);
+    border-radius:100px;
+    color:var(--ink-soft);
+    background:var(--paper);
+  }
+  /* PRAKSIS */
+  .section-label{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin:44px 0 20px;
+  }
+  .section-label h3{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    font-size:24px;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.005em;
+  }
+  .section-label .rule{
+    flex:1;
+    height:1px;
+    background:var(--rule);
+  }
+  .section-label .count{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+    font-variant-numeric:tabular-nums;
+  }
+  .praksis{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:20px 28px;
+  }
+  .p-item{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:12px;
+    align-items:baseline;
+  }
+  .p-item .tick{
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--dot);
+    margin-top:8px;
+  }
+  .p-item .p-name{
+    font-family:var(--sans);
+    font-weight:500;
+    font-size:13px;
+    color:var(--ink);
+    display:block;
+    margin-bottom:3px;
+  }
+  .p-item .p-desc{
+    font-family:var(--serif);
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+  /* SEQUENCES */
+  .seq-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:0;
+    border:1px solid var(--rule);
+    margin-top:12px;
+  }
+  @media (max-width:720px){.seq-grid{grid-template-columns:1fr}}
+  .seq{
+    padding:22px 24px;
+    border-right:1px solid var(--rule);
+    position:relative;
+    background:var(--paper);
+  }
+  .seq:last-child{border-right:none}
+  @media (max-width:720px){
+    .seq{border-right:none;border-bottom:1px solid var(--rule)}
+    .seq:last-child{border-bottom:none}
+  }
+  .seq-label{
+    font-family:var(--sans);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--dot);
+    margin-bottom:4px;
+  }
+  .seq-time{
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:13px;
+    color:var(--ink-mute);
+    margin-bottom:12px;
+  }
+  .seq-steps{
+    font-family:var(--serif);
+    font-size:15px;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .seq-steps em{
+    font-style:italic;
+    color:var(--ink-soft);
+  }
+  /* FOOTER of panel */
+  .disclaimer{
+    margin-top:56px;
+    padding:20px 24px;
+    background:var(--rule-soft);
+    border-left:2px solid var(--dot);
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    max-width:62ch;
+  }
+  .colophon{
+    margin-top:80px;
+    padding-top:24px;
+    border-top:1px solid var(--rule);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-mute);
+  }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <div>
+      <p class="kicker">Vibe · Et nordisk energisystem</p>
+      <h1 class="brand">De syv <em>energisentrene</em></h1>
+    </div>
+    <div>
+      <p class="meta">Kropp · sinn · natur · rytme. Et arbeidskompendium av Malin R. Olsen.</p>
+      <div class="triad"><span>Fokus</span><span>Ro</span><span>Energi</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="centers" role="tablist" aria-label="Energisentre"></nav>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+const centers = [
+  {
+    id:"rot", num:"I", color:"var(--c-rot)",
+    name:"Rotsenteret",
+    subtitle:"Fundament, trygghet og jording",
+    tema:"Trygghet, stabilitet, tilhørighet, eksistensiell ro og fysisk forankring.",
+    sesong:"Senhøst og vinter — november til januar. Naturen trekker energien ned i røttene.",
+    farge:"Rød", element:"Jord",
+    anatomi:"Bekkenbunn, sete, skjelett, ryggrad, tenner, bein, føtter, tykktarm, endetarm.",
+    filosofi:"Rotsenteret handler om inkarnasjon — å ta fullverdig bolig i egen kropp. Det bærer spørsmålet: «Har jeg rett til å være her — akkurat som jeg er?» Et stødig fundament gjør det lettere å møte følelser, relasjoner og handling uten å miste kontakten med kroppen.",
+    patterns:["Eksistensiell frykt","Økonomisk uro","Manglende tilhørighet","Konstant beredskap","Kontrollbehov","Dyp utmattelse"],
+    praksis:[
+      {n:"Kroppsskanning med tyngde",d:"Før oppmerksomheten rolig gjennom kroppen og kjenn kontaktpunktene mot underlaget."},
+      {n:"Visualisering av røtter",d:"Se for deg røtter fra føttene eller bekkenet ned i jorden som symbol på stabilitet."},
+      {n:"Trygt sted",d:"Se for deg et virkelig eller forestilt sted som gir opplevelse av ro og beskyttelse."},
+      {n:"Fem sanser i naturen",d:"Registrer noe du ser, hører, kjenner, lukter og smaker for å samle oppmerksomheten."},
+      {n:"Rolig diafragmapust",d:"La diafragma bevege seg fritt slik at mage, sider og rygg utvider seg mykt på innpust."},
+      {n:"Press føttene mot gulvet",d:"Kjenn støtte, kraft og kontakt med underlaget."},
+      {n:"Selvomfavnelse",d:"Legg armene rundt overkroppen og gi kroppen et støttende, selvvalgt trykk."},
+      {n:"Rolig gange inne",d:"Bruk kontakten med underlaget som et enkelt oppmerksomhetsanker — gjerne barbent."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Diafragmapust <em>+</em> Rolig gange <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Orientering i rommet <em>+</em> Rolig pust uten pustehold <em>+</em> Kroppsskanning."},
+      {label:"Energi",tid:"5–15 min",steps:"Fjellstilling <em>+</em> Knebøy til stol <em>+</em> valgfri lyd."}
+    ]
+  },
+  {
+    id:"sakral", num:"II", color:"var(--c-sakral)",
+    name:"Sakralsenteret",
+    subtitle:"Følelser, flyt og skaperkraft",
+    tema:"Følelser, glede, sensualitet, seksualitet, kreativitet og livsnytelse.",
+    sesong:"Senvinter og tidlig vår — februar til april. Is og snø begynner å smelte.",
+    farge:"Oransje", element:"Vann",
+    anatomi:"Nedre mage, bekken, hofter, kjønnsorganer, livmor, eggstokker, testikler, nyrer og blære.",
+    filosofi:"Sakralsenteret handler om møtet mellom meg og deg, om det feminine skapende prinsippet og vannets evne til å bevege og forandre seg. Der roten gir retten til å være, gir dette senteret retten til å føle, sanse og skape. Flyt betyr ikke grenseløshet; det betyr å kunne bevege seg uten å stivne eller miste seg selv.",
+    patterns:["Skyld og skam","Undertrykte følelser","Rigid kontroll","Frykt for endring","Frykt for nærhet","Tap av skaperglede"],
+    praksis:[
+      {n:"Flytmeditasjon",d:"Følg pustens og kroppens små bevegelser og øv på å la fornemmelsene komme og gå uten å holde fast."},
+      {n:"Følelser som bølger",d:"Legg merke til hvordan en følelse endrer intensitet og form, som en bølge som bygger seg opp og avtar."},
+      {n:"Sanselig kroppsskanning",d:"Utforsk varme, kulde, trykk, tekstur og bevegelse i kroppen uten å vurdere det du kjenner."},
+      {n:"Kreativ visualisering",d:"Se for deg en farge, bevegelse eller mulighet du ønsker å gi mer rom, uten krav om et bestemt resultat."},
+      {n:"Bølgepust",d:"La pusten bevege seg som en bølge fra mage til ribbein og ut til siden og rolig tilbake igjen."},
+      {n:"Bekkenklokke",d:"Vipp og sirkle bekkenet som om det hviler på en urskive."},
+      {n:"Hoftevugging",d:"Vugg hoftene rolig fra side til side eller frem og tilbake."},
+      {n:"Fri dans",d:"Beveg kroppen fritt til rytme eller musikk og la uttrykket være viktigere enn formen."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Bølgepust <em>+</em> Hoftesirkler <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Bekkenklokke <em>+</em> Rolig sammenhengende pust <em>+</em> Flytmeditasjon."},
+      {label:"Energi",tid:"5–15 min",steps:"Fri dans <em>+</em> Katt–ku <em>+</em> valgfri lyd."}
+    ]
+  },
+  {
+    id:"mage", num:"III", color:"var(--c-mage)",
+    name:"Magesenteret",
+    subtitle:"Indre sol, styrke og handling",
+    tema:"Personlig kraft, vilje, identitet, selvtillit, retning og sunne grenser.",
+    sesong:"Senvår og forsommer — mai til juli. Solen står høyt, veksten er intens.",
+    farge:"Gul", element:"Ild",
+    anatomi:"Diafragma, øvre mage, kjernemuskulatur, magesekk, lever, galleblære, milt, tynntarm og bukspyttkjertel.",
+    filosofi:"Magesenteret handler om transformasjon og om å definere hvem vi er i møte med verden. Ild kan varme eller brenne. Den indre kraften trenger derfor både retning og regulering: nok intensitet til å handle, nok bevissthet til å unngå utbrenthet.",
+    patterns:["Lav selvfølelse","Maktesløshet","Undertrykt sinne","Overkontroll","Prestasjonspress","Utbrenthet"],
+    praksis:[
+      {n:"Den indre solen",d:"Visualiser et varmt gyllent lys i magen som symbol på retning, verdighet og handlekraft."},
+      {n:"Grensemeditasjon",d:"Kjenn kroppens yttergrenser og reflekter over hva du ønsker å slippe inn, holde ute eller si nei til."},
+      {n:"Ja/nei-refleksjon",d:"Kjenn etter hvordan kroppen reagerer når du tenker eller sier et tydelig ja og et tydelig nei."},
+      {n:"Handlingsmeditasjon",d:"Velg én konkret handling og se for deg at du gjennomfører den rolig og tydelig."},
+      {n:"Kraftfull HA-utpust",d:"Pust inn rolig og slipp luften tydelig ut med «HA» for å kombinere pust, lyd og kraft."},
+      {n:"Kraft-sjøstjerne",d:"Stå bredt med åpne armer og kjenn plass, styrke og tydelig kroppslig grense."},
+      {n:"Press mot vegg",d:"Press hendene gradvis inn i en vegg og slipp langsomt for å kjenne kraft og avgrensning."},
+      {n:"Krigerstillinger",d:"Utfør bevegelsen kontrollert og smertefritt, med oppmerksomhet på støtte, pust og egne grenser."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Kraftfull HA-utpust <em>+</em> Planke <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Diafragma-slipp uten dypt press <em>+</em> Rolig pust etter aktivitet <em>+</em> Den indre solen."},
+      {label:"Energi",tid:"5–15 min",steps:"Krigerstillinger <em>+</em> Knebøy <em>+</em> valgfri lyd."}
+    ]
+  },
+  {
+    id:"hjerte", num:"IV", color:"var(--c-hjerte)",
+    name:"Hjertesenteret",
+    subtitle:"Kjærlighet, relasjon og immunhelse",
+    tema:"Medfølelse, tilgivelse, empati, sårbarhet, emosjonell aksept og indre fred.",
+    sesong:"Høysommer og tidlig høst — august til oktober. Tid for innhøsting og takknemlighet.",
+    farge:"Grønn / rosa", element:"Luft",
+    anatomi:"Bryst, hjerte, lunger, skuldre, armer, hender, kretsløp og brissel.",
+    filosofi:"Hjertet er broen mellom de kroppsnære og de mer refleksive sentrene. Det peker mot enhet og tilhørighet med andre og med naturen. Sårbarhet betyr ikke grenseløshet; et åpent hjerte trenger også beskyttelse og gode grenser.",
+    patterns:["Sorg","Bitterhet","Sjalusi","Ensomhet","Frykt for avvisning","Emosjonell avstengning"],
+    praksis:[
+      {n:"Kjærlig vennlighet",d:"Gjenta vennlige ønsker for deg selv og andre for å støtte medfølelse og tilhørighet."},
+      {n:"Takknemlighet",d:"Rett oppmerksomheten mot noe konkret du setter pris på, og legg merke til hvordan kroppen responderer."},
+      {n:"Hjerterom",d:"Kjenn området rundt brystet og forestill deg litt mer plass rundt pust, følelser og behov."},
+      {n:"Selvmedfølelse",d:"Møt en vanskelig opplevelse med samme varme og forståelse som du ville gitt en nær venn."},
+      {n:"Rolig koherent pust",d:"Pust jevnt og uanstrengt, gjerne rundt fem til seks pust i minuttet hvis det føles behagelig."},
+      {n:"Hjerteomfavnelse",d:"Hold rundt skuldrene eller overarmene og vugg eventuelt rolig fra side til side."},
+      {n:"Ørnens armer",d:"Utfør bevegelsen kontrollert med oppmerksomhet på støtte, pust og egne grenser."},
+      {n:"Åpne og lukke armene",d:"Åpne armene ut og samle dem inn igjen i takt med pusten."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Rolig koherent pust <em>+</em> Skuldersirkler <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Hjerteomfavnelse <em>+</em> Forlenget utpust <em>+</em> Kjærlig vennlighet."},
+      {label:"Energi",tid:"5–15 min",steps:"Ørnens armer <em>+</em> Kaktusarmer <em>+</em> valgfri lyd."}
+    ]
+  },
+  {
+    id:"hals", num:"V", color:"var(--c-hals)",
+    name:"Halssenteret",
+    subtitle:"Sannhet, stemme og uttrykk",
+    tema:"Kommunikasjon, autentisk stemme, selvuttrykk, dyp lytting og integritet.",
+    sesong:"Senhøst og begynnende mørketid. Den blå timen og lange kvelder inviterer til historiefortelling.",
+    farge:"Lyseblå", element:"Rom / lyd",
+    anatomi:"Hals, nakke, kjeve, skuldre, ører, stemmebånd, svelg, spiserør og skjoldbruskkjertel.",
+    filosofi:"Halssenteret handler om å oversette indre erfaring til ord, lyd og handling. Sann kommunikasjon rommer både ærlig tale og tilstedeværende lytting. Å bruke stemmen innebærer også å kunne si nei, be om hjelp og tåle pausen før ordene kommer.",
+    patterns:["Usagte ord","Frykt for synlighet","Vansker med grenser","Kjevespenning","Overforklaring","Manglende lytting"],
+    praksis:[
+      {n:"Stillhetsmeditasjon",d:"Sitt noen minutter uten å fylle stillheten og registrer lyd, pust og kropp med åpen oppmerksomhet."},
+      {n:"Dyp lytting",d:"Lytt først til fjerne lyder, så lyder i rommet og til slutt lyder nær kroppen."},
+      {n:"Egen sannhet",d:"Still spørsmålet «hva er sant for meg nå?» og lytt før du forsøker å formulere et svar."},
+      {n:"Stemme og resonans",d:"Lag en behagelig tone og kjenn vibrasjonen i bryst, hals, ansikt eller hode."},
+      {n:"Løvepust",d:"Åpne munnen, strekk tungen frem og slipp ut luften med en tydelig «haa»-lyd."},
+      {n:"Nynning",d:"Nynn en enkel tone på utpust og la innpusten komme naturlig mellom hver runde."},
+      {n:"Kjeveslipp",d:"La tennene være adskilt og masser tyggemuskulaturen med små, rolige sirkler."},
+      {n:"Rolige hodebevegelser",d:"Utfør bevegelsen kontrollert med oppmerksomhet på støtte, pust og egne grenser."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Humlepust <em>+</em> Rolige hodebevegelser <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Kjeveslipp <em>+</em> Rolig nesepust <em>+</em> Stillhetsmeditasjon."},
+      {label:"Energi",tid:"5–15 min",steps:"Skuldersirkler <em>+</em> Lett dobbelthake <em>+</em> valgfri lyd."}
+    ]
+  },
+  {
+    id:"oye", num:"VI", color:"var(--c-oye)",
+    name:"Øyenbrynssenteret",
+    subtitle:"Intuisjon, innsikt og indre syn",
+    tema:"Intuisjon, indre visdom, fantasi, refleksjon og mental klarhet.",
+    sesong:"Høst- og vintermørket, særlig desember og tiden rundt vintersolverv.",
+    farge:"Indigo", element:"Lys",
+    anatomi:"Panne, området mellom øyenbrynene, øyne, hjerne og sentralnervesystem.",
+    filosofi:"Dette senteret inviterer oss til å se forbi automatiske mønstre og overfladiske inntrykk. Intuisjon forstås ikke som en erstatning for fakta, men som evnen til å registrere erfaring, kroppssignaler og helhet før alt kan formuleres logisk.",
+    patterns:["Tankekjør","Mental forvirring","Tåkehjerne","Overanalyse","Mareritt","Digital overstimulering"],
+    praksis:[
+      {n:"Trataka med forsiktighet",d:"Hvil blikket kort på en flamme eller et fast punkt, lukk øynene og observer etterbildet uten å presse."},
+      {n:"Indre visualisering",d:"La et enkelt indre bilde, en farge eller et landskap få tre frem og endre seg fritt."},
+      {n:"Observasjon av tanker",d:"Se tanker som mentale hendelser som kommer og går, uten å måtte følge eller stoppe dem."},
+      {n:"Mørkemeditasjon",d:"Sitt i dempet lys og la øyne og sinn hvile fra sterke inntrykk og skjermer."},
+      {n:"Vekselvis neseborpust uten hold",d:"Pust vekselvis gjennom høyre og venstre nesebor i rolig tempo uten pustehold."},
+      {n:"Humlepust",d:"Lukk leppene og lag en rolig summetone på utpust som minner om en humle."},
+      {n:"Varme håndflater over øynene",d:"Gni hendene varme og hold dem som kopper over lukkede øyne uten trykk."},
+      {n:"Perifert syn",d:"Hvil blikket fremover og registrer samtidig det som finnes i ytterkantene av synsfeltet."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Rolig nesepust <em>+</em> Balanseøvelser <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Varme håndflater over øynene <em>+</em> Pust med mykt blikk <em>+</em> Trataka med forsiktighet."},
+      {label:"Energi",tid:"5–15 min",steps:"Kryssbevegelser <em>+</em> Øye–hånd-koordinasjon <em>+</em> valgfri lyd."}
+    ]
+  },
+  {
+    id:"krone", num:"VII", color:"var(--c-krone)",
+    name:"Kronesenteret",
+    subtitle:"Bevissthet, mening og helhet",
+    tema:"Åndelig forbindelse, universell bevissthet, dyp fred, mening og enhet.",
+    sesong:"Midtvinter og overgangen til et nytt år. Stillheten, det hvite snødekket og det reflekterte lyset.",
+    farge:"Fiolett / hvit", element:"Bevissthet",
+    anatomi:"Toppen av hodet, hjernen og hjernebarken. Symbolsk forbindes senteret med hypofysen.",
+    filosofi:"Kronesenteret handler om å gå forbi roller og merkelapper og oppleve tilhørighet til noe større. Det er ikke en flukt fra jorden. Bevegelsen fullføres først når innsikt bringes tilbake til kroppen, relasjonene og hverdagen.",
+    patterns:["Eksistensiell meningsløshet","Dyp isolasjon","Åndelig krise","Rigid tenkning","Frakobling fra kroppen","Flukt inn i det spirituelle"],
+    praksis:[
+      {n:"Åpen oppmerksomhet",d:"La oppmerksomheten romme pust, kropp, lyd og tanker samtidig uten å velge ett bestemt fokus."},
+      {n:"Den tusenbladede lotusen",d:"Visualiser en hvit eller fiolett lotus over hodet som symbol på åpenhet, mening og helhet."},
+      {n:"Meditasjon over mening",d:"Reflekter rolig over hva som gir livet retning, verdi og tilhørighet akkurat nå."},
+      {n:"Vitnebevissthet",d:"Legg merke til at du kan observere tanker og følelser uten å være identisk med dem."},
+      {n:"Uanstrengt nesepust",d:"La nesepusten være stille, liten og fri for bevisst press."},
+      {n:"Rolig helkroppspust",d:"Se for deg at hele kroppen deltar i pustens utvidelse og mykning."},
+      {n:"Kronløft",d:"Se for deg at toppen av hodet løftes lett opp slik at ryggraden forlenges uten å stivne."},
+      {n:"Langsom yoga",d:"Utfør en rolig sekvens med oppmerksomhet på pust, ledd og egne grenser."}
+    ],
+    sekvenser:[
+      {label:"Fokus",tid:"5–10 min",steps:"Uanstrengt nesepust <em>+</em> Meditativ gange <em>+</em> ett minutts stillhet."},
+      {label:"Ro",tid:"5–10 min",steps:"Hodebunnsmassasje <em>+</em> Pust uten telling <em>+</em> Åpen oppmerksomhet."},
+      {label:"Energi",tid:"5–15 min",steps:"Langsom yoga <em>+</em> Qi gong <em>+</em> valgfri lyd."}
+    ]
+  }
+];
+
+const nav = document.querySelector('.centers');
+const content = document.getElementById('content');
+
+centers.forEach((c,i)=>{
+  const btn = document.createElement('button');
+  btn.className = 'center-btn';
+  btn.setAttribute('role','tab');
+  btn.setAttribute('aria-selected', i===0 ? 'true':'false');
+  btn.setAttribute('data-id', c.id);
+  btn.style.setProperty('--dot', c.color);
+  btn.innerHTML = `
+    <span class="dot" aria-hidden="true"></span>
+    <span class="name">${c.name}</span>
+    <span class="num">${c.num}</span>
+  `;
+  btn.addEventListener('click',()=>select(c.id));
+  nav.appendChild(btn);
+
+  const panel = document.createElement('section');
+  panel.className = 'panel' + (i===0?' active':'');
+  panel.id = 'panel-' + c.id;
+  panel.setAttribute('role','tabpanel');
+  panel.style.setProperty('--dot', c.color);
+  panel.innerHTML = renderPanel(c);
+  content.appendChild(panel);
+});
+
+function renderPanel(c){
+  return `
+    <div class="panel-head">
+      <div class="sigil"><span>${c.num}</span></div>
+      <div class="title-block">
+        <h2>${c.name}</h2>
+        <p class="subtitle">${c.subtitle}</p>
+        <div class="attrs">
+          <span><strong>Farge</strong>${c.farge}</span>
+          <span><strong>Element</strong>${c.element}</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="prose">${c.filosofi}</p>
+
+    <div class="grid">
+      <div class="cell">
+        <h3>Tema</h3>
+        <p>${c.tema}</p>
+      </div>
+      <div class="cell">
+        <h3>Nordisk sesong</h3>
+        <p>${c.sesong}</p>
+      </div>
+      <div class="cell" style="grid-column:1/-1">
+        <h3>Anatomi og fysiologi</h3>
+        <p>${c.anatomi}</p>
+      </div>
+    </div>
+
+    <div class="section-label">
+      <h3>Følelser og mønstre</h3>
+      <span class="rule"></span>
+      <span class="count">${c.patterns.length} temaer</span>
+    </div>
+    <div class="patterns">
+      ${c.patterns.map(p=>`<span class="pattern">${p}</span>`).join('')}
+    </div>
+
+    <div class="section-label">
+      <h3>Praksisbank</h3>
+      <span class="rule"></span>
+      <span class="count">${c.praksis.length} øvelser</span>
+    </div>
+    <div class="praksis">
+      ${c.praksis.map(p=>`
+        <div class="p-item">
+          <span class="tick" aria-hidden="true"></span>
+          <div>
+            <span class="p-name">${p.n}</span>
+            <span class="p-desc">${p.d}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="section-label">
+      <h3>Korte VIBE-sekvenser</h3>
+      <span class="rule"></span>
+      <span class="count">Fokus · Ro · Energi</span>
+    </div>
+    <div class="seq-grid">
+      ${c.sekvenser.map(s=>`
+        <div class="seq">
+          <div class="seq-label">${s.label}</div>
+          <div class="seq-time">${s.tid}</div>
+          <div class="seq-steps">${s.steps}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="disclaimer">
+      Kompendiet er støtte til egenomsorg og læring. Det erstatter ikke medisinsk utredning eller behandling. Ved vedvarende symptomer, graviditet eller legemiddelbruk — søk kvalifisert helsehjelp.
+    </div>
+  `;
+}
+
+function select(id){
+  document.querySelectorAll('.center-btn').forEach(b=>{
+    b.setAttribute('aria-selected', b.dataset.id===id ? 'true':'false');
+  });
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('active', p.id === 'panel-'+id);
+  });
+  const panel = document.getElementById('panel-'+id);
+  if(panel && window.innerWidth < 900){
+    panel.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+// Colophon
+const cf = document.createElement('div');
+cf.className = 'colophon';
+cf.innerHTML = `<span>Vibe · Arbeidskompendium</span><span>Fokus · Ro · Energi</span>`;
+document.querySelector('.page').appendChild(cf);
+</script>
+
+</body></html>

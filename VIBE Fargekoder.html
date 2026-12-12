@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIBE — Fargekoder</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #D8D3CB; }
+  body {
+    font-family: var(--font-ui);
+    color: var(--ink);
+    background: #D8D3CB;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 794px;            /* A4 @ 96dpi */
+    min-height: 1123px;
+    margin: 32px auto;
+    background: var(--cream);
+    padding: 64px 64px 72px;
+    box-shadow: var(--sh-lg);
+  }
+  .page + .page { margin-top: 0; }
+
+  /* ---- header ---- */
+  header { margin-bottom: 48px; }
+  .wordmark {
+    font-family: var(--font-mark);
+    font-weight: 200;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .doc-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 46px;
+    letter-spacing: -0.015em;
+    margin-top: 18px;
+    color: var(--ink);
+  }
+  .doc-sub {
+    font-size: 14px;
+    color: var(--ink-3);
+    margin-top: 10px;
+    max-width: 52ch;
+    line-height: 1.6;
+  }
+  .rule {
+    height: 1px;
+    background: var(--hairline);
+    margin: 28px 0 0;
+  }
+
+  /* ---- section ---- */
+  section { margin-top: 44px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .sec-title {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .sec-note { font-size: 12px; color: var(--ink-3); }
+
+  /* ---- swatch grid ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .swatch {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .chip {
+    height: 72px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .chip.tall { height: 92px; }
+  .meta {
+    padding: 11px 13px 13px;
+  }
+  .meta .name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .meta .desc {
+    font-size: 11px;
+    color: var(--ink-3);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .meta .hex {
+    font-family: 'SFMono-Regular', ui-monospace, 'Menlo', monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .meta .token {
+    font-family: 'SFMono-Regular', ui-monospace, 'Menlo', monospace;
+    font-size: 10.5px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  @media print {
+    html, body { background: #fff; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: auto;
+      min-height: auto;
+      padding: 48px;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <div class="wordmark">vibe</div>
+    <h1 class="doc-title">Fargekoder</h1>
+    <p class="doc-sub">Den komplette fargepaletten brukt i VIBE-appen og på nettsiden. Verdiene er hentet direkte fra det offisielle designsystemet (<span style="font-family:ui-monospace,monospace">colors_and_type.css</span> &amp; <span style="font-family:ui-monospace,monospace">src/constants/colors.ts</span>).</p>
+    <div class="rule"></div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-title">Lerret &amp; flater</div>
+      <div class="sec-note">Bakgrunner, kort, mørke skjermer</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#F5F0EA"></div><div class="meta"><div class="name">Cream</div><div class="desc">Primær app-/sidebakgrunn</div><div class="hex">#F5F0EA</div><div class="token">--cream</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#EDE8E0"></div><div class="meta"><div class="name">Cream Deep</div><div class="desc">Nedsenkede / hevede paneler</div><div class="hex">#EDE8E0</div><div class="token">--cream-deep</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FBF8F2"></div><div class="meta"><div class="name">Cream Hi</div><div class="desc">Hevet tone</div><div class="hex">#FBF8F2</div><div class="token">--cream-hi</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><div class="name">Surface</div><div class="desc">Kort, ark</div><div class="hex">#FFFFFF</div><div class="token">--surface</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#0C1020"></div><div class="meta"><div class="name">Night</div><div class="desc">Mørke / immersive skjermer</div><div class="hex">#0C1020</div><div class="token">--night</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#111830"></div><div class="meta"><div class="name">Night 2</div><div class="desc">Mørk, hevet flate</div><div class="hex">#111830</div><div class="token">--night-2</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-title">Tekst &amp; linjer</div>
+      <div class="sec-note">Blekk, sekundærtekst, hårstreker</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#3B3C51"></div><div class="meta"><div class="name">Ink</div><div class="desc">Primærtekst — offisiell merkevare-slate</div><div class="hex">#3B3C51</div><div class="token">--ink</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#5B5C70"></div><div class="meta"><div class="name">Ink 2</div><div class="desc">Sekundærtekst</div><div class="hex">#5B5C70</div><div class="token">--ink-2</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8B8AA0"></div><div class="meta"><div class="name">Ink 3</div><div class="desc">Tertiær / bildetekst / meta</div><div class="hex">#8B8AA0</div><div class="token">--ink-3</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#EDEAF4"></div><div class="meta"><div class="name">Ink on Dark</div><div class="desc">Tekst på mørke flater</div><div class="hex">#EDEAF4</div><div class="token">--ink-on-dark</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E5E0E3"></div><div class="meta"><div class="name">Hairline</div><div class="desc">Kanter på cream — rosa-grå</div><div class="hex">#E5E0E3</div><div class="token">--hairline</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#EFEAEF"></div><div class="meta"><div class="name">Hairline 2</div><div class="desc">Svake delelinjer</div><div class="hex">#EFEAEF</div><div class="token">--hairline-2</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>VIBE Designsystem — Fargekoder</span>
+    <span>Side 1 / 3</span>
+  </footer>
+</div>
+
+<div class="page">
+  <section style="margin-top:0">
+    <div class="sec-head">
+      <div class="sec-title">Merkevaregradient — firebladsmerket</div>
+      <div class="sec-note">Periwinkle → lavendel → blush</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#9AA1DB"></div><div class="meta"><div class="name">Periwinkle</div><div class="desc">Første kronblad-stopp</div><div class="hex">#9AA1DB</div><div class="token">--brand-periwinkle</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#A8A4E3"></div><div class="meta"><div class="name">Indigo</div><div class="desc">Myk indigo</div><div class="hex">#A8A4E3</div><div class="token">--brand-indigo</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#C0B0F5"></div><div class="meta"><div class="name">Lavender</div><div class="desc">Kjerne-lavendel</div><div class="hex">#C0B0F5</div><div class="token">--brand-lavender</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#D9C4ED"></div><div class="meta"><div class="name">Lilac</div><div class="desc">Lys lilla</div><div class="hex">#D9C4ED</div><div class="token">--brand-lilac</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E6B7E0"></div><div class="meta"><div class="name">Blush</div><div class="desc">Siste kronblad-stopp</div><div class="hex">#E6B7E0</div><div class="token">--brand-blush</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#6F69BE"></div><div class="meta"><div class="name">Brand Primary</div><div class="desc">Lenker, ikoner, aktiv tilstand</div><div class="hex">#6F69BE</div><div class="token">--brand-primary</div></div></div>
+    </div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="swatch"><div class="chip tall" style="background:linear-gradient(120deg,#9AA1DB 0%,#C0B0F5 52%,#E6B7E0 100%)"></div><div class="meta"><div class="name">Gradient Brand</div><div class="desc">Den offisielle identitetsgradienten</div><div class="hex">#9AA1DB → #C0B0F5 → #E6B7E0</div><div class="token">--grad-brand · 120°</div></div></div>
+      <div class="swatch"><div class="chip tall" style="background:linear-gradient(120deg,#E6E7F6 0%,#ECE6FA 52%,#F7E8F4 100%)"></div><div class="meta"><div class="name">Gradient Brand Soft</div><div class="desc">Myk pastell-variant for flater</div><div class="hex">#E6E7F6 → #ECE6FA → #F7E8F4</div><div class="token">--grad-brand-soft · 120°</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-title">Kategori-gradienter</div>
+      <div class="sec-note">Verbatim fra repo — categoryGradients</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#9AA1DB,#C0B0F5)"></div><div class="meta"><div class="name">Meditasjon</div><div class="hex">#9AA1DB → #C0B0F5</div><div class="token">--grad-meditation</div></div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#A8A4E3,#3B3C51)"></div><div class="meta"><div class="name">Søvn</div><div class="hex">#A8A4E3 → #3B3C51</div><div class="token">--grad-sleep</div></div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#C0B0F5,#8E94D6)"></div><div class="meta"><div class="name">Yoga</div><div class="hex">#C0B0F5 → #8E94D6</div><div class="token">--grad-yoga</div></div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#D9C4ED,#9AA1DB)"></div><div class="meta"><div class="name">Pusteøvelser</div><div class="hex">#D9C4ED → #9AA1DB</div><div class="token">--grad-breathwork</div></div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#C0B0F5,#E6B7E0)"></div><div class="meta"><div class="name">Lindring</div><div class="hex">#C0B0F5 → #E6B7E0</div><div class="token">--grad-relief</div></div></div>
+      <div class="swatch"><div class="chip" style="background:linear-gradient(135deg,#E6B7E0,#A8A4E3)"></div><div class="meta"><div class="name">Lydlandskap</div><div class="hex">#E6B7E0 → #A8A4E3</div><div class="token">--grad-soundscapes</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>VIBE Designsystem — Fargekoder</span>
+    <span>Side 2 / 3</span>
+  </footer>
+</div>
+
+<div class="page">
+  <section style="margin-top:0">
+    <div class="sec-head">
+      <div class="sec-title">Kategori-aksenter</div>
+      <div class="sec-note">Kjølige aksenter på cream</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#6E73C0"></div><div class="meta"><div class="name">Meditasjon</div><div class="desc">Periwinkle</div><div class="hex">#6E73C0</div><div class="token">--c-presence</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8167C2"></div><div class="meta"><div class="name">Pusteøvelser</div><div class="desc">Violet</div><div class="hex">#8167C2</div><div class="token">--c-breath</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#5B57A6"></div><div class="meta"><div class="name">Søvn</div><div class="desc">Deep indigo</div><div class="hex">#5B57A6</div><div class="token">--c-rest</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#7A6BC2"></div><div class="meta"><div class="name">Lindring / gåtur</div><div class="desc">Lilac</div><div class="hex">#7A6BC2</div><div class="token">--c-move</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#9B6BBE"></div><div class="meta"><div class="name">Lydlandskap</div><div class="desc">Orchid</div><div class="hex">#9B6BBE</div><div class="token">--c-sound</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#6F69BE"></div><div class="meta"><div class="name">AI Veiviser</div><div class="desc">Primary</div><div class="hex">#6F69BE</div><div class="token">--c-guide</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-title">Energi- &amp; metrikkringer</div>
+      <div class="sec-note">Ring-familien</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#6E73C0"></div><div class="meta"><div class="name">Fokus</div><div class="desc">Periwinkle</div><div class="hex">#6E73C0</div><div class="token">--ring-fokus</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#C49AD0"></div><div class="meta"><div class="name">Ro</div><div class="desc">Orchid</div><div class="hex">#C49AD0</div><div class="token">--ring-ro</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#9AA1DB"></div><div class="meta"><div class="name">Energi</div><div class="desc">Soft periwinkle</div><div class="hex">#9AA1DB</div><div class="token">--ring-energi</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#E6E2D6"></div><div class="meta"><div class="name">Track</div><div class="desc">Ufylt spor på cream</div><div class="hex">#E6E2D6</div><div class="token">--ring-track</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="sec-title">Semantiske farger</div>
+      <div class="sec-note">Status &amp; tilbakemelding</div>
+    </div>
+    <div class="grid">
+      <div class="swatch"><div class="chip" style="background:#2E9E8F"></div><div class="meta"><div class="name">Positive</div><div class="desc">Rolig blågrønn</div><div class="hex">#2E9E8F</div><div class="token">--positive</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#D89A4E"></div><div class="meta"><div class="name">Caution</div><div class="desc">Varm amber</div><div class="hex">#D89A4E</div><div class="token">--caution</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#C75D6B"></div><div class="meta"><div class="name">Alert</div><div class="desc">Dempet rose</div><div class="hex">#C75D6B</div><div class="token">--alert</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#6F69BE"></div><div class="meta"><div class="name">Info</div><div class="desc">Primary</div><div class="hex">#6F69BE</div><div class="token">--info</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>VIBE Designsystem — Fargekoder</span>
+    <span>Side 3 / 3</span>
+  </footer>
+</div>
+
+</body>
+</html>

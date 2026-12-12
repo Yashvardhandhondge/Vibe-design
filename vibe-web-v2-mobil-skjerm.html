@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nb" class="v2-intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIBE – pust inn. pust ut.</title>
+<meta name="description" content="VIBE er et rolig, intelligent rom for fokus, ro og energi – korte øvelser i pust, bevegelse, hvile og meditasjon. Snart på App Store og Google Play.">
+<link rel="icon" type="image/png" href="assets/vibe-app-icon.png">
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="web/v2/v2.css?v=35">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script>/* pre-paint: sett sesongens bakgrunn/ink FØR splash males, ellers blinker beige først */
+(function(){var T={day:['#BFDCF4','#39496A','#14233F'],spring:['#EAE9EE','#5C6B7A','#3E4A56'],sommer:['#F4EEE7','#564E68','#38324A'],autumn:['#F7E8D7','#74604E','#5A4638'],winter:['#E6EDF7','#3D4B66','#1E2537'],night:['#0b1326','#BCC8E0','#EAF1FB']};
+var L={dag:'day',vaar:'spring',hoest:'autumn',vinter:'winter',natt:'night'},k=null;
+try{k=localStorage.getItem('vibe_stemning_v1');if(k&&L[k])k=L[k];if(k&&!T[k])k=null}catch(e){}
+if(!k){var d=new Date(),h=d.getHours(),m=d.getMonth();
+var s=(m>=2&&m<=4)?'spring':(m>=5&&m<=7)?'sommer':(m>=8&&m<=10)?'autumn':'winter';
+k=(h>=21||h<5)?'night':(h>=17?(s==='sommer'?'day':s):s)}
+var t=T[k],r=document.documentElement;r.setAttribute('data-stemning',k);
+r.style.setProperty('--cream',t[0]);r.style.setProperty('--ink-2',t[1]);r.style.setProperty('--ink',t[2]);})();</script>
+</head>
+<body>
+  <div id="v2-intro" aria-hidden="true">
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="in-mark" id="in-mark-slot"></div>
+      <div class="in-line">pust inn. pust ut.</div>
+    </div>
+  </div>
+  <script src="web/v2/v2-intro.js"></script>
+  
+  <div id="root"></div>
+  <script>window.VIBE_MARK = 'assets/vibe-mark.png'; window.VIBE_MARK_LIGHT = 'assets/vibe-logo.png'; window.VIBE_ASSETS = 'assets/';</script>
+  <script type="text/babel" src="ui_kits/app/i18n.jsx"></script>
+  <script type="text/babel" src="web/landing-data.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/shared.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/atmosphere.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/carousel.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/screens.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/sound.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/screens2.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/video.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/mediabanner.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/community.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/future.jsx"></script>
+  <script type="text/babel" src="ui_kits/app/live.jsx"></script>
+  <script type="text/babel" src="web/v2/v2-i18n.jsx?v=2"></script>
+  <script type="text/babel" src="web/v2/stemning-core.jsx?v=7"></script>
+  <script type="text/babel" src="web/v2/phone-mini.jsx"></script>
+  <script type="text/babel" src="web/v2/phone-screens.jsx"></script>
+  <script type="text/babel" src="web/v2/v2-tour.jsx?v=8"></script>
+  <script type="text/babel" src="web/v2/v2-kurs.jsx?v=3"></script>
+  <script type="text/babel" src="web/v2/v2-community.jsx?v=6"></script>
+  <script type="text/babel" src="web/v2/v2-sections.jsx?v=5"></script>
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('root')).render(<V2App />);
+    setTimeout(() => window.lucide && window.lucide.createIcons(), 400);
+  </script>
+</body>
+</html>

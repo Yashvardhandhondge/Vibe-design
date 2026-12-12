@@ -1,0 +1,3 @@
+/* VIBE — rot-stilark for designsystemet. Tokens og typografi ligger i colors_and_type.css.
+   Prototype- og nettsidespesifikke stilark (vibe-final-nordisk/nordisk.css, web/v2/v2.css) hører til sine egne sider og importeres ikke her. */
+@import "colors_and_type.css";
